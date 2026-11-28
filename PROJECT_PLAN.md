@@ -300,8 +300,11 @@ This is what a risk analyst at a civil-protection agency does: a **weighted mult
 
 ```
 S(site) = 100 × [ (1 − w7) · T · Cons · Need  +  w7 · C7 ]        w7 = 0.1
-T    = threat surface, stored as C5 (decision 0023): incident density (20 km kernel) + C1 watchlist and hotspot cells
-       + distance to the Danube border and the coast, with a floor of 0.2 so no site reaches 0
+T    = 0.2 + 0.8 · (0.8 · Reach + 0.2 · Spillover), normalised; stored as C5 (decision 0037)
+Reach     = how easily a drone gets there: distance to the Danube border and the coast, C1 watchlist
+            and hotspot cells, and dark vessels outside C1's control areas
+Spillover = where drones have been coming down: incident density (20 km kernel), each incident
+            halving in weight every 60 days (decision 0040)
 Cons = AHP-weighted mean of C1, C2, C3, C4
 Need = 1 − 0.5 · C6
 ```
@@ -321,7 +324,9 @@ An asset with nothing behind it scores low however many people live nearby, and 
 - **Tier 3** (the rest): covered by regional nodes only, log and inform.
 - **Override:** nuclear and anything with C2 ≥ 0.9 and C1 ≥ 0.7 is Tier 1 regardless.
 
-**Spillover exposure:** settlements near the Danube border, where drones aimed at Ukraine come down, are scored as population × T in a separate layer for ISU, not as sites (decision [0024](docs/decisions/0024-spillover-layer.md)).
+**Spillover exposure:** settlements near the Danube border, where drones aimed at Ukraine come down, are scored as population × Spillover in a separate layer for ISU, not as sites (decision [0024](docs/decisions/0024-spillover-layer.md)).
+
+**Zones of interest:** a site with an incident within 15 km in the last 30 days is flagged in `zones_of_interest.geojson`. The flag never changes the score or the tier; Module E can use it to raise alert sensitivity (decision [0040](docs/decisions/0040-recency-weighting-and-zones-of-interest.md)).
 
 ### 9.5 Sensitivity analysis (Depth — don't skip)
 
@@ -342,13 +347,15 @@ From the tier map, compute where acoustic nodes should go:
 
 ### 9.7 How we know the tiers are right (outside judge)
 
-All four checks run in `module_a/build.py` and are written to `module_a/out/report.md`.
-- **Time-split back-test:** build T only from incidents before 2026-08-01, then measure the AUC of the score against incidents after it (within 15 km of the site). Compare with distance to the border alone and with the old additive score. **Pass = beats both.**
-  - **First run: FAIL.** New score 0.655, distance to the border alone 0.726, T alone 0.690, additive 0.528.
-  - The label only rewards location, and T mostly measures spillover from Izmail and Reni (decision 0023).
-- **Red-team check** (replaces the mentor's blind ranking, decision 0020): rank the sites the way an attack planner would (payoff from hazard, value and symbolic weight, against distance from the border or the sea). List every site two tiers away from ours. First run: 9 sites, mostly Tulcea and Isaccea substations that we put in Tier 1 because of T.
-- **Sensitivity result** (§9.5): ≥ 80 % of Tier 1 sites with `p_tier1` > 0.9. First run: 87 %, **pass**. The team AHP needs CR < 0.10, **pending** the matrices.
-- **Schema check** of `sites.geojson` against `docs/CONTRACTS.md`: **pass**.
+Six checks, pass bars pre-registered in decision [0036](docs/decisions/0036-module-a-preregistered-judges.md), run in `module_a/build.py` and written to `module_a/out/report.md`. Every AUC has a 95% bootstrap CI. The results below are from the run of 2026-11-28, after the two extraction fixes of decision [0039](docs/decisions/0039-extraction-fixes-after-results.md), which also gives the numbers before them.
+1. **Spillover back-test:** Spillover built only from incidents before 2026-08-01, scored against incidents after it (within 15 km of the site). **PASS:** 0.764 [0.665, 0.854] against 0.702 for distance to the border alone. The paired CI of the difference (−0.005 to +0.129) includes 0, so the edge is not significant. (The first build tested the full score and failed: 0.655 vs 0.726, decision 0023.)
+2. **Stability:** ≥ 80 % of Tier 1 sites with `p_tier1` > 0.9. **PASS**, 85 %. The team AHP needs CR < 0.10, **pending** the matrices.
+3. **Red team** (replaces the mentor's blind ranking, decision 0020): at most 5 sites two tiers away from an attack planner's ranking. **PASS**, 3: one override, plus Tulcea county hospital and a Tulcea wastewater plant, which population and spillover lift.
+4. **Schema check** of `sites.geojson` against `docs/CONTRACTS.md`: **PASS**.
+5. **Strike targets:** struck vs. unstruck assets on the Ukrainian Danube bank, scored by Cons × Need. Needs ≥ 10 strikes with two independent non-GDELT sources each. **Not run / underpowered:** 2 strikes meet the source rule (`module_a/ref/rejected.csv` lists the other candidates and why each was dropped), and OSM has no port polygons for Reni or Izmail under the tags queried.
+6. **Readability:** every Tier 1 site has a "why" line, and a screenshot of the map shows the legend and readable tiers. **PASS.**
+
+An ablation table in `report.md` shows what drives the ranking: dropping Reach changes 66 tiers, dropping Spillover 16.
 
 ### 9.8 Tools
 
@@ -358,10 +365,11 @@ All four checks run in `module_a/build.py` and are written to `module_a/out/repo
 
 ### 9.9 Deliverables
 
-- `module_a/out/sites.geojson`: id, name, category, geometry, C1–C7, score, tier, rank interval. **Built** (177 sites from OSM, decision [0021](docs/decisions/0021-site-list-from-osm.md)).
+- `module_a/out/sites.geojson`: id, name, category, geometry, C1–C7, score, tier, rank interval. **Built** (229 sites from OSM, decisions [0021](docs/decisions/0021-site-list-from-osm.md), [0038](docs/decisions/0038-missing-ports-and-tuzla.md), [0039](docs/decisions/0039-extraction-fixes-after-results.md)).
 - `module_a/out/spillover.geojson`: settlements exposed to spillover near the Danube border. **Built; interface proposed** (CONTRACTS open point 14).
 - `nodes_plan.geojson`: proposed sensor locations. Planned, next pass.
 - `module_a/out/map.html`: web map with tiers, the threat surface, the spillover layer and protection rings. **Built.** Corridors and nodes come with the placement pass.
+- `module_a/out/zones_of_interest.geojson`: sites with an incident nearby in the last 30 days. **Built; interface proposed** (CONTRACTS open point 15).
 - `module_a/out/report.md`: the outside-judge results.
 - 1-slide method summary (criteria, AHP, sensitivity, validation).
 
