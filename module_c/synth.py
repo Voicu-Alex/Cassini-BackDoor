@@ -103,8 +103,9 @@ def sample_source(kind: str, rng: np.random.Generator) -> Source:
         base = u(3500, 9000) / 60                                 # hover rpm of the empty airframe
         m_ratio = u(0.3, 1.0) if loaded else 0.0
         f = base * np.sqrt(1 + m_ratio)                           # plan §11.3: RPM_loaded / RPM_empty = sqrt(1 + Mp/M0)
-        o = np.array([1.0, 2, 4, 6, 8, 10, 12])                   # motor imbalance + 2-blade BPF and its harmonics
-        emph = {1: -14, 2: 0, 4: (-2 + u(3, 6)) if loaded else -4, 6: -6, 8: -9, 10: -12, 12: -15}
+        o = np.array([1.0, 2, 3, 4, 5, 6, 8, 10, 12])             # shaft orders: imbalance and blade asymmetry (odd,
+        emph = {1: -14, 2: 0, 3: -18, 4: (-2 + u(3, 6)) if loaded else -4,   # weak) + 2-blade BPF and its harmonics
+                5: -22, 6: -6, 8: -9, 10: -12, 12: -15}
         lv = np.array([emph[k] for k in o]) + rng.normal(0, 1.5, len(o))
         spread = u(0.015, 0.04) if loaded else u(0.005, 0.02)     # rotors fight the load: wider rpm spread
         fams = [Family(f * (1 + rng.normal(0, spread)), o, lv + rng.normal(0, 1.0, len(o)),

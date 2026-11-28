@@ -8,7 +8,8 @@ what a node would send. This file turns audio into `Frame` objects the way plan 
   gate 2a  EMA background spectrum (tau 60 s) subtracted        (stationary hum)
   gate 2b  spectral flatness <= 0.78 (whitened) over 70-2000 Hz (broadband gusts, rain, waves)
   gate 2c  harmonic product spectrum over 4 harmonics, >= 2 present (clanks, bangs, birds)
-  then     f0, doppler slope, H1..H4, 3 band energies, -3 dB width, crest factor, SPL -> Frame
+  then     f0 (lowest fundamental of the comb), doppler slope, H1..H4, 3 band energies, -3 dB width, crest
+           factor, SPL -> Frame
 
 It is a reference, not the firmware: Ciobo's fixed-point code decides what nodes really send (decision 0032).
 Choices that go beyond the plan text are recorded in decision 0032: gates 2b and 2c read a spectrum from which the
@@ -148,6 +149,19 @@ class NodeDSP:
             return WindowResult(None, sfm, hps_db, "gate2b")
         if hps_db < HPS_MIN_DB or n_harm < MIN_HARMONICS:
             return WindowResult(None, sfm, hps_db, "gate2c")
+        # Lowest-fundamental rule (decision 0035): the HPS prefers the strongest comb, which is often the blade rate,
+        # not the weaker shaft rate below it. If the comb also has energy at f/2 and 3f/2, the fundamental is f/2.
+        # Two bin look-ups, so firmware can do the same; it makes H1..H4 the same engine orders for every frame.
+        for _ in range(2):
+            half = f0_coarse / 2
+            if half < F0_MIN:
+                break
+            a = float(cw_max[int(round(half))])
+            b = float(cw_max[int(round(1.5 * f0_coarse))])
+            if (a >= 4.0 and b >= 4.0) or max(a, b) >= 10.0:
+                f0_coarse = half
+            else:
+                break
 
         # f0 refined on the strongest of the first four harmonics
         logp = np.log(power + 1e-20)

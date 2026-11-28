@@ -177,9 +177,7 @@ def frame_features(fr: Frame, ev: EventState | None = None, v_radial_mps: float 
 
 
 def est_rpm(cls: str, f_src_hz: float) -> float:
-    """Engine or motor speed from the source fundamental. Assumption (decision 0034): a multirotor's f0 is the
-    blade-passing frequency of 2-blade propellers (rpm = 30 f0); a fixed-wing engine of 4,000-10,000 rpm turns at
-    67-167 Hz, so a fixed-wing f0 under 160 Hz is the shaft rate (rpm = 60 f0) and above it the blade rate."""
-    if cls == "drone_fixed_wing" and f_src_hz < 160.0:
-        return 60.0 * f_src_hz
-    return 30.0 * f_src_hz
+    """Engine or motor speed from the source fundamental: rpm = 60 f0. With the lowest-fundamental rule of the node
+    (decision 0035) f0 is the shaft rate whenever the shaft order is audible; when only the blade-rate comb is
+    audible (weak shaft order, low SNR) the estimate reads twice too high. `cls` is kept for future per-class rules."""
+    return 60.0 * f_src_hz

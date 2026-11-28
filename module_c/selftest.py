@@ -79,6 +79,19 @@ def main() -> int:
                     == {"status", "confidence", "est_load_category", "decoy_probability"}, ", ".join(sorted(set(d) ^ DETECTION_KEYS)))
         ok &= check("service: Shahed demo pass -> fixed-wing, armed", d["class"] == "drone_fixed_wing"
                     and d["extra"]["payload_assessment"]["status"] == "armed_or_loaded", f"{d['class']}, {d['extra']['payload_assessment']['status']}")
+        lines = demo.read_text().splitlines()
+        m = json.loads(lines[0])
+        fr = decode(m["hex"])
+        fr.node_id = 0
+        d0 = svc.handle(encode(fr).hex(), datetime.fromisoformat(m["received_utc"].replace("Z", "+00:00")))
+        ok &= check("service: unknown node id falls back to _default", d0["node_id"] == "AC-00" and d0["node_pos"]["hpe_m"] >= 1000
+                    and d0["bearing_deg"] is None)
+        node = {"lat": 44.1733, "lon": 28.6383}
+        fb = [{"track_id": "TRK-1", "t_utc": f"2026-11-28T03:14:{k:02d}Z", "lat": 44.1733, "lon": 28.6383 - (20 - k) * 0.0006,
+               "speed_mps": 47.0, "heading_deg": 90.0} for k in range(0, 40, 2)]
+        s2 = Service(feedback=fb)
+        v_early = s2._radial_speed(node, datetime(2026, 11, 28, 3, 14, 5, tzinfo=timezone.utc))
+        ok &= check("service: velocity feedback matched in time, not at the CPA", v_early is not None and v_early > 40, f"v_r {v_early}")
     print("ALL PASS" if ok else "SOME CHECKS FAILED")
     return 0 if ok else 1
 

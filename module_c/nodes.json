@@ -1,7 +1,58 @@
 {
- "_comment": "PLACEHOLDER node registry (decision 0031, CONTRACTS open point 5). The 23-byte frame does not carry the node position, the time source, the fix type, the EGNOS flag or the number of Galileo satellites, but `detection` must. Until Ciobo, Omar and Flavius settle where these come from (nodes_plan.geojson goes only from A to B today), Module C reads them here. Positions are demo positions around the Port of Constanța, not a deployment plan. has_doa: false for a node without a microphone array; its detections carry null bearing and elevation and gate 4b is skipped.",
- "AC-01": {"lat": 44.1660, "lon": 28.6520, "alt_m": 8.0, "hpe_m": 1.5, "time_source": "gnss_pps", "fix": "3d", "sbas_egnos": true, "galileo_sats": 8, "has_doa": true},
- "AC-02": {"lat": 44.1810, "lon": 28.6600, "alt_m": 10.0, "hpe_m": 1.5, "time_source": "gnss_pps", "fix": "3d", "sbas_egnos": true, "galileo_sats": 7, "has_doa": true},
- "AC-03": {"lat": 44.1733, "lon": 28.6383, "alt_m": 12.0, "hpe_m": 1.5, "time_source": "gnss_pps", "fix": "3d", "sbas_egnos": true, "galileo_sats": 8, "has_doa": true},
- "AC-04": {"lat": 44.1590, "lon": 28.6310, "alt_m": 9.0, "hpe_m": 1.5, "time_source": "gnss_pps", "fix": "3d", "sbas_egnos": true, "galileo_sats": 9, "has_doa": false}
+ "_comment": "PLACEHOLDER node registry (decision 0031, CONTRACTS open point 5). The 23-byte frame does not carry the node position, the time source, the fix type, the EGNOS flag or the number of Galileo satellites, but `detection` must. Until Ciobo, Omar and Flavius settle where these come from (nodes_plan.geojson goes only from A to B today), Module C reads them here. Positions are demo positions around the Port of Constanța, not a deployment plan. has_doa: false for a node without a microphone array; its detections carry null bearing and elevation and gate 4b is skipped. _default is used for a node id that is not listed (for example a board still sending node 0): its position is unknown, which the detection says with hpe_m = 1000 and null GNSS details.",
+ "AC-01": {
+  "lat": 44.166,
+  "lon": 28.652,
+  "alt_m": 8.0,
+  "hpe_m": 1.5,
+  "time_source": "gnss_pps",
+  "fix": "3d",
+  "sbas_egnos": true,
+  "galileo_sats": 8,
+  "has_doa": true
+ },
+ "AC-02": {
+  "lat": 44.181,
+  "lon": 28.66,
+  "alt_m": 10.0,
+  "hpe_m": 1.5,
+  "time_source": "gnss_pps",
+  "fix": "3d",
+  "sbas_egnos": true,
+  "galileo_sats": 7,
+  "has_doa": true
+ },
+ "AC-03": {
+  "lat": 44.1733,
+  "lon": 28.6383,
+  "alt_m": 12.0,
+  "hpe_m": 1.5,
+  "time_source": "gnss_pps",
+  "fix": "3d",
+  "sbas_egnos": true,
+  "galileo_sats": 8,
+  "has_doa": true
+ },
+ "AC-04": {
+  "lat": 44.159,
+  "lon": 28.631,
+  "alt_m": 9.0,
+  "hpe_m": 1.5,
+  "time_source": "gnss_pps",
+  "fix": "3d",
+  "sbas_egnos": true,
+  "galileo_sats": 9,
+  "has_doa": false
+ },
+ "_default": {
+  "lat": 44.1733,
+  "lon": 28.6383,
+  "alt_m": 10.0,
+  "hpe_m": 1000.0,
+  "time_source": "gnss_pps",
+  "fix": null,
+  "sbas_egnos": null,
+  "galileo_sats": null,
+  "has_doa": false
+ }
 }

@@ -90,6 +90,7 @@ def synth_rows(kind: str, seed: int, split: str) -> list[dict]:
         rows.append({"source": "synth", "kind": kind, "event": f"{kind}-{seed}", "label": ev.drone_class,
                      "payload": ev.payload, "split": split, "t_s": float(i), "gate": r.gate, "frame": r.frame,
                      "has_doa": True, "snr_db": w["snr_db"], "dist_m": w.get("dist_m"), "v_radial_mps": w.get("v_radial_mps"),
+                     "rpm_true": (ev.source.meta.get("rpm") if ev.source else None),
                      "logmel": logmel_stats(seg) if r.frame is not None else None})
     return rows
 
@@ -105,7 +106,7 @@ def real_rows(clip: datasets.Clip) -> list[dict]:
         rows.append({"source": clip.source, "kind": clip.category, "event": f"{clip.source}-{clip.clip_id}",
                      "label": clip.label, "payload": None, "split": clip.split, "fold": clip.fold, "t_s": float(i),
                      "gate": r.gate, "frame": r.frame, "has_doa": False, "snr_db": None, "dist_m": None,
-                     "v_radial_mps": None, "logmel": logmel_stats(seg) if r.frame is not None else None})
+                     "v_radial_mps": None, "rpm_true": None, "logmel": logmel_stats(seg) if r.frame is not None else None})
     return rows
 
 
@@ -163,10 +164,38 @@ def head_model(seed: int = 42) -> HistGradientBoostingClassifier:
                                           class_weight="balanced", random_state=seed)
 
 
-def fit_head1(rows: list[dict], feat: str = "x"):
+REAL_WEIGHTS = (1.0, 3.0, 10.0, 30.0)
+
+
+def fit_head1(rows: list[dict], feat: str = "x", real_weight: float = 1.0):
+    """Real recordings can be weighted up against the far more numerous synthetic frames (decision 0035)."""
     m = head_model()
-    m.fit(np.stack([r[feat] for r in rows]), [r["label"] for r in rows])
+    w = np.array([1.0 if r["source"] == "synth" else real_weight for r in rows])
+    m.fit(np.stack([r[feat] for r in rows]), [r["label"] for r in rows], sample_weight=w)
     return m
+
+
+def _clip_no(r: dict) -> int:
+    return int(r["event"].rsplit("_", 1)[1])
+
+
+def select_real_weight(syn_tr: list[dict], real_tr: list[dict]) -> tuple[float, list[dict]]:
+    """Pick the real-sample weight on a validation split carved out of the TRAINING recordings only:
+    fit on ESC-50 folds 1-3 + Svanström clips 001-010 (+ all synthetic train), score on fold 4 + clips 011-020."""
+    is_val = lambda r: (r["source"] == "esc50" and r["fold"] == 4) or (r["source"] == "svanstrom" and _clip_no(r) > 10)  # noqa: E731
+    fit_part = syn_tr + [r for r in real_tr if not is_val(r)]
+    val = [r for r in real_tr if is_val(r)]
+    table = []
+    for w in REAL_WEIGHTS:
+        m = fit_head1(fit_part, real_weight=w)
+        predict_head1(m, val)
+        yt, yp = [r["label"] for r in val], [r["pred"] for r in val]
+        d = drone_binary(val)
+        table.append({"real_weight": w, "val_macro_f1": round(f1_score(yt, yp, labels=sorted(set(yt)), average="macro"), 3),
+                      "val_drone_recall": d["drone_recall"], "val_drone_frames": d["drone_frames"],
+                      "val_false_drone_frames": d["false_drone_frames"], "val_non_drone_frames": d["non_drone_frames"]})
+    best = max(table, key=lambda t: (t["val_macro_f1"], -t["real_weight"]))
+    return best["real_weight"], table
 
 
 def head2_x(rows: list[dict], feat: str = "x", cls_key: str = "label") -> np.ndarray:
@@ -327,8 +356,11 @@ def main() -> None:
     res: dict = {"windows": {f"{a}/{b}": n for (a, b), n in windows.items()},
                  "frames_sent": {f"{a}/{b}": n for (a, b), n in sent.items()}}
 
-    # ---- head 1
-    m1 = fit_head1(syn_tr + real_tr)
+    # ---- head 1 (real-sample weight chosen on a validation split of the training recordings)
+    real_w, sel = select_real_weight(syn_tr, real_tr)
+    res["real_weight_selection"] = {"chosen": real_w, "table": sel}
+    print(f"real-sample weight chosen on validation: {real_w}", flush=True)
+    m1 = fit_head1(syn_tr + real_tr, real_weight=real_w)
     for name, part in (("real_test", real_te), ("synth_test", syn_te)):
         predict_head1(m1, part)
         tab, cm, labels = class_table(part)
@@ -354,7 +386,7 @@ def main() -> None:
     sv_tr = [r for r in rows if r["source"] == "svanstrom" and r["split"] == "train"]
     fp_frames, fp_clips, clips_n = 0, Counter(), 0
     for fold in range(1, 6):
-        m = fit_head1(syn_tr + sv_tr + [r for r in esc_all if r["fold"] != fold])
+        m = fit_head1(syn_tr + sv_tr + [r for r in esc_all if r["fold"] != fold], real_weight=real_w)
         part = [r for r in esc_all if r["fold"] == fold]
         predict_head1(m, part)
         for r in part:
@@ -417,7 +449,7 @@ def main() -> None:
     # ---- what the 23-byte frame costs (plan §11.6: < 3 % drop against full audio)
     abl = {}
     for name, feat in (("23-byte frame", "x"), ("same features, not quantised", "x_raw")):
-        m = fit_head1(syn_tr + real_tr, feat)
+        m = fit_head1(syn_tr + real_tr, feat, real_weight=real_w)
         out = {}
         for part_name, part in (("real_test", real_te), ("synth_test", syn_te)):
             yp = m.predict(np.stack([r[feat] for r in part]))
@@ -425,7 +457,8 @@ def main() -> None:
         m2a = fit_head2(d_tr, feat)
         out["payload_accuracy"] = payload_eval(m2a, d_te, "label", feat)["accuracy"]
         abl[name] = out
-    mf = head_model().fit(np.stack([r["logmel"] for r in syn_tr + real_tr]), [r["label"] for r in syn_tr + real_tr])
+    mf = head_model().fit(np.stack([r["logmel"] for r in syn_tr + real_tr]), [r["label"] for r in syn_tr + real_tr],
+                          sample_weight=np.array([1.0 if r["source"] == "synth" else real_w for r in syn_tr + real_tr]))
     m2f = head_model().fit(np.stack([np.append(r["logmel"], 1.0 if r["label"] == "drone_fixed_wing" else 0.0) for r in d_tr]),
                            [1 if r["payload"] == "armed_or_loaded" else 0 for r in d_tr])
     abl["full audio (log-mel, 128 values)"] = {
@@ -460,11 +493,29 @@ def main() -> None:
                      "detected": [round(float(o / t), 3) if t >= 10 else None for o, t in zip(ok_n, tot_n)]}
     res["detection_by_distance"] = det
 
+    # ---- why gates 3-4 rarely act on the real test clips: they need history
+    ev_frames = defaultdict(list)
+    for r in real_te:
+        ev_frames[r["event"]].append(r["t_s"])
+    res["gate_coverage_real_test"] = {"events_with_sent_frames": len(ev_frames),
+                                      "events_with_4plus_frames_gate3a": sum(len(v) >= 4 for v in ev_frames.values()),
+                                      "events_spanning_5s_gate3b": sum(max(v) - min(v) >= 5 for v in ev_frames.values())}
+    # ---- est_rpm against the synthetic truth (rpm = 60 f0 at the source, decision 0035)
+    rpm_acc = {}
+    for kind in DRONE_KINDS:
+        part = [r for r in syn_te if r["kind"] == kind and r.get("rpm_true")]
+        if part:
+            ratio = np.array([60 * r["info"]["f0_dedoppler_hz"] / r["rpm_true"] for r in part])
+            rpm_acc[kind] = {"frames": len(part), "within_10pct": round(float(np.mean(np.abs(ratio - 1) <= 0.10)), 3),
+                             "twice_too_high": round(float(np.mean(np.abs(ratio - 2) <= 0.2)), 3)}
+    res["est_rpm_accuracy"] = rpm_acc
+
     # ---- save the deployed models
     joblib.dump(m1, MODELS / "head1.joblib")
     joblib.dump(m2, MODELS / "head2.joblib")
     import sklearn
     meta = {"features": FEATURES, "head2_extra_feature": "is_fixed_wing", "head1_classes": list(map(str, m1.classes_)),
+            "real_sample_weight": real_w,
             "payload_min_conf": PAYLOAD_MIN_CONF, "sklearn": sklearn.__version__, "trained_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "training_frames": {"synthetic": len(syn_tr), "real": len(real_tr), "head2_synthetic_drones": len(d_tr)},
             "synthetic_events_per_kind": {"train": args.events, "test": args.test_events}}
@@ -509,6 +560,15 @@ def write_report(res: dict) -> None:
         f"Trained on synthetic data only and tested on the real recordings: drone recall {res['synth_only_on_real']['drone']['drone_recall']}, "
         f"precision {res['synth_only_on_real']['drone']['drone_precision']}. This measures how far the synthesiser alone carries.", "",
         "![confusion](confusion.png)", "",
+        "Model selection: real recordings are outnumbered by synthetic frames, so they get a sample weight chosen on a "
+        "validation split of the training recordings (ESC-50 fold 4, Svanström clips 011-020), never on the test set. "
+        f"Chosen: **{res['real_weight_selection']['chosen']}**.", "",
+        _md(res["real_weight_selection"]["table"], ["real_weight", "val_macro_f1", "val_drone_recall", "val_drone_frames",
+                                                     "val_false_drone_frames", "val_non_drone_frames"]), "",
+        f"Gates 3-4 need an event's history: of the {res['gate_coverage_real_test']['events_with_sent_frames']} real test "
+        f"clips with a frame, {res['gate_coverage_real_test']['events_with_4plus_frames_gate3a']} have the 4 frames gate 3a "
+        f"needs and {res['gate_coverage_real_test']['events_spanning_5s_gate3b']} span the 5 s gate 3b needs. The 5-10 s "
+        "public clips are too short for them; on real passes of 20-60 s they apply.", "",
         "## False drone alarms on real non-drone audio", "",
         f"5-fold cross-validation over all ESC-50 folds ({fa['clips']} clips, {fa['audio_hours']} h): {fa['drone_frames']} frames "
         f"called a drone, **{fa['drone_frames_per_hour']} per hour**, in {fa['clips_with_a_drone_frame']} clips. "
@@ -528,6 +588,10 @@ def write_report(res: dict) -> None:
         "These numbers test the model against the same physics that generated its training data. They show the "
         "pipeline works and how it degrades with noise and speed; they do not show it would recognise a real Shahed.", "",
         "![payload](payload_by_snr.png)", "",
+        "Engine speed (`est_rpm` = 60 x f0 at the source) against the synthetic truth:", "",
+        _md([{"kind": k, **v} for k, v in res["est_rpm_accuracy"].items()], ["kind", "frames", "within_10pct", "twice_too_high"]), "",
+        "Fixed-wing engines: the node reports the shaft rate (lowest-fundamental rule). Multirotors: the shaft order is "
+        "often too weak to hear, so the blade rate is reported and the estimate reads twice too high.", "",
         "By radial speed (fixed-wing; Doppler shifts f0 by up to 15 %):", "",
         _md(res["payload_fixed_wing_by_radial_speed"], ["radial_speed_mps", "frames", "accuracy"]), "",
         "By distance, and what gate 4a would add if the distance were known (WEAKNESSES W4):", "",

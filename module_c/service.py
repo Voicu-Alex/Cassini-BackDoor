@@ -72,14 +72,33 @@ class Service:
         self.h2 = joblib.load(models / "head2.joblib")
         self.meta = json.loads((models / "meta.json").read_text())
         self.min_conf = self.meta["payload_min_conf"]
-        self.nodes = {k: v for k, v in json.loads(registry.read_text()).items() if not k.startswith("_")}
+        reg = json.loads(registry.read_text())
+        self.nodes = {k: v for k, v in reg.items() if not k.startswith("_")}
+        self.default_node = reg.get("_default")
+        self.warned: set[str] = set()
         self.events: dict[tuple[str, int], tuple[float, EventState]] = {}
-        self.feedback = feedback or []          # hop 5: {track_id, lat, lon, speed_mps, heading_deg}; latest wins
+        # hop 5: {track_id, lat, lon, speed_mps, heading_deg[, t_utc]}. Without t_utc (open point 9) the last message
+        # of each track wins; with it, the latest message at most 10 s before the detection.
+        self.feedback = feedback or []
+        import sklearn
+        if sklearn.__version__ != self.meta.get("sklearn"):
+            print(f"warning: models saved with scikit-learn {self.meta.get('sklearn')}, running {sklearn.__version__}; "
+                  "install module_c/requirements.txt or rerun module_c/build.py", file=sys.stderr)
 
-    def _radial_speed(self, node: dict) -> float | None:
-        """Velocity feedback (hop 5): nearest track within 5 km of the node. It has no timestamp (open point 9)."""
-        best = None
+    def _radial_speed(self, node: dict, t_utc: datetime) -> float | None:
+        """Velocity feedback (hop 5): per track, the message valid at the detection time; then the track nearest to
+        the node within 5 km. Never the nearest point of a whole flight file, which is the CPA (radial speed 0)."""
+        latest: dict[str, dict] = {}
         for fb in self.feedback:
+            if "t_utc" in fb:
+                age = (t_utc - parse_time(fb["t_utc"])).total_seconds()
+                if not 0 <= age <= 10:
+                    continue
+                if fb["track_id"] in latest and parse_time(latest[fb["track_id"]]["t_utc"]) > parse_time(fb["t_utc"]):
+                    continue
+            latest[fb["track_id"]] = fb                         # without t_utc: the last message of the track wins
+        best = None
+        for fb in latest.values():
             d = float(np.hypot(*enu_m(fb["lat"], fb["lon"], node["lat"], node["lon"])))
             if d < 5000 and (best is None or d < best[0]):
                 best = (d, radial_speed_towards(node["lat"], node["lon"], fb["lat"], fb["lon"], fb["speed_mps"], fb["heading_deg"]))
@@ -90,7 +109,13 @@ class Service:
         node_id = SPEC.node_fmt.format(fr.node_id)
         node = self.nodes.get(node_id)
         if node is None:
-            raise KeyError(f"{node_id} is not in the node registry ({ROOT / 'nodes.json'})")
+            if self.default_node is None:
+                raise KeyError(f"{node_id} is not in the node registry ({ROOT / 'nodes.json'})")
+            node = self.default_node
+            if node_id not in self.warned:
+                self.warned.add(node_id)
+                print(f"warning: {node_id} is not in nodes.json; using _default (position unknown, hpe_m "
+                      f"{node['hpe_m']})", file=sys.stderr)
         t_utc = t_utc_from_offset(received, fr.toa_ms_offset)
         t_s = t_utc.timestamp()
         key = (node_id, fr.tdoa_ref)
@@ -99,7 +124,7 @@ class Service:
         has_doa = bool(node.get("has_doa", False))
         ev.update(t_s, fr, has_doa)
         self.events[key] = (t_s, ev)
-        v_r = self._radial_speed(node)
+        v_r = self._radial_speed(node, t_utc)
         x, info = frame_features(fr, ev, v_radial_mps=v_r)
         proba = self.h1.predict_proba(x[None, :])[0]
         classes = list(self.h1.classes_)
