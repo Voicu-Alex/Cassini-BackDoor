@@ -40,6 +40,7 @@ T = 0.2 + 0.8 · (0.8 · Reach + 0.2 · Spillover)          (normalised)
 Every number is a placeholder recorded in decisions 0019–0027 and 0036–0040 (`docs/DECISIONS.md`).
 
 ## Team AHP: fill this in
+In (decision 0072): `omar.csv` and `ciobo.csv`, with `voicu.csv` a copy of Omar's and `flavius.csv` of Ciobo's. A teammate who fills in their own replaces the copy, then rebuilds.
 Copy `ahp/template.csv` to `ahp/<yourname>.csv` and fill in the upper triangle. Each cell says how much more important the row criterion is than the column criterion, on a 1–9 scale; use `1/3` when it is less important. Rerun the build: it combines all files and reports CR, which must be under 0.10.
 
 ## Check 5: strike targets (`ref/`)

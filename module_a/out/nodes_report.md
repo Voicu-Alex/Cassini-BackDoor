@@ -25,17 +25,17 @@ Design sweep (sparse to dense; the first level that passes is kept):
 | Planning level | Reach at 500 m altitude | Nodes | Worst site ≥ 60 s | Mean site | N-1 worst | Pass |
 |---|---|---|---|---|---|---|
 | frame in ≥ 50% of seconds | 2320 m | 199 | 82.4% | 99.3% | - | no |
-| frame in ≥ 60% of seconds | 2070 m | 219 | 78.9% | 98.8% | - | no |
-| frame in ≥ 70% of seconds | 1810 m | 246 | 82.2% | 99.0% | - | no |
-| frame in ≥ 80% of seconds | 1010 m | 435 | 81.7% | 98.9% | - | no |
+| frame in ≥ 60% of seconds | 2070 m | 218 | 79.8% | 98.9% | - | no |
+| frame in ≥ 70% of seconds | 1810 m | 246 | 81.7% | 98.9% | - | no |
+| frame in ≥ 80% of seconds | 1010 m | 435 | 80.9% | 98.8% | - | no |
 
 | Plan | Attacks confirmed ≥ 60 s before impact (all focus sites) |
 |---|---|
 | Previous method (81 nodes: 2 km disc, 1 node counts), Shahed | **80.7 %** |
 | This plan (199 nodes), Shahed-class | **97.5 %** |
-| This plan, Shahed-class, coast 10 dB louder | **88.7 %** |
-| This plan, Gerbera-class decoy | **86.4 %** |
-| This plan, Gerbera-class decoy, coast 10 dB louder | **23.2 %** |
+| This plan, Shahed-class, coast 10 dB louder | **88.6 %** |
+| This plan, Gerbera-class decoy | **86.3 %** |
+| This plan, Gerbera-class decoy, coast 10 dB louder | **23.3 %** |
 
 Target: ≥ 95 % per site, and ≥ 90 % with any one node lost (N-1, at 500 m).
 
@@ -57,7 +57,7 @@ Sea-side attacks (the point 3 km out toward the attacker is at sea) can only be 
 | S-093 | Portul Isaccea | 100.0% | 100.0% (140°) | 142 s / 140 s / 136 s | 100.0% | yes |
 | S-110 | port near Sulina | 82.4% | - | 0 s / 0 s / 0 s | 77.8% | **no** |
 | S-111 | port near Tudor Vladimirescu | 100.0% | - | 151 s / 147 s / 147 s | 100.0% | yes |
-| S-114 | Rompetrol Rafinare | 100.0% | - | 81 s / 79 s / 75 s | 100.0% | yes |
+| S-114 | Rompetrol Rafinare | 100.0% | - | 81 s / 79 s / 75 s | 97.2% | yes |
 | S-115 | Centrala Fotovoltaica Isaccea | 100.0% | - | 154 s / 152 s / 151 s | 100.0% | yes |
 | S-122 | Isaccea | 100.0% | - | 147 s / 150 s / 147 s | 100.0% | yes |
 | S-123 | Isaccea-Oraș | 100.0% | 100.0% (50°) | 155 s / 151 s / 148 s | 100.0% | yes |
@@ -74,22 +74,22 @@ Sea-side attacks (the point 3 km out toward the attacker is at sea) can only be 
 
 | Layer | Nodes | Total | Tier-weighted ring weight heard |
 |---|---|---|---|
-| 1. Detection, greedy to the knee (`detect`) | AC-01 to AC-21 | 21 | 50.6 % |
-| 2. Confirmation fill: 2 nodes on every Tier 1 threat-side point and all round the focus sites (`detect`) | AC-22 to AC-165 | 165 | 71.2 % |
-| 3. Triangulation of the focus sites, threat side (`locate`) | AC-166 to AC-199 | 199 | 71.5 % |
+| 1. Detection, greedy to the knee (`detect`) | AC-01 to AC-21 | 21 | 50.8 % |
+| 2. Confirmation fill: 2 nodes on every Tier 1 threat-side point and all round the focus sites (`detect`) | AC-22 to AC-165 | 165 | 71.3 % |
+| 3. Triangulation of the focus sites, threat side (`locate`) | AC-166 to AC-199 | 199 | 71.6 % |
 
 - Tier 1 threat-side ring points: 636. Heard by ≥ 2: 481 (75.6 %); by ≥ 1: 486. 150 can't be heard from any land candidate (at sea).
 - Focus sites, threat side: 329 points, 275 reachable by 3 candidates. Located (≥ 3 nodes spanning ≥ 60°): **82.1 %**; 5 reachable point(s) can't get the spread.
-- Whole plan, weight heard by ≥ 1 / ≥ 2 / ≥ 3 nodes: 71.5 % / 67.6 % / 56.2 %.
+- Whole plan, weight heard by ≥ 1 / ≥ 2 / ≥ 3 nodes: 71.6 % / 67.6 % / 56.2 %.
 - **Frame:** 199 nodes need a `node_id` of at least 8 bits; the frame has 4 (CONTRACTS open point 7, Ciobo).
 
 ## Greedy curve (detection only)
-- Reach 2320 m. Best achievable: 83.0 % with 182 nodes (the rest is at sea or behind terrain).
-- First 16 nodes: 45.1 %. Terrain blocks 0.1 % of in-range pairs; flat terrain, 21 nodes: 50.6 %.
-- Gerbera-class decoy (reach 380 m), 21 nodes: 7.3 %; best 67.5 % with 1520 nodes.
+- Reach 2320 m. Best achievable: 83.0 % with 186 nodes (the rest is at sea or behind terrain).
+- First 16 nodes: 45.2 %. Terrain blocks 0.1 % of in-range pairs; flat terrain, 21 nodes: 50.8 %.
+- Gerbera-class decoy (reach 380 m), 21 nodes: 7.3 %; best 67.4 % with 1535 nodes.
 
 ## Tier 3 (weight 0)
-- 36 of 113 Tier 3 sites have at least one ring point heard by the plan's nodes.
+- 34 of 112 Tier 3 sites have at least one ring point heard by the plan's nodes.
 
 ## Per site (share of the ring weight heard, whole plan)
 
@@ -169,11 +169,11 @@ Sea-side attacks (the point 3 km out toward the attacker is at sea) can only be 
 | S-119 | Cernavodă | 2 | 88.3% |
 | S-192 | Captare și complex pompare Constanța Nord | 2 | 87.4% |
 | S-184 | thermal plant near Luminița | 2 | 86.1% |
+| S-079 | Spitalul de Psihiatrie Palazu Mare | 2 | 85.9% |
 | S-148 | Stația de transformare 110/6kV SNC - Port I | 2 | 85.8% |
 | S-199 | Sursa Apă Cișmea II | 2 | 83.5% |
 | S-071 | Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța | 2 | 82.6% |
 | S-025 | bridge near Stațiunea Zoologică Marină Agigea | 2 | 79.2% |
-| S-142 | Stația de transformare 110/20/6kV Port III | 2 | 76.6% |
 | S-147 | Stația de transformare 110/6kV Port II | 2 | 76.6% |
 | S-053 | Clinica Medstar 2000 | 2 | 76.6% |
 | S-195 | Sursa Apă Caragea Dermen | 2 | 75.0% |
@@ -188,30 +188,31 @@ Sea-side attacks (the point 3 km out toward the attacker is at sea) can only be 
 | S-013 | 806 | 2 | 64.9% |
 | S-049 | Cabinet Medico-Sanitar de Frontiera Port Constanța | 2 | 64.1% |
 | S-174 | substation near Sulina | 2 | 63.6% |
+| S-066 | Secția Pneumologie TBC a SJU Constanța | 2 | 63.0% |
 | S-052 | Centrul Medical Județean Constanța al Ministerului de Afaceri Interne | 2 | 60.4% |
 | S-024 | bridge near Stațiunea Zoologică Marină Agigea | 2 | 58.1% |
 | S-060 | Leprozeria Tichilești | 2 | 42.5% |
 | S-100 | Portului | 2 | 26.4% |
 | S-205 | Cernavodă Wind Farm | 2 | 23.7% |
+| S-027 | bridge near Venus | 2 | 16.3% |
 | S-047 | industrial site near Tuzla (unconfirmed Neptun Deep onshore) | 2 | 0.0% |
 | S-078 | Spitalul Măcin | 2 | 0.0% |
 | S-085 | Green Village Marina | 2 | 0.0% |
 | S-096 | Portul Sfântu Gheorghe | 2 | 0.0% |
 | S-099 | Portul Turcoaia | 2 | 0.0% |
 | S-102 | port near Castelu | 2 | 0.0% |
-| S-105 | port near Lunca | 2 | 0.0% |
 | S-109 | port near Murfatlar | 2 | 0.0% |
 | S-112 | port near Turcoaia | 2 | 0.0% |
 | S-113 | port near Vișina | 2 | 0.0% |
 | S-126 | Măcin | 2 | 0.0% |
 | S-159 | Trestenic | 2 | 0.0% |
 | S-179 | substation near Valea Nucarilor | 2 | 0.0% |
-| S-180 | substation near Valea Nucarilor | 2 | 0.0% |
 | S-200 | Agighiol Wind Farm | 2 | 0.0% |
 | S-213 | Nalbant | 2 | 0.0% |
 | S-223 | Parcul Eolian Trestenic | 2 | 0.0% |
+| S-226 | Sarichioi Wind Farm | 2 | 0.0% |
 | S-227 | Sălbatica Wind Farm | 2 | 0.0% |
 
-18 Tier 1-2 sites have no ring point heard.
+17 Tier 1-2 sites have no ring point heard.
 
 Data: sites © OpenStreetMap contributors (ODbL). DEM: Copernicus GLO-90, © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA.

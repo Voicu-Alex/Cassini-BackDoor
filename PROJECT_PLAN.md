@@ -316,7 +316,7 @@ An asset with nothing behind it scores low however many people live nearby, and 
 3. Check the **consistency ratio CR < 0.10**; if not, revisit the comparisons.
 4. There is no mentor input.
 
-**Placeholder weights until the matrices are in:** C1 0.333 · C2 0.267 · C3 0.200 · C4 0.200 (the old starting weights 0.25 / 0.20 / 0.15 / 0.15, renormalised).
+**Team weights:** C1 0.344 · C2 0.240 · C3 0.255 · C4 0.161, CR 0.013. Four files but two judgements: Voicu's is a copy of Omar's and Flavius's of Ciobo's, with their approval, and Ciobo's was filled in by his agent (decision [0072](docs/decisions/0072-team-ahp-matrices-two-judgements.md)). They replace the placeholder C1 0.333 · C2 0.267 · C3 0.200 · C4 0.200; Tier 1 is unchanged and 7 sites move between Tiers 2 and 3.
 
 **Tiers** (cut-offs by quantile of the base run, decision 0022; first run: S ≥ 26.2 and S ≥ 20.5):
 - **Tier 1** (top 15 %): permanent sensor coverage, alert immediately, MApN cued.
@@ -362,8 +362,8 @@ From the tier map, compute where acoustic nodes should go. Built in `module_a/pl
    - **Sulina port (S-110) fails** (82.4 % on land, 0 s from its worst direction). It sits in the Danube Delta, where the DEM reads 0 m and the sea filter removes every candidate node. Fixing it needs candidates placed by hand on Sulina's town and jetties.
    - Against the same judge, the previous method (81 nodes, 2 km disc, one node counts) stops 80.7 % of attacks; this plan stops 97.5 %.
    - **Still open:**
-     - Shahed on a coast 10 dB louder: 88.7 %;
-     - Gerbera decoys: 86.4 %, and 23.2 % on a loud coast;
+     - Shahed on a coast 10 dB louder: 88.6 %;
+     - Gerbera decoys: 86.3 %, and 23.3 % on a loud coast;
      - small multirotors, which perimeter nodes can't cover.
    - The warning assumes a terrestrial alert link. Kinéis alone waits 5–15 min for a pass (WEAKNESSES W1).
    - 199 nodes need an 8-bit `node_id`; the frame has 4 (CONTRACTS open point 7, Ciobo).
@@ -380,7 +380,7 @@ From the tier map, compute where acoustic nodes should go. Built in `module_a/pl
 
 Six checks, pass bars pre-registered in decision [0036](docs/decisions/0036-module-a-preregistered-judges.md), run in `module_a/build.py` and written to `module_a/out/report.md`. Every AUC has a 95% bootstrap CI. The results below are from the run of 2026-11-28, after the two extraction fixes of decision [0039](docs/decisions/0039-extraction-fixes-after-results.md), which also gives the numbers before them.
 1. **Spillover back-test:** Spillover built only from incidents before 2026-08-01, scored against incidents after it (within 15 km of the site). **PASS:** 0.764 [0.665, 0.854] against 0.702 for distance to the border alone. The paired CI of the difference (−0.005 to +0.129) includes 0, so the edge is not significant. (The first build tested the full score and failed: 0.655 vs 0.726, decision 0023.)
-2. **Stability:** ≥ 80 % of Tier 1 sites with `p_tier1` > 0.9. **PASS**, 85 %. The team AHP needs CR < 0.10, **pending** the matrices.
+2. **Stability:** ≥ 80 % of Tier 1 sites with `p_tier1` > 0.9. **PASS**, 83 % (85 % with the placeholder weights). The team AHP needs CR < 0.10: **PASS**, 0.013, from two judgements in four files (decision [0072](docs/decisions/0072-team-ahp-matrices-two-judgements.md)).
 3. **Red team** (replaces the mentor's blind ranking, decision 0020): at most 5 sites two tiers away from an attack planner's ranking. **PASS**, 3: one override, plus Tulcea county hospital and a Tulcea wastewater plant, which population and spillover lift.
 4. **Schema check** of `sites.geojson` against `docs/CONTRACTS.md`: **PASS**.
 5. **Strike targets:** struck vs. unstruck assets on the Ukrainian Danube bank, scored by Cons × Need. Needs ≥ 10 strikes with two independent non-GDELT sources each. **Not run / underpowered:** 2 strikes meet the source rule (`module_a/ref/rejected.csv` lists the other candidates and why each was dropped), and OSM has no port polygons for Reni or Izmail under the tags queried.

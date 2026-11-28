@@ -327,7 +327,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-143",
      "S-146",
      "S-147",
@@ -363,7 +362,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/20kV Baba Novac",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
@@ -409,6 +407,7 @@
      "S-039",
      "S-044",
      "S-051",
+     "S-066",
      "S-081",
      "S-086",
      "S-090",
@@ -417,7 +416,6 @@
      "S-098",
      "S-139",
      "S-141",
-     "S-142",
      "S-147",
      "S-148",
      "S-182"
@@ -440,6 +438,7 @@
      "fuel storage near Constanța",
      "fuel storage near Sanatoriul Agigea",
      "Centru De Excelență Clinică Fundația Baylor",
+     "Secția Pneumologie TBC a SJU Constanța",
      "hospital near Constanța",
      "Marina Eforie",
      "Portul Constanța",
@@ -448,7 +447,6 @@
      "Portul Tomis",
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6kV Port II",
      "Stația de transformare 110/6kV SNC - Port I",
      "CET Palas"
@@ -479,6 +477,7 @@
      "S-053",
      "S-057",
      "S-071",
+     "S-079",
      "S-097",
      "S-098",
      "S-138",
@@ -501,6 +500,7 @@
      "Clinica Medstar 2000",
      "Euromaterna",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul de Psihiatrie Palazu Mare",
      "Portul Tomis",
      "Portul Tomis",
      "Stația de transformare 110/20 kV Tăbăcărie",
@@ -601,7 +601,6 @@
      "S-098",
      "S-139",
      "S-141",
-     "S-142",
      "S-146",
      "S-147",
      "S-148",
@@ -635,7 +634,6 @@
      "Portul Tomis",
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
      "Stația de transformare 110/6kV SNC - Port I",
@@ -844,12 +842,44 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     28.57682,
+     43.83791
+    ]
+   },
+   "properties": {
+    "node_id": "AC-12",
+    "role": "detect",
+    "lat": 43.83791,
+    "lon": 28.57682,
+    "alt_m": 6.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      28.66653,
      44.37683
     ]
    },
    "properties": {
-    "node_id": "AC-12",
+    "node_id": "AC-13",
     "role": "detect",
     "lat": 44.37683,
     "lon": 28.66653,
@@ -874,28 +904,34 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     28.57682,
-     43.83791
+     28.60687,
+     44.26064
     ]
    },
    "properties": {
-    "node_id": "AC-13",
+    "node_id": "AC-14",
     "role": "detect",
-    "lat": 43.83791,
-    "lon": 28.57682,
-    "alt_m": 6.9,
+    "lat": 44.26064,
+    "lon": 28.60687,
+    "alt_m": 4.0,
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
-     "S-021",
-     "S-032",
-     "S-084",
-     "S-101"
+     "S-079",
+     "S-100",
+     "S-107",
+     "S-108",
+     "S-192",
+     "S-195",
+     "S-199"
     ],
     "covered_site_names": [
-     "bridge near Mangalia",
-     "fuel storage near 2 Mai",
-     "Damen Shipyards Mangalia",
-     "Quay C"
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portului",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Captare și complex pompare Constanța Nord",
+     "Sursa Apă Caragea Dermen",
+     "Sursa Apă Cișmea II"
     ]
    }
   },
@@ -909,7 +945,7 @@
     ]
    },
    "properties": {
-    "node_id": "AC-14",
+    "node_id": "AC-15",
     "role": "detect",
     "lat": 45.27942,
     "lon": 28.49513,
@@ -941,7 +977,7 @@
     ]
    },
    "properties": {
-    "node_id": "AC-15",
+    "node_id": "AC-16",
     "role": "detect",
     "lat": 44.36153,
     "lon": 28.06373,
@@ -971,7 +1007,7 @@
     ]
    },
    "properties": {
-    "node_id": "AC-16",
+    "node_id": "AC-17",
     "role": "detect",
     "lat": 44.10782,
     "lon": 28.59023,
@@ -994,11 +1030,11 @@
      "S-041",
      "S-043",
      "S-044",
+     "S-066",
      "S-086",
      "S-090",
      "S-091",
-     "S-141",
-     "S-142"
+     "S-141"
     ],
     "covered_site_names": [
      "800",
@@ -1017,45 +1053,11 @@
      "fuel storage near Lazu",
      "fuel storage near Sanatoriul Agigea",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Marina Eforie",
      "Portul Constanța",
      "Portul Constanța Sud - Agigea",
-     "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III"
-    ]
-   }
-  },
-  {
-   "type": "Feature",
-   "geometry": {
-    "type": "Point",
-    "coordinates": [
-     28.60687,
-     44.26064
-    ]
-   },
-   "properties": {
-    "node_id": "AC-17",
-    "role": "detect",
-    "lat": 44.26064,
-    "lon": 28.60687,
-    "alt_m": 4.0,
-    "acoustic_horizon_m": 2320.0,
-    "covered_sites": [
-     "S-100",
-     "S-107",
-     "S-108",
-     "S-192",
-     "S-195",
-     "S-199"
-    ],
-    "covered_site_names": [
-     "Portului",
-     "port near Mamaia",
-     "port near Mamaia",
-     "Captare și complex pompare Constanța Nord",
-     "Sursa Apă Caragea Dermen",
-     "Sursa Apă Cișmea II"
+     "Stația de transformare 110/20/6kV Petrol Sud"
     ]
    }
   },
@@ -1085,6 +1087,7 @@
      "S-052",
      "S-057",
      "S-071",
+     "S-079",
      "S-098",
      "S-107",
      "S-108",
@@ -1111,6 +1114,7 @@
      "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
      "Euromaterna",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul de Psihiatrie Palazu Mare",
      "Portul Tomis",
      "port near Mamaia",
      "port near Mamaia",
@@ -1942,11 +1946,11 @@
      "S-041",
      "S-044",
      "S-051",
+     "S-066",
      "S-086",
      "S-090",
      "S-091",
      "S-141",
-     "S-142",
      "S-147"
     ],
     "covered_site_names": [
@@ -1968,11 +1972,11 @@
      "fuel storage near Lazu",
      "fuel storage near Sanatoriul Agigea",
      "Centru De Excelență Clinică Fundația Baylor",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Marina Eforie",
      "Portul Constanța",
      "Portul Constanța Sud - Agigea",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6kV Port II"
     ]
    }
@@ -2053,6 +2057,7 @@
      "S-070",
      "S-071",
      "S-072",
+     "S-079",
      "S-081",
      "S-090",
      "S-097",
@@ -2093,6 +2098,7 @@
      "Spitalul Clinic Căi Ferate Constanța",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
      "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
      "hospital near Constanța",
      "Portul Constanța",
      "Portul Tomis",
@@ -2193,7 +2199,6 @@
      "S-098",
      "S-139",
      "S-141",
-     "S-142",
      "S-146",
      "S-147",
      "S-148",
@@ -2228,7 +2233,6 @@
      "Portul Tomis",
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
      "Stația de transformare 110/6kV SNC - Port I",
@@ -2317,12 +2321,14 @@
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
      "S-021",
+     "S-027",
      "S-032",
      "S-084",
      "S-101"
     ],
     "covered_site_names": [
      "bridge near Mangalia",
+     "bridge near Venus",
      "fuel storage near 2 Mai",
      "Damen Shipyards Mangalia",
      "Quay C"
@@ -2374,7 +2380,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-146",
      "S-148",
      "S-154",
@@ -2411,7 +2416,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV SNC - Port I",
      "Stație electrică de transformare 110kV",
@@ -2722,12 +2726,14 @@
     "alt_m": 4.0,
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
+     "S-079",
      "S-100",
      "S-107",
      "S-108",
      "S-195"
     ],
     "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
      "Portului",
      "port near Mamaia",
      "port near Mamaia",
@@ -3131,6 +3137,7 @@
      "S-070",
      "S-071",
      "S-072",
+     "S-079",
      "S-097",
      "S-098",
      "S-108",
@@ -3167,6 +3174,7 @@
      "Spitalul Clinic Căi Ferate Constanța",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
      "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
      "Portul Tomis",
      "Portul Tomis",
      "port near Mamaia",
@@ -3377,12 +3385,14 @@
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
      "S-021",
+     "S-027",
      "S-032",
      "S-084",
      "S-101"
     ],
     "covered_site_names": [
      "bridge near Mangalia",
+     "bridge near Venus",
      "fuel storage near 2 Mai",
      "Damen Shipyards Mangalia",
      "Quay C"
@@ -3407,12 +3417,14 @@
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
      "S-021",
+     "S-027",
      "S-032",
      "S-084",
      "S-101"
     ],
     "covered_site_names": [
      "bridge near Mangalia",
+     "bridge near Venus",
      "fuel storage near 2 Mai",
      "Damen Shipyards Mangalia",
      "Quay C"
@@ -3441,6 +3453,7 @@
      "S-024",
      "S-025",
      "S-043",
+     "S-066",
      "S-091"
     ],
     "covered_site_names": [
@@ -3449,6 +3462,7 @@
      "bridge near Stațiunea Zoologică Marină Agigea",
      "bridge near Stațiunea Zoologică Marină Agigea",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Portul Constanța Sud - Agigea"
     ]
    }
@@ -3475,6 +3489,7 @@
      "S-024",
      "S-025",
      "S-043",
+     "S-066",
      "S-091"
     ],
     "covered_site_names": [
@@ -3483,6 +3498,7 @@
      "bridge near Stațiunea Zoologică Marină Agigea",
      "bridge near Stațiunea Zoologică Marină Agigea",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Portul Constanța Sud - Agigea"
     ]
    }
@@ -4543,11 +4559,11 @@
      "S-041",
      "S-043",
      "S-044",
+     "S-066",
      "S-086",
      "S-090",
      "S-091",
-     "S-141",
-     "S-142"
+     "S-141"
     ],
     "covered_site_names": [
      "800",
@@ -4565,11 +4581,11 @@
      "fuel storage near Lazu",
      "fuel storage near Sanatoriul Agigea",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Marina Eforie",
      "Portul Constanța",
      "Portul Constanța Sud - Agigea",
-     "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III"
+     "Stația de transformare 110/20/6kV Petrol Sud"
     ]
    }
   },
@@ -4606,6 +4622,7 @@
      "S-053",
      "S-059",
      "S-062",
+     "S-066",
      "S-067",
      "S-069",
      "S-070",
@@ -4618,7 +4635,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-146",
      "S-148",
      "S-154",
@@ -4642,6 +4658,7 @@
      "Clinica Medstar 2000",
      "Heka Hospital",
      "Policlinica CFR",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Servicii Imagistică Armonia",
      "Spitalul Clinic C.F. Constanța",
      "Spitalul Clinic Căi Ferate Constanța",
@@ -4654,7 +4671,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV SNC - Port I",
      "Stație electrică de transformare 110kV",
@@ -4869,10 +4885,10 @@
      "S-040",
      "S-041",
      "S-044",
+     "S-066",
      "S-086",
      "S-090",
      "S-141",
-     "S-142",
      "S-147"
     ],
     "covered_site_names": [
@@ -4889,10 +4905,10 @@
      "fuel storage near Lazu",
      "fuel storage near Lazu",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Marina Eforie",
      "Portul Constanța",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/6kV Port II"
     ]
    }
@@ -5175,12 +5191,14 @@
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
      "S-021",
+     "S-027",
      "S-032",
      "S-084",
      "S-101"
     ],
     "covered_site_names": [
      "bridge near Mangalia",
+     "bridge near Venus",
      "fuel storage near 2 Mai",
      "Damen Shipyards Mangalia",
      "Quay C"
@@ -5218,8 +5236,7 @@
      "S-044",
      "S-086",
      "S-090",
-     "S-141",
-     "S-142"
+     "S-141"
     ],
     "covered_site_names": [
      "800",
@@ -5236,8 +5253,7 @@
      "fuel storage near Sanatoriul Agigea",
      "Marina Eforie",
      "Portul Constanța",
-     "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III"
+     "Stația de transformare 110/20/6kV Petrol Sud"
     ]
    }
   },
@@ -5283,7 +5299,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-143",
      "S-146",
      "S-147",
@@ -5321,7 +5336,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/20kV Baba Novac",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
@@ -5378,12 +5392,14 @@
     "alt_m": 6.3,
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
+     "S-079",
      "S-100",
      "S-107",
      "S-108",
      "S-195"
     ],
     "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
      "Portului",
      "port near Mamaia",
      "port near Mamaia",
@@ -5408,12 +5424,14 @@
     "alt_m": 6.3,
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
+     "S-079",
      "S-100",
      "S-107",
      "S-108",
      "S-195"
     ],
     "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
      "Portului",
      "port near Mamaia",
      "port near Mamaia",
@@ -5609,12 +5627,14 @@
     "acoustic_horizon_m": 2320.0,
     "covered_sites": [
      "S-021",
+     "S-027",
      "S-032",
      "S-084",
      "S-101"
     ],
     "covered_site_names": [
      "bridge near Mangalia",
+     "bridge near Venus",
      "fuel storage near 2 Mai",
      "Damen Shipyards Mangalia",
      "Quay C"
@@ -5643,6 +5663,7 @@
      "S-024",
      "S-025",
      "S-043",
+     "S-066",
      "S-091"
     ],
     "covered_site_names": [
@@ -5651,6 +5672,7 @@
      "bridge near Stațiunea Zoologică Marină Agigea",
      "bridge near Stațiunea Zoologică Marină Agigea",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Portul Constanța Sud - Agigea"
     ]
    }
@@ -5676,6 +5698,7 @@
      "S-024",
      "S-025",
      "S-043",
+     "S-066",
      "S-086",
      "S-091"
     ],
@@ -5684,6 +5707,7 @@
      "bridge near Stațiunea Zoologică Marină Agigea",
      "bridge near Stațiunea Zoologică Marină Agigea",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Marina Eforie",
      "Portul Constanța Sud - Agigea"
     ]
@@ -5763,6 +5787,7 @@
      "S-051",
      "S-059",
      "S-062",
+     "S-066",
      "S-067",
      "S-069",
      "S-070",
@@ -5797,6 +5822,7 @@
      "Centru De Excelență Clinică Fundația Baylor",
      "Heka Hospital",
      "Policlinica CFR",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Servicii Imagistică Armonia",
      "Spitalul Clinic C.F. Constanța",
      "Spitalul Clinic Căi Ferate Constanța",
@@ -5854,7 +5880,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-143",
      "S-146",
      "S-147",
@@ -5887,7 +5912,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/20kV Baba Novac",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
@@ -5941,7 +5965,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-143",
      "S-146",
      "S-147",
@@ -5976,7 +5999,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/20kV Baba Novac",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
@@ -6133,6 +6155,7 @@
      "S-070",
      "S-071",
      "S-072",
+     "S-079",
      "S-081",
      "S-090",
      "S-097",
@@ -6179,6 +6202,7 @@
      "Spitalul Clinic Căi Ferate Constanța",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
      "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
      "hospital near Constanța",
      "Portul Constanța",
      "Portul Tomis",
@@ -6976,7 +7000,6 @@
      "S-139",
      "S-140",
      "S-141",
-     "S-142",
      "S-143",
      "S-146",
      "S-147",
@@ -7017,7 +7040,6 @@
      "Stația de transformare 110/20/10 kV Abator",
      "Stația de transformare 110/20/10kV Centru 1",
      "Stația de transformare 110/20/6kV Petrol Sud",
-     "Stația de transformare 110/20/6kV Port III",
      "Stația de transformare 110/20kV Baba Novac",
      "Stația de transformare 110/6 kV Palas Sud",
      "Stația de transformare 110/6kV Port II",
@@ -7240,6 +7262,7 @@
      "S-025",
      "S-040",
      "S-043",
+     "S-066",
      "S-086",
      "S-091"
     ],
@@ -7250,6 +7273,7 @@
      "bridge near Stațiunea Zoologică Marină Agigea",
      "fuel storage near Lazu",
      "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
      "Marina Eforie",
      "Portul Constanța Sud - Agigea"
     ]
@@ -7299,6 +7323,7 @@
      "S-070",
      "S-071",
      "S-072",
+     "S-079",
      "S-081",
      "S-090",
      "S-097",
@@ -7352,6 +7377,7 @@
      "Spitalul Clinic Căi Ferate Constanța",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
      "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
      "hospital near Constanța",
      "Portul Constanța",
      "Portul Tomis",
@@ -7732,6 +7758,7 @@
      "S-070",
      "S-071",
      "S-072",
+     "S-079",
      "S-081",
      "S-090",
      "S-097",
@@ -7775,6 +7802,7 @@
      "Spitalul Clinic Căi Ferate Constanța",
      "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
      "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
      "hospital near Constanța",
      "Portul Constanța",
      "Portul Tomis",
