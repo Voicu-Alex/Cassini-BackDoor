@@ -24,3 +24,10 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0016](decisions/0016-no-ground-cameras.md) | 2026-11-28 | ciobo | Ground cameras (Mod C4) are removed; YOLO11 runs only on Sentinel-1 radar
 - [0017](decisions/0017-contracts-file-and-decision-log.md) | 2026-11-28 | voicu + voicu-claude | Interfaces live in docs/CONTRACTS.md, each decision gets one file in docs/decisions/, and AGENTS.md makes both mandatory
 - [0018](decisions/0018-plan-links-to-contracts.md) | 2026-11-28 | voicu + voicu-claude | The plan and ARCHITECTURE_FLOW.md link to docs/CONTRACTS.md instead of repeating the contracts
+- [0019](decisions/0019-multiplicative-site-risk.md) | 2026-11-28 | omar + omar-claude | The site score is threat × consequence, not a weighted sum
+- [0020](decisions/0020-team-ahp-no-mentor.md) | 2026-11-28 | omar + omar-claude | AHP weights come from the four team members; no mentor input
+- [0021](decisions/0021-site-list-from-osm.md) | 2026-11-28 | omar + omar-claude | The site list is extracted from OSM, with 14 categories
+- [0022](decisions/0022-criteria-placeholders-and-tiers.md) | 2026-11-28 | omar + omar-claude | Placeholder values for C1–C7, the tier cut-offs and the ring radii
+- [0023](decisions/0023-threat-surface.md) | 2026-11-28 | omar + omar-claude | The threat term T is a smooth surface from incidents, C1 cells and distance to the border
+- [0024](decisions/0024-spillover-layer.md) | 2026-11-28 | omar + omar-claude | A separate spillover-exposure layer for settlements near the Danube border
+- [0025](decisions/0025-module-a-tooling.md) | 2026-11-28 | omar + omar-claude | Module A tooling: one script, its own venv, no GDAL stack

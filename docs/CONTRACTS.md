@@ -12,7 +12,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | Module | Owner | Produces | Consumes | Status |
 |---|---|---|---|---|
 | C1 Space layer (`Machine Learning/`) | Flavius | C1 files | Copernicus, Global Fishing Watch, GPSJam, GDELT, NAVAREA III | built |
-| A Site map and tiers | Omar | `sites.geojson`, `nodes_plan.geojson` | C1 files, OSM, Copernicus | planned |
+| A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` planned |
 | B Edge node and Kinéis uplink | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | planned |
 | C2/C3 Acoustic ML | Flavius | `detection` | 23-byte frame, velocity feedback | planned |
 | D Tracker | Voicu | `track`, velocity feedback | `detection`, `sites.geojson`, `sar_vessel_scan.csv` | planned |
@@ -23,12 +23,13 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 |---|---|---|---|---|
 | 0 | C1 → A, D, E | [C1 files](#c1-files-hop-0) | files committed in `Machine Learning/data/outputs/` | the committed one-year outputs |
 | 1 | A → B | [`nodes_plan.geojson`](#nodes_plangeojson-hop-1) | file in the repo | manual coordinates around the demo site (for example Constanța Port, Petromidia or Neptun Deep) |
-| 2 | A → D, E | [`sites.geojson`](#sitesgeojson-hop-2) | file in the repo | a pre-baked file committed at H8 |
+| 2 | A → D, E | [`sites.geojson`](#sitesgeojson-hop-2) | file in the repo: `module_a/out/sites.geojson` | the committed file |
 | 3 | B → C2/C3 | [23-byte frame](#23-byte-frame-hop-3) | Kinéis KIM1 `AT+TX` → Kinéis satellites → Verhaert Connect (AllThingsTalk MQTT), decoded with `ABCL Converter.json` | USB serial or a local JSON bridge; replay of recorded frames |
 | 4 | C2/C3 → D, E | [`detection`](#detection-hop-4) | "WebSocket/HTTP", not fixed (open point 1) | recorded frames replayed through live inference |
 | 5 | D → C2/C3 | [velocity feedback](#velocity-feedback-hop-5) | "internal pub/sub", not fixed (open point 1) | C uses the node's own `doppler_slope` (byte 9) and the Doppler-invariant harmonic ratios (H₂ − H₁ and H₄ − H₂) only |
 | 6 | D → E | [`track`](#track-hop-6) | "WebSocket/HTTP", not fixed (open point 1) | constant-velocity Kalman baseline |
 | 7 | E → operators, MApN, STS, ISU, insurers | live map (H3 forecast, dark vessels, sites, tracks), alert cards, interference map, damage report (PDF, GeoJSON) | FastAPI with a Leaflet or Streamlit UI | recorded video of the scripted replay (plan §17) |
+| 8 | A → E | [`spillover.geojson`](#spillovergeojson-hop-8) (proposed, open point 14) | file in the repo: `module_a/out/spillover.geojson` | the committed file |
 
 ## Conventions
 - Times are UTC, ISO-8601.
@@ -48,7 +49,7 @@ Only C1 reads any. All are optional and come from `Machine Learning/.env` (templ
 | `GDELT_SOURCE_LANG`, `GDELT_DOC_REQUEST_BUDGET`, `SEALAGOM_COASTAL_IDS`, `SH_CATALOG_URL` | C1 | Optional tuning. Defaults in `Machine Learning/src/config.py` |
 
 ## Entry points
-Run from `Machine Learning/` (C1). Modules A, B, D and E have none yet.
+Run from `Machine Learning/` (C1). Modules B, D and E have none yet. Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites everything in `module_a/out/`.
 | Command | Does |
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
@@ -80,6 +81,9 @@ ForecastMethod = lightgbm | sklearn_hgb | persistence | recent_mean | history | 
 TileStatus     = ok | rfi_suspected | no_data
 SurfaceType    = open_sea | coastal_border           # open_sea = on water, 5 km or more from shore
 CoverageClass  = covered | sparse | no_coverage      # GPSJam flights over the cell
+SiteCategory   = nuclear_plant | refinery | fuel_storage | gas_facility | thermal_plant | wind_farm | solar_farm
+               | substation | port | bridge | water_treatment | wastewater_plant | hospital | border_crossing
+                                                  # military sites are context only, never in sites.geojson (decision 0021)
 ThreatCategory = uav_usv_drone | vessel_attack | sea_mine | gnss_interference | dark_vessel_ais
                | smuggling_illicit | border_infra_anomaly | terrorism_sabotage | other
 ```
@@ -167,13 +171,13 @@ Named in the plan or in the ML docs but not in the repo: `s1_rfi_map.png` (on th
 Planned. GeoJSON, one feature per proposed node, with `node_id`, `lat`, `lon`, `alt_m`, `acoustic_horizon_m`, `covered_sites[]`. The plan has no example.
 
 ### `sites.geojson` (hop 2)
-Planned. A GeoJSON FeatureCollection with one feature per site. Each feature is `{"type": "Feature", "properties": {…}, "geometry": {"type": "Polygon", "coordinates": [[…]]}}`, and its properties are:
+Built (first pass, `module_a/out/sites.geojson`, written by `module_a/build.py`). A GeoJSON FeatureCollection with one feature per site. Each feature is `{"type": "Feature", "properties": {…}, "geometry": {"type": "Polygon", "coordinates": [[…]]}}`, and its properties are:
 | Property | Type | Meaning |
 |---|---|---|
-| `site_id` | str | |
-| `name` | str | |
-| `category` | str | Example: `fuel_storage` |
-| `C` | object | `C1` to `C7`, each 0–1. The criteria are defined in plan §9.4 |
+| `site_id` | str | `S-001`… Assigned by sorting on category then name, so an id can change when OSM changes. Don't store ids across runs |
+| `name` | str | OSM name, or `<category> near <nearest village>` when OSM has none |
+| `category` | SiteCategory | |
+| `C` | object | `C1` to `C7`, each 0–1. The criteria are defined in plan §9.4. `C5` holds the threat term T (decision 0019) |
 | `score` | float 0–100 | Importance of the site; higher is more important. Formula and weights: plan §9.4 |
 | `tier` | Tier | 1 is the most important. Thresholds and the override: plan §9.4 |
 | `rank_p05`, `rank_p95` | int | 5 % to 95 % rank interval from the Monte Carlo over weights (plan §9.5) |
@@ -186,6 +190,18 @@ Example of `properties`:
  "C": {"C1": 0.6, "C2": 0.9, "C3": 0.8, "C4": 0.7, "C5": 0.5, "C6": 0.9, "C7": 0.4},
  "score": 72.5, "tier": 1, "rank_p05": 3, "rank_p95": 9, "p_tier1": 0.93, "ring_m": 3000}
 ```
+The data is derived from OpenStreetMap (ODbL): anything that shows it must credit "© OpenStreetMap contributors".
+
+### `spillover.geojson` (hop 8)
+Proposed by Omar (decision 0024). Waiting for the owner of Module E (open point 14). A FeatureCollection of `Point` features: settlements within 20 km of the Romania–Ukraine Danube border, where drones aimed at Ukrainian ports come down. This is collateral exposure for ISU, kept apart from the site score. Sorted by `spillover_score`, highest first.
+| Property | Type | Meaning |
+|---|---|---|
+| `name` | str | OSM settlement name |
+| `place` | str | OSM `place` value: `city`, `town` or `village` |
+| `pop_1km` | int | GHSL 2025 population within 1 km |
+| `T` | float 0–1 | Threat term at the settlement (plan §9.4) |
+| `spillover_score` | float 0–100 | `100 × T × log(1 + pop_1km) / log(1 + max pop_1km)` |
+| `border_km` | float | Distance to the border line |
 
 ### 23-byte frame (hop 3)
 Planned. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes. A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
@@ -333,5 +349,6 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 | 9 | Velocity feedback | No timestamp, no altitude or vertical speed, and no link to the node or detection it should correct | Voicu, Flavius |
 | 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north | Voicu |
 | 11 | Risk and alert rules (plan §13.1) | The plan gives no value for `tier_weight(site)`, for `W(payload)` when the status is `unknown`, for the length of the confirmation window, or for the size of the GNSS penalty | owner of Module E |
-| 12 | `sites.geojson`, `nodes_plan.geojson` | The list of `category` values. The geometry type of the node file | Omar |
+| 12 | `nodes_plan.geojson` | The geometry type of the node file. (The list of `category` values is settled: `SiteCategory`, decision 0021) | Omar |
 | 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold one unmatched detection, at the Constanța anchorage, which is a control area | Voicu, Flavius |
+| 14 | `spillover.geojson` (hop 8) | Proposed by Module A (decision 0024). Does Module E show it, does ISU get it as a separate layer or alert, and are these fields enough? | owner of Module E, Omar |
