@@ -15,7 +15,7 @@ Plan §9.8 lists geopandas, rasterio and osmnx. On Windows these pull in GDAL, a
 - Overpass is queried directly with `requests`, and GHSL is read with `tifffile`.
 - Raw downloads are cached in `module_a/raw/` (git-ignored). Outputs in `module_a/out/` are committed: `sites.geojson`, `spillover.geojson`, `report.md` and `map.html`.
 - Uncertainty runs use a fixed seed (42), so the outputs are reproducible for the same raw data.
-- The map uses OpenStreetMap tiles. CartoDB tiles now need an API key. (Superseded by 0026.)
+- The map uses OpenStreetMap tiles. CartoDB tiles now need an API key.
 - Unstable sites (0.1 ≤ p_tier1 ≤ 0.9) get a dashed outline and a light fill. Folium has no hatch fill, so this replaces the hatching that plan §9.5 asks for.
 - The incident corpus is read from `incidents_corpus.jsonl`, the same records as the parquet file, so pyarrow isn't needed.
 
