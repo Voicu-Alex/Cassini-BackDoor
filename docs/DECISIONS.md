@@ -46,3 +46,16 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0038](decisions/0038-missing-ports-and-tuzla.md) | 2026-11-28 | omar + omar-claude | Midia, Mangalia and Sulina ports are added; an unconfirmed Tuzla site stands in for Neptun Deep onshore
 - [0039](decisions/0039-extraction-fixes-after-results.md) | 2026-11-28 | omar + omar-claude | Two site-extraction fixes, made after the checks had been run
 - [0040](decisions/0040-recency-weighting-and-zones-of-interest.md) | 2026-11-28 | omar + omar-claude | Recent incidents count more, and sites near a recent incident are flagged as zones of interest
+- [0041](decisions/0041-acoustic-horizon.md) | 2026-11-28 | omar + omar-claude | Acoustic horizon of a node: 2 km for Shahed-class drones, 500 m as a sensitivity case
+- [0042](decisions/0042-line-of-sight.md) | 2026-11-28 | omar + omar-claude | Terrain line of sight from a 3 m mast to a target 50 m above the ground
+- [0043](decisions/0043-ring-points-and-direction-weights.md) | 2026-11-28 | omar + omar-claude | What a node must cover: ring points every 10°, weighted by the threat direction
+- [0044](decisions/0044-placement-tier-weights.md) | 2026-11-28 | omar + omar-claude | Tier weights for placement: Tier 1 = 3, Tier 2 = 1, Tier 3 = 0
+- [0045](decisions/0045-candidate-node-locations.md) | 2026-11-28 | omar + omar-claude | Candidate node locations: a 500 m grid within ring + 2 km, on land
+- [0046](decisions/0046-greedy-mclp-and-node-count.md) | 2026-11-28 | omar + omar-claude | Greedy MCLP for detection coverage; the first layer of the node file stops at the knee of the curve (18 nodes)
+- [0047](decisions/0047-dem-glo90-aws.md) | 2026-11-28 | omar + omar-claude | Copernicus DEM GLO-90 from the public AWS bucket
+- [0048](decisions/0048-nodes-plan-contract.md) | 2026-11-28 | omar + omar-claude | `nodes_plan.geojson` as built: Point geometry, site names, nominal horizon; closes open point 12
+- [0049](decisions/0049-placement-tooling.md) | 2026-11-28 | omar + omar-claude | Placement tooling: matplotlib for the curve, a separate script and report
+- [0050](decisions/0050-layered-node-plan.md) | 2026-11-28 | omar + omar-claude | A layered node plan of 79: 18 detect, 43 detection fill on Tier 1, 18 triangulating 5 critical sites; supersedes the knee rule of 0046
+- [0051](decisions/0051-node-preview-map-display.md) | 2026-11-28 | omar + omar-claude | The node map merges rings, hides Tier 2 rings inside Tier 1, merges sensor reach, numbers only the first 18
+- [0052](decisions/0052-measured-sensor-model.md) | 2026-11-28 | omar + omar-claude | Node reach comes from a detection curve measured with Module C's node DSP (Shahed ≥ 50 % of seconds to 2.4 km), not a 2 km disc
+- [0053](decisions/0053-red-team-confirmation-plan.md) | 2026-11-28 | omar + omar-claude | The plan is judged by a red team and confirmation needs 2 nodes: 199 nodes, 23 of 24 focus sites pass on land

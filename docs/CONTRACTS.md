@@ -12,7 +12,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | Module | Owner | Produces | Consumes | Status |
 |---|---|---|---|---|
 | C1 Space layer (`Machine Learning/`) | Flavius | C1 files | Copernicus, Global Fishing Watch, GPSJam, GDELT, NAVAREA III | built |
-| A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` planned |
+| A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` built (first pass, 199 nodes in three layers, decisions 0050, 0053) |
 | B Edge node and Kinéis uplink | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | planned |
 | C2/C3 Acoustic ML (`module_c/`) | Flavius | `detection` | 23-byte frame, velocity feedback | built (v0: trained on synthetic and public recordings, `module_c/README.md`) |
 | D Tracker | Voicu | `track`, velocity feedback | `detection`, `sites.geojson`, `sar_vessel_scan.csv` | planned |
@@ -22,7 +22,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | # | From → to | Contract | Transport | Fallback |
 |---|---|---|---|---|
 | 0 | C1 → A, D, E | [C1 files](#c1-files-hop-0) | files committed in `Machine Learning/data/outputs/` | the committed one-year outputs |
-| 1 | A → B | [`nodes_plan.geojson`](#nodes_plangeojson-hop-1) | file in the repo | manual coordinates around the demo site (for example Constanța Port, Petromidia or Neptun Deep) |
+| 1 | A → B | [`nodes_plan.geojson`](#nodes_plangeojson-hop-1) | file in the repo: `module_a/out/nodes_plan.geojson` | manual coordinates around the demo site (for example Constanța Port, Petromidia or Neptun Deep) |
 | 2 | A → D, E | [`sites.geojson`](#sitesgeojson-hop-2) | file in the repo: `module_a/out/sites.geojson` | the committed file |
 | 3 | B → C2/C3 | [23-byte frame](#23-byte-frame-hop-3) | Kinéis KIM1 `AT+TX` → Kinéis satellites → Verhaert Connect (AllThingsTalk MQTT), decoded with `ABCL Converter.json` | USB serial or a local JSON bridge; replay of recorded frames |
 | 4 | C2/C3 → D, E | [`detection`](#detection-hop-4) | "WebSocket/HTTP", not fixed (open point 1) | recorded frames replayed through live inference |
@@ -50,7 +50,7 @@ Only C1 reads any. All are optional and come from `Machine Learning/.env` (templ
 | `GDELT_SOURCE_LANG`, `GDELT_DOC_REQUEST_BUDGET`, `SEALAGOM_COASTAL_IDS`, `SH_CATALOG_URL` | C1 | Optional tuning. Defaults in `Machine Learning/src/config.py` |
 
 ## Entry points
-Run from `Machine Learning/` (C1). Module C2/C3 runs from the repo root (table below the C1 one). Modules B, D and E have none yet. Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites everything in `module_a/out/`.
+Run from `Machine Learning/` (C1). Module C2/C3 runs from the repo root (table below the C1 one). Modules B, D and E have none yet. Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_preview.html` (decision 0049).
 | Command | Does |
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
@@ -182,7 +182,24 @@ Other C1 outputs, not read by another module yet:
 Named in the ML docs but not in the repo (rebuilt locally, git-ignored): `data/outputs/s1_rfi_map.png`, `data/processed/s1_rfi_cell_daily.parquet`, `data/processed/gfw_sar_detections.parquet`. The interference figure that is committed is `Machine Learning/docs/img/rfi_frequency_map.png`.
 
 ### `nodes_plan.geojson` (hop 1)
-Planned. GeoJSON, one feature per proposed node, with `node_id`, `lat`, `lon`, `alt_m`, `acoustic_horizon_m`, `covered_sites[]`. The plan has no example.
+Built (first pass, `module_a/out/nodes_plan.geojson`, written by `module_a/place_nodes.py`; decision 0048). A GeoJSON FeatureCollection with one feature per proposed node, in three layers (decisions 0050, 0053): detection (greedy, most useful first), confirmation fill (2 nodes on Tier 1 threat sides and all round the focus sites), triangulation of the focus sites. First run: AC-01–21, AC-22–165, AC-166–199. Any prefix of the file is a coherent plan. Each feature is `{"type": "Feature", "properties": {…}, "geometry": {"type": "Point", "coordinates": [lon, lat]}}`, and its properties are:
+| Property | Type | Meaning |
+|---|---|---|
+| `node_id` | str | `AC-01` … `AC-199`, in plan order (2 digits, 3 from AC-100). Not yet mapped to the 4-bit `node_id` of the frame, which can address only 16 (open point 7) |
+| `role` | str | `detect`: placed to hear an approach, or to make a second node confirm it. `locate`: placed so that 3 nodes, at least 60° apart, hear a focus site's approach (TDOA). Every node detects; the role says why it is there |
+| `lat`, `lon` | float | WGS84, 5 decimals. Equal to the geometry's coordinates |
+| `alt_m` | float | Microphone height: Copernicus DEM ground height + 3 m mast, metres above the EGM2008 geoid |
+| `acoustic_horizon_m` | number | Planning reach: the horizontal distance within which the node sends a frame in at least half the seconds for a Shahed-class drone 500 m above the ground, from the curve measured with Module C's node DSP (2320 in the first run, decision 0052). Synthetic. Terrain line of sight is already applied in `covered_sites` |
+| `covered_sites` | list of str | `site_id`s of the Tier 1/2 sites with at least one ring point this node hears. Valid only against the `sites.geojson` of the same commit |
+| `covered_site_names` | list of str | The `name` of each site in `covered_sites`, same order |
+
+Example of `properties`:
+```json
+{"node_id": "AC-52", "role": "detect", "lat": 45.30755, "lon": 28.40657, "alt_m": 7.1, "acoustic_horizon_m": 2320.0,
+ "covered_sites": ["S-006", "S-093", "S-123"],
+ "covered_site_names": ["border crossing near Isaccea", "Portul Isaccea", "Isaccea-Oraș"]}
+```
+The coverage numbers behind the file are in `module_a/out/nodes_report.md`. The data is derived from OpenStreetMap (ODbL) and the Copernicus DEM: anything that shows it must credit "© OpenStreetMap contributors" and "© DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA".
 
 ### `sites.geojson` (hop 2)
 Built (first pass, `module_a/out/sites.geojson`, written by `module_a/build.py`). A GeoJSON FeatureCollection with one feature per site. Each feature is `{"type": "Feature", "properties": {…}, "geometry": {"type": "Polygon", "coordinates": [[…]]}}`, and its properties are:
@@ -369,12 +386,12 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 | 4 | Frame → `detection.t_utc` | The frame has only `toa_ms_offset`, which wraps after 65.535 s and has no stated reference instant. `t_utc` needs an absolute time, and the Kinéis delivery time cannot supply it: WEAKNESSES W1 puts the gaps between passes at 5 to 15+ minutes. Flavius's proposal (decision 0031, used by Module C meanwhile): the offset is UTC milliseconds modulo 65,536, and C takes the latest matching instant before reception, which works for deliveries under 65.5 s only. Waiting for Ciobo | Ciobo, Flavius |
 | 5 | `detection` | `node_pos`, `time_source`, `gnss_status.fix`, `.sbas_egnos` and `.galileo_sats` are not in the frame. They need a source, such as a node registry (`nodes_plan.geojson` goes only from A to B today), or must become optional. Module C reads a placeholder registry, `module_c/nodes.json` (decision 0031); a node missing from it gets `hpe_m` 1000 and null GNSS details (decision 0035) | Ciobo, Flavius, Omar |
 | 6 | 23-byte frame | Byte order of the three uint16 fields. Bit order inside bytes 0, 17, 18–19, 20 and 22. The 2-bit codes of `osnma_status`, `gnss_health` and FrameMode. Scale and unit of `band_energy`, `bw_and_crest`, `spl_and_sigma` and `imu_vibration`. Reference level of `harmonics_db`. Which harmonic `f0` is: Flavius proposes the lowest fundamental of the comb (decision 0035), so H1..H4 are the same engine orders on every frame. Module C's decoder assumes the values listed in decisions 0031 and 0035 until Ciobo answers | Ciobo |
-| 7 | `node_id`, `tdoa_ref` | A 4-bit and a 6-bit number in the frame, strings (`AC-03`, `evt-000123`) in `detection`. The mapping is not written. Module C maps n to `AC-nn` and `evt-nnnnnn` meanwhile (decision 0031) | Ciobo, Flavius |
+| 7 | `node_id`, `tdoa_ref` | A 4-bit and a 6-bit number in the frame, strings (`AC-03`, `evt-000123`) in `detection`. The mapping is not written. Module C maps n to `AC-nn` and `evt-nnnnnn` meanwhile (decision 0031). `nodes_plan.geojson` now has 199 nodes (decision 0053): 4 bits address 16, and 199 need at least 8 | Ciobo, Flavius |
 | 8 | Feature vector for C2/C3 | Plan §10.3 says 17 statistics, §11.3 says a 19-dimensional vector. Neither lists them or their order. Flavius's proposal (decision 0034): the 19 are the physical measurements in the frame, and C derives its own features from them, so the frame is the only thing to agree. Waiting for Ciobo | Flavius, Ciobo |
 | 9 | Velocity feedback | No timestamp, no altitude or vertical speed, and no link to the node or detection it should correct. Flavius's proposal (decision 0035): add `t_utc`; Module C already uses it when present (latest message per track at most 10 s before the detection) | Voicu, Flavius |
 | 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north | Voicu |
 | 11 | Risk and alert rules (plan §13.1) | The plan gives no value for `tier_weight(site)`, for `W(payload)` when the status is `unknown`, for the length of the confirmation window, or for the size of the GNSS penalty | owner of Module E |
-| 12 | `nodes_plan.geojson` | The geometry type of the node file. (The list of `category` values is settled: `SiteCategory`, decision 0021) | Omar |
+| 12 | `nodes_plan.geojson` | Settled: the geometry is `Point` (decision 0048). (The list of `category` values is settled too: `SiteCategory`, decision 0021) | Omar |
 | 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold three unmatched objects, all at the Constanța anchorage, which is a control area | Voicu, Flavius |
 | 14 | `spillover.geojson` (hop 8) | Proposed by Module A (decision 0024). Does Module E show it, does ISU get it as a separate layer or alert, and are these fields enough? | owner of Module E, Omar |
 | 15 | `zones_of_interest.geojson` (hop 9) | Proposed by Module A (decision 0040). Does Module E use the flag, for example to lower the confirmation bar at flagged sites? Are the 30-day window and 15 km radius right for it? | owner of Module E, Omar |
