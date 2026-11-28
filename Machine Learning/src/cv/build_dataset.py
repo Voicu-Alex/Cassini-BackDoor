@@ -2,7 +2,7 @@
 
 Labels: GFW's Sentinel-1 vessel detections (4Wings `public-global-sar-presence`, 0.01 deg ~1 km grid, daily,
 AIS-matched or not). For each sampled detection a 256 x 256 px chip (2.56 km, 10 m/px, UTM) is cut from the
-Sentinel-1 IW GRD acquisition of the *same day* via Sentinel Hub. Inside the chip every GFW grid cell of that
+Sentinel-1 IW GRD pass of the *same day* that best localises the GFW vessels (each pass is tried). Inside the chip every GFW grid cell of that
 day is mapped to pixels and the vessel is localised with the calibrated CFAR detector (bright, compact,
 sea-background target inside the GFW cell, peak >= 9 dB above the local sea). Boxes: CFAR seeds grown over pixels >= 4 dB above the
 local background (hysteresis), 10-64 px. Chips with median VV outside [-35, 0] dB (zero-filled) are dropped.
@@ -35,7 +35,7 @@ from src import config as C
 from src import geo
 from src.config import RunConfig
 from src.imagery import change_detection as cd
-from src.imagery.cdse_process import CDSEAuth, SentinelHub, chip_geometry
+from src.imagery.cdse_process import CDSEAuth, SentinelHub, chip_geometry, group_passes
 from src.ingest import gfw_sar
 from src.schema import sha256_id
 
@@ -161,19 +161,30 @@ def build(n_pos: int, n_neg: int, days: int = 365, end: datetime | None = None, 
         if not feats:
             meta.append({"kind": kind, "lat": lat, "lon": lon, "day": day, "status": "no_s1_pass"})
             continue
-        arr = sh.process("s1", lat, lon, t0)
-        if arr is None or (arr[3] > 0.5).mean() < 0.9:
-            meta.append({"kind": kind, "lat": lat, "lon": lon, "day": day, "status": "no_data"})
-            continue
-        s1 = arr[:3]
-        vv_med = float(np.nanmedian(s1[0]))
-        if not VALID_VV_MEDIAN_DB[0] <= vv_med <= VALID_VV_MEDIAN_DB[1]:
-            meta.append({"kind": kind, "lat": lat, "lon": lon, "day": day, "status": "invalid_backscatter"})
-            continue
         lon0, lat0, lon1, lat1 = wbox
         cells = det[(det["day"] == day) & det["lat"].between(lat0 - GRID, lat1) & det["lon"].between(lon0 - GRID, lon1)]
         open_water = geo.dist_to_coast_km(lat, lon) >= OPEN_WATER_KM
-        boxes, localized, unlocalized = _boxes(s1, cells, epsg, bbox, open_water)   # negatives: strong targets only
+        # GFW only gives the detection *day*; the chip must come from the pass that saw the vessel. Each pass of
+        # the day (morning descending / evening ascending) is tried and the one localising most GFW cells is kept.
+        best, status = None, "no_data"
+        for acq in group_passes(feats):
+            arr = sh.process("s1", lat, lon, acq)
+            if arr is None or (arr[3] > 0.5).mean() < 0.9:
+                continue
+            s1 = arr[:3]
+            vv_med = float(np.nanmedian(s1[0]))
+            if not VALID_VV_MEDIAN_DB[0] <= vv_med <= VALID_VV_MEDIAN_DB[1]:
+                status = "invalid_backscatter"
+                continue
+            boxes, localized, unlocalized = _boxes(s1, cells, epsg, bbox, open_water)   # negatives: strong targets only
+            if best is None or localized > best[2]:
+                best = (s1, boxes, localized, unlocalized, acq, vv_med)
+            if kind == "neg":
+                break
+        if best is None:
+            meta.append({"kind": kind, "lat": lat, "lon": lon, "day": day, "status": status})
+            continue
+        s1, boxes, localized, unlocalized, acq, vv_med = best
         if kind == "neg" and not cells.empty:
             meta.append({"kind": kind, "lat": lat, "lon": lon, "day": day, "status": "neg_has_detection"})
             continue
@@ -188,7 +199,7 @@ def build(n_pos: int, n_neg: int, days: int = 365, end: datetime | None = None, 
         (OUT / "labels" / split / f"{sid}.txt").write_text(
             "".join(f"0 {cx:.6f} {cy:.6f} {w:.6f} {h:.6f}\n" for cx, cy, w, h in boxes))
         meta.append({"sample_id": sid, "kind": kind, "split": split, "lat": round(lat, 5), "lon": round(lon, 5),
-                     "day": day, "acq_utc": feats[0]["datetime"], "named_zone": zone, "matched_sampled": matched,
+                     "day": day, "acq_utc": acq.strftime("%Y-%m-%dT%H:%M:%SZ"), "named_zone": zone, "matched_sampled": matched,
                      "gfw_cells_in_chip": len(cells), "gfw_dark_cells_in_chip": int((~cells["matched"]).sum()) if len(cells) else 0,
                      "boxes": len(boxes), "localized_cells": localized, "unlocalized_cells": unlocalized,
                      "vv_median_db": round(float(np.nanmedian(s1[0])), 2), "status": "ok"})

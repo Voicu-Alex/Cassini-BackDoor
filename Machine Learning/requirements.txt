@@ -10,3 +10,5 @@ scipy>=1.13
 matplotlib>=3.9
 tifffile>=2024.5
 scikit-learn>=1.5
+onnxruntime>=1.18          # vessel detector inference (src/cv/detect.py)
+pillow>=10

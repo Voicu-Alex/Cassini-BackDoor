@@ -26,8 +26,8 @@ from shapely.geometry import box, mapping
 
 from src import config as C
 from src import geo
-from src.cv.build_dataset import _targets, _to_uint8
-from src.imagery.cdse_process import CDSEAuth, SentinelHub, chip_geometry
+from src.cv.build_dataset import VALID_VV_MEDIAN_DB, _targets, _to_uint8
+from src.imagery.cdse_process import CDSEAuth, SentinelHub, chip_geometry, group_passes
 from src.net import HttpClient
 
 log = logging.getLogger(__name__)
@@ -83,27 +83,36 @@ def _nms(b: np.ndarray, thr: float) -> list[int]:
 
 
 def _detect_tile(s1: np.ndarray, detector) -> list[tuple[float, float, float, float]]:
-    """Slide over 256 px windows (stride 224) -> (row_px, col_px, length_px, score) in tile pixels."""
-    found = []
+    """Slide over 256 px windows (stride 224) -> (row_px, col_px, length_px, score) in tile pixels.
+
+    Windows overlap by 32 px, so a long ship on a seam can be found twice as two partial boxes. Boxes are merged
+    at tile level: NMS (IoU >= 0.2) and suppression of any box whose centre lies inside an already kept box."""
+    boxes = []
     for r0 in range(0, TILE_PX - WIN_PX + 1, 224):
         for c0 in range(0, TILE_PX - WIN_PX + 1, 224):
             win = s1[:, r0:r0 + WIN_PX, c0:c0 + WIN_PX]
             if np.isnan(win[0]).mean() > 0.5:
                 continue
             rgb = _to_uint8(win)
-            boxes = detector(rgb, win) if isinstance(detector, CfarBaseline) else detector(rgb)
-            for x0, y0, x1, y1, s in boxes:
-                found.append((r0 + (y0 + y1) / 2, c0 + (x0 + x1) / 2, max(x1 - x0, y1 - y0), float(s)))
-    dedup: list[tuple[float, float, float, float]] = []        # overlapping windows: keep the strongest
-    for d in sorted(found, key=lambda t: -t[3]):
-        if all(abs(d[0] - e[0]) > 6 or abs(d[1] - e[1]) > 6 for e in dedup):
-            dedup.append(d)
-    return dedup
+            found = detector(rgb, win) if isinstance(detector, CfarBaseline) else detector(rgb)
+            for x0, y0, x1, y1, sc in found:
+                boxes.append((c0 + x0, r0 + y0, c0 + x1, r0 + y1, float(sc)))
+    if not boxes:
+        return []
+    b = np.array(boxes, np.float32)
+    kept: list[np.ndarray] = []
+    for i in _nms(b, 0.2):
+        cx, cy = (b[i, 0] + b[i, 2]) / 2, (b[i, 1] + b[i, 3]) / 2
+        if any(k[0] - 2 <= cx <= k[2] + 2 and k[1] - 2 <= cy <= k[3] + 2 for k in kept):
+            continue
+        kept.append(b[i])
+    return [((k[1] + k[3]) / 2, (k[0] + k[2]) / 2, float(max(k[2] - k[0], k[3] - k[1])), float(k[4])) for k in kept]
 
 
 def _ais_presence(client: HttpClient, bbox_wgs: list[float], day: datetime) -> pd.DataFrame:
     params = {"spatial-resolution": "HIGH", "temporal-resolution": "HOURLY", "datasets[0]": "public-global-presence:latest",
-              "date-range": f"{day:%Y-%m-%d},{day + timedelta(days=1):%Y-%m-%d}", "format": "JSON"}
+              "date-range": f"{day - timedelta(days=1):%Y-%m-%d},{day + timedelta(days=1):%Y-%m-%d}",   # +-1 h may cross midnight
+              "format": "JSON"}
     body = {"geojson": {"type": "Feature", "properties": {}, "geometry": mapping(box(*bbox_wgs))}}
     resp = client.request("POST", REPORT_URL, params=params, json=body)
     if resp.status_code not in (200, 201):
@@ -128,9 +137,8 @@ def scan(points: list[tuple[str, float, float]], start: datetime, end: datetime,
         inv = Transformer.from_crs(epsg, 4326, always_xy=True)
         land = ndimage.binary_dilation(sh.land_mask(lat, lon, TILE_PX, end), iterations=3)   # +30 m margin
         log.info("%s: land share in tile %.0f%%", name, 100 * land.mean())
-        for f in sh.search("s1", wbox, start, end):
-            acq = datetime.fromisoformat(f["datetime"].replace("Z", "+00:00"))
-            arr = sh.process("s1", lat, lon, acq, size_px=TILE_PX)
+        for acq in group_passes(sh.search("s1", wbox, start, end)):   # one entry per pass, not per GRD slice
+            arr = sh.process("s1", lat, lon, acq, size_px=TILE_PX)      # exactly this pass (+-5 min)
             log_row = {"target": name, "acq_utc": acq.strftime("%Y-%m-%dT%H:%M:%SZ"), "land_share": round(float(land.mean()), 3)}
             if arr is None or (arr[3] > 0.5).mean() < 0.5:
                 if tiles_log is not None:
@@ -139,7 +147,16 @@ def scan(points: list[tuple[str, float, float]], start: datetime, end: datetime,
             s1 = arr[:3].copy()
             s1[:, land] = np.nan                     # land is blacked out: quays/buildings are not vessels
             sea_vv = float(np.nanmedian(s1[0])) if np.isfinite(s1[0]).any() else float("nan")
-            log_row.update(valid_share=round(float((arr[3] > 0.5).mean()), 3), sea_vv_median_db=round(sea_vv, 2))
+            # Share of sea at the noise floor (thermal-noise removal clips very calm water to ~-50 dB). Patches of it are
+            # normal; a tile at the floor almost everywhere is a degenerate acquisition with no sea to judge against.
+            floor = float(np.nanmean(s1[0][~land] < VALID_VV_MEDIAN_DB[0])) if (~land).any() else 1.0
+            log_row.update(valid_share=round(float((arr[3] > 0.5).mean()), 3), sea_floor_share=round(floor, 3),
+                           sea_vv_median_db=round(sea_vv, 2))
+            if floor > 0.9:
+                log.warning("%s %s: %.0f%% of sea at the noise floor -> degenerate pass skipped", name, log_row["acq_utc"], 100 * floor)
+                if tiles_log is not None:
+                    tiles_log.append({**log_row, "status": "no_data", "vessels": 0})
+                continue
             if sea_vv > RFI_SEA_MEDIAN_DB:
                 log.warning("%s %s: sea VV median %.1f dB -> RFI suspected, pass skipped", name, log_row["acq_utc"], sea_vv)
                 if tiles_log is not None:

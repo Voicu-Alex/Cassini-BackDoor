@@ -94,6 +94,23 @@ def _iso(t: datetime) -> str:
     return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+PASS_HALF_WINDOW = timedelta(minutes=5)
+PASS_GAP = timedelta(minutes=2)
+
+
+def group_passes(feats: list[dict]) -> list[datetime]:
+    """Collapse STAC features into satellite passes: GRD slices of one pass are ~25 s apart, ascending and
+    descending passes ~12 h apart. Returns one representative (median) time per pass, sorted."""
+    times = sorted(datetime.fromisoformat(f["datetime"].replace("Z", "+00:00")) for f in feats)
+    passes: list[list[datetime]] = []
+    for t in times:
+        if passes and t - passes[-1][-1] <= PASS_GAP:
+            passes[-1].append(t)
+        else:
+            passes.append([t])
+    return [p[len(p) // 2] for p in passes]
+
+
 class SentinelHub:
     def __init__(self, auth: CDSEAuth) -> None:
         self.auth = auth
@@ -175,12 +192,21 @@ class SentinelHub:
                 break
         return land
 
-    def process(self, sensor: str, lat: float, lon: float, day: datetime,
+    def process(self, sensor: str, lat: float, lon: float, when: datetime,
                 size_px: int = C.CHIP_SIZE_PX) -> np.ndarray | None:
-        """One acquisition day -> float32 array (bands, 256, 256) incl. the trailing mask band."""
+        """One acquisition -> float32 array (bands, size, size) incl. the trailing mask band.
+
+        `when` with a time of day (a STAC acquisition time) selects exactly that pass: [when - 5 min, when + 5 min],
+        which also mosaics the adjacent along-track slices of the same pass. A bare date (00:00) keeps the whole-day
+        window. (A whole-day window with mostRecent silently returned the *evening* pass for a morning acquisition,
+        double-counting vessels and shifting AIS checks by ~12 h.)"""
         epsg, bbox, _ = chip_geometry(lat, lon, size_px)
-        t0 = day.replace(hour=0, minute=0, second=0, microsecond=0)
-        data_filter: dict = {"timeRange": {"from": _iso(t0), "to": _iso(t0 + timedelta(days=1))}}
+        when = when.astimezone(timezone.utc)
+        if (when.hour, when.minute, when.second, when.microsecond) == (0, 0, 0, 0):
+            t_from, t_to = when, when + timedelta(days=1)
+        else:
+            t_from, t_to = when - PASS_HALF_WINDOW, when + PASS_HALF_WINDOW
+        data_filter: dict = {"timeRange": {"from": _iso(t_from), "to": _iso(t_to)}}
         if sensor == "s1":
             data_filter.update(acquisitionMode="IW", polarization="DV", resolution="HIGH", mosaickingOrder="mostRecent")
             source = {"type": COLLECTION["s1"], "dataFilter": data_filter,

@@ -1,6 +1,6 @@
 # Black Sea maritime-security hotspot report
 
-Window **2025-11-27 -> 2026-11-27** (365 days, end exclusive) - generated 2026-11-28 03:26 UTC. Scope: bbox lat 40.8-47.3 / lon 27.3-42.0, restricted to the sea + ~30 km coastal strip (H3 res-4 universe: 368 cells).
+Window **2025-11-27 -> 2026-11-27** (365 days, end exclusive) - generated 2026-11-28 03:52 UTC. Scope: bbox lat 40.8-47.3 / lon 27.3-42.0, restricted to the sea + ~30 km coastal strip (H3 res-4 universe: 368 cells).
 
 ## Headline
 
@@ -168,10 +168,10 @@ Hotspot score (per cell) = 100 x (0.6 mm(log1p weighted incidents) + 0.4 mm(GNSS
 
 | split | rows | weeks | any incident % | drone % | jamming spike % |
 |---|---|---|---|---|---|
-| forecast | 736 | 2 | - | - | - |
-| test | 2,944 | 8 | 1.94 | 1.29 | 19.22 |
-| train | 12,880 | 35 | 1.48 | 1.20 | 18.60 |
-| val | 2,944 | 8 | 2.07 | 1.53 | 17.89 |
+| forecast | 368 | 1 | - | - | - |
+| test | 2,944 | 8 | 2.14 | 1.46 | 18.44 |
+| train | 13,248 | 36 | 1.54 | 1.25 | 18.81 |
+| val | 2,944 | 8 | 1.87 | 1.29 | 16.78 |
 
 Recommended baseline: LightGBM binary objective with `scale_pos_weight` (or focal loss), evaluate PR-AUC / Brier on the chronological test weeks; compare against a persistence baseline (`incidents_t0 > 0`).
 
@@ -196,73 +196,98 @@ Recommended baseline: LightGBM binary objective with `scale_pos_weight` (or foca
 
 ### Next-week forecaster - does it beat simple rules? (`data/outputs/forecast_eval.csv`)
 
-Test weeks only (chronologically last). precision@20 = share of the 20 flagged cells that had the event the following week; recall@20 = share of that week's events caught.
+Test weeks only (chronologically last). precision@K = share of the K flagged cells that had the event the following week. Rules: persistence = same as this week, recent_mean = 4-week level, history = how often the cell had the event before, rebound = cell below its long-run jamming level. For jamming_spike only history/rebound are fair (chronic cells cannot spike by construction).
 
-| target | method | precision@20 | recall@20 | PR-AUC | base rate | positives | weeks |
-|---|---|---|---|---|---|---|---|
-| incident | sklearn_hgb | 0.17 | 0.47 | 0.31 | 0.02 | 57 | 8 |
-| incident | persistence | 0.12 | 0.32 | 0.17 | 0.02 | 57 | 8 |
-| incident | recent_mean | 0.20 | 0.57 | 0.27 | 0.02 | 57 | 8 |
-| drone | sklearn_hgb | 0.15 | 0.65 | 0.41 | 0.01 | 38 | 8 |
-| drone | persistence | 0.09 | 0.38 | 0.20 | 0.01 | 38 | 8 |
-| drone | recent_mean | 0.16 | 0.70 | 0.33 | 0.01 | 38 | 8 |
-| jamming_spike | sklearn_hgb | 0.71 | 0.44 | 0.70 | 0.19 | 266 | 8 |
-| jamming_spike | persistence | 0.26 | 0.15 | 0.20 | 0.19 | 266 | 8 |
-| jamming_spike | recent_mean | 0.24 | 0.15 | 0.19 | 0.19 | 266 | 8 |
+| target | method | precision@5 | precision@20 | recall@20 | PR-AUC | ROC-AUC | base rate | positives | weeks |
+|---|---|---|---|---|---|---|---|---|---|
+| incident | sklearn_hgb | 0.38 | 0.17 | 0.43 | 0.30 | 0.82 | 0.02 | 63 | 8 |
+| incident | persistence | 0.47 | 0.14 | 0.36 | 0.21 | 0.67 | 0.02 | 63 | 8 |
+| incident | recent_mean | 0.45 | 0.23 | 0.57 | 0.28 | 0.77 | 0.02 | 63 | 8 |
+| incident | history | 0.50 | 0.21 | 0.53 | 0.37 | 0.86 | 0.02 | 63 | 8 |
+| drone | sklearn_hgb | 0.30 | 0.15 | 0.58 | 0.35 | 0.87 | 0.01 | 43 | 8 |
+| drone | persistence | 0.38 | 0.11 | 0.43 | 0.31 | 0.69 | 0.01 | 43 | 8 |
+| drone | recent_mean | 0.40 | 0.19 | 0.74 | 0.34 | 0.83 | 0.01 | 43 | 8 |
+| drone | history | 0.40 | 0.19 | 0.75 | 0.42 | 0.91 | 0.01 | 43 | 8 |
+| jammed | sklearn_hgb | 1.00 | 1.00 | 0.21 | 0.96 | 0.95 | 0.58 | 758 | 8 |
+| jammed | persistence | 1.00 | 0.98 | 0.21 | 0.90 | 0.83 | 0.58 | 758 | 8 |
+| jammed | recent_mean | 0.97 | 0.97 | 0.21 | 0.94 | 0.93 | 0.58 | 758 | 8 |
+| jammed | history | 0.95 | 0.97 | 0.21 | 0.93 | 0.93 | 0.58 | 758 | 8 |
+| jamming_spike | sklearn_hgb | 0.47 | 0.42 | 0.39 | 0.41 | 0.82 | 0.14 | 179 | 8 |
+| jamming_spike | persistence | 0.17 | 0.24 | 0.22 | 0.18 | 0.54 | 0.14 | 179 | 8 |
+| jamming_spike | recent_mean | 0.12 | 0.24 | 0.20 | 0.19 | 0.63 | 0.14 | 179 | 8 |
+| jamming_spike | history | 0.25 | 0.29 | 0.27 | 0.28 | 0.78 | 0.14 | 179 | 8 |
+| jamming_spike | rebound | 0.42 | 0.33 | 0.30 | 0.26 | 0.62 | 0.14 | 179 | 8 |
 
-### Watchlist for the week of 2026-11-30 (features from week 2026-11-23, 4 days observed)
+### Watchlist for 2026-11-27 to 2026-12-03 (features from 2026-11-20 to 2026-11-26, 7 days observed)
 
-**incident** (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
+Each list uses the method that ranked best on the validation weeks (model or rule). `risk score` only orders cells (for the model it is class-weighted, not a probability; for `history` it is the cell's past event frequency); `expected hit rate` is how often cells in that rank band had the event in the test weeks.
 
-| # | cell | zone | landmark | probability | rank by last week |
-|---|---|---|---|---|---|
-| 1 | 841e5ddffffffff | odesa_snake_island | Odesa | 0.99 | 1.00 |
-| 2 | 841e5e7ffffffff | danube_delta_border | Izmail | 0.97 | 6.00 |
-| 3 | 842d76bffffffff | crimea_kerch | Kerch Strait | 0.95 | 6.00 |
-| 4 | 841e5e3ffffffff | danube_delta_border | Chilia | 0.93 | 6.00 |
-| 5 | 841e585ffffffff | danube_delta_border | Vylkove | 0.89 | 6.00 |
-| 6 | 842d54dffffffff | eastern_black_sea | Tuapse | 0.81 | 6.00 |
-| 7 | 841ee97ffffffff | bulgaria_coast_eez | Cape Kaliakra | 0.79 | 6.00 |
-| 8 | 841e5a9ffffffff | danube_delta_border | Sulina | 0.77 | 6.00 |
-| 9 | 841eeb7ffffffff | bulgaria_coast_eez | Nesebar | 0.76 | 2.00 |
-| 10 | 842d569ffffffff | eastern_black_sea | Sochi | 0.75 | 6.00 |
+**incident** - method `history` (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
 
-**drone** (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
+| # | cell | zone | landmark | risk score | expected hit rate | rank by last week |
+|---|---|---|---|---|---|---|
+| 1 | 841e5ddffffffff | odesa_snake_island | Odesa | 0.96 | 0.50 | 1 |
+| 2 | 842d729ffffffff | eastern_black_sea | Novorossiysk | 0.69 | 0.50 | 6 |
+| 3 | 841e5e7ffffffff | danube_delta_border | Izmail | 0.48 | 0.50 | 9 |
+| 4 | 842d569ffffffff | eastern_black_sea | Sochi | 0.29 | 0.50 | 9 |
+| 5 | 842d54dffffffff | eastern_black_sea | Tuapse | 0.23 | 0.50 | 9 |
+| 6 | 842d76bffffffff | crimea_kerch | Kerch Strait | 0.23 | 0.20 | 2 |
+| 7 | 841e585ffffffff | danube_delta_border | Vylkove | 0.19 | 0.20 | 9 |
+| 8 | 842d759ffffffff | crimea_kerch | Berdiansk | 0.19 | 0.20 | 9 |
+| 9 | 841eeb7ffffffff | bulgaria_coast_eez | Nesebar | 0.13 | 0.20 | 2 |
+| 10 | 841ec91ffffffff | bosphorus_north | Bosphorus | 0.13 | 0.20 | 9 |
 
-| # | cell | zone | landmark | probability | rank by last week |
-|---|---|---|---|---|---|
-| 1 | 841e5ddffffffff | odesa_snake_island | Odesa | 0.98 | 1.00 |
-| 2 | 841e5e7ffffffff | danube_delta_border | Izmail | 0.91 | 4.00 |
-| 3 | 841e5e3ffffffff | danube_delta_border | Chilia | 0.86 | 4.00 |
-| 4 | 842d76bffffffff | crimea_kerch | Kerch Strait | 0.86 | 4.00 |
-| 5 | 842d569ffffffff | eastern_black_sea | Sochi | 0.70 | 4.00 |
-| 6 | 841e585ffffffff | danube_delta_border | Vylkove | 0.57 | 4.00 |
-| 7 | 841e5e5ffffffff | danube_delta_border | Reni | 0.41 | 4.00 |
-| 8 | 841eeb7ffffffff | bulgaria_coast_eez | Nesebar | 0.40 | 4.00 |
-| 9 | 842d54dffffffff | eastern_black_sea | Tuapse | 0.35 | 4.00 |
-| 10 | 842d2d9ffffffff | crimea_kerch | Cape Tarkhankut | 0.29 | 4.00 |
+**drone** - method `history` (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
 
-**jamming_spike** (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
+| # | cell | zone | landmark | risk score | expected hit rate | rank by last week |
+|---|---|---|---|---|---|---|
+| 1 | 841e5ddffffffff | odesa_snake_island | Odesa | 0.90 | 0.40 | 1 |
+| 2 | 842d729ffffffff | eastern_black_sea | Novorossiysk | 0.58 | 0.40 | 2 |
+| 3 | 841e5e7ffffffff | danube_delta_border | Izmail | 0.42 | 0.40 | 5 |
+| 4 | 842d54dffffffff | eastern_black_sea | Tuapse | 0.19 | 0.40 | 5 |
+| 5 | 842d76bffffffff | crimea_kerch | Kerch Strait | 0.19 | 0.40 | 2 |
+| 6 | 842d569ffffffff | eastern_black_sea | Sochi | 0.19 | 0.23 | 5 |
+| 7 | 842d759ffffffff | crimea_kerch | Berdiansk | 0.17 | 0.23 | 5 |
+| 8 | 841e585ffffffff | danube_delta_border | Vylkove | 0.13 | 0.23 | 5 |
+| 9 | 842d719ffffffff | crimea_kerch | Yeysk | 0.12 | 0.23 | 5 |
+| 10 | 841e5e5ffffffff | danube_delta_border | Reni | 0.10 | 0.23 | 5 |
 
-| # | cell | zone | landmark | probability | rank by last week |
-|---|---|---|---|---|---|
-| 1 | 841e5c3ffffffff | odesa_snake_island | Bilhorod-Dnistrovskyi | 0.96 | - |
-| 2 | 842d253ffffffff | constanta_ro_eez | Neptun Deep | 0.95 | - |
-| 3 | 841e593ffffffff | crimea_kerch | Cape Tarkhankut | 0.94 | 41.00 |
-| 4 | 842d259ffffffff | constanta_ro_eez | Constanta | 0.90 | 153.00 |
-| 5 | 842d0d3ffffffff | eastern_black_sea | Gelendzhik | 0.88 | 153.00 |
-| 6 | 841e533ffffffff | danube_delta_border | Galati | 0.87 | 153.00 |
-| 7 | 842d2c7ffffffff | crimea_kerch | Sevastopol | 0.84 | - |
-| 8 | 841eedbffffffff | danube_delta_border | Tulcea | 0.84 | 153.00 |
-| 9 | 842d755ffffffff | crimea_kerch | Berdiansk | 0.81 | - |
-| 10 | 842d203ffffffff | central_offshore | Neptun Deep | 0.79 | 153.00 |
+**jammed** - method `sklearn_hgb` (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
+
+| # | cell | zone | landmark | risk score | expected hit rate | rank by last week |
+|---|---|---|---|---|---|---|
+| 1 | 841ee91ffffffff | constanta_ro_eez | Mangalia | 1.00 | 1.00 | 56 |
+| 2 | 842d2d5ffffffff | crimea_kerch | Sevastopol | 1.00 | 1.00 | 44 |
+| 3 | 842d231ffffffff | central_offshore | Filyos | 1.00 | 1.00 | 35 |
+| 4 | 842d213ffffffff | central_offshore | Neptun Deep | 1.00 | 1.00 | 7 |
+| 5 | 841e5bbffffffff | central_offshore | Cape Tarkhankut | 1.00 | 1.00 | 17 |
+| 6 | 842d263ffffffff | central_offshore | Sile | 1.00 | 1.00 | 58 |
+| 7 | 842d25dffffffff | bulgaria_coast_eez | Mangalia | 1.00 | 1.00 | 34 |
+| 8 | 841e597ffffffff | crimea_kerch | Cape Tarkhankut | 1.00 | 1.00 | - |
+| 9 | 841ee97ffffffff | bulgaria_coast_eez | Cape Kaliakra | 1.00 | 1.00 | 61 |
+| 10 | 842d255ffffffff | bulgaria_coast_eez | Neptun Deep | 1.00 | 1.00 | 16 |
+
+**jamming_spike** - method `sklearn_hgb` (top 10 of 20, `data/outputs/next_week_watchlist.csv`)
+
+| # | cell | zone | landmark | risk score | expected hit rate | rank by last week |
+|---|---|---|---|---|---|---|
+| 1 | 841e5c3ffffffff | odesa_snake_island | Bilhorod-Dnistrovskyi | 0.95 | 0.47 | - |
+| 2 | 842d253ffffffff | constanta_ro_eez | Neptun Deep | 0.94 | 0.47 | - |
+| 3 | 842d2c7ffffffff | crimea_kerch | Sevastopol | 0.93 | 0.47 | - |
+| 4 | 841e5a7ffffffff | constanta_ro_eez | Sfantu Gheorghe | 0.89 | 0.47 | - |
+| 5 | 841e59dffffffff | odesa_snake_island | Cape Tarkhankut | 0.89 | 0.47 | 19 |
+| 6 | 842d52dffffffff | eastern_black_sea | Sukhumi | 0.87 | 0.47 | - |
+| 7 | 842d725ffffffff | eastern_black_sea | Gelendzhik | 0.87 | 0.47 | - |
+| 8 | 842d255ffffffff | bulgaria_coast_eez | Neptun Deep | 0.85 | 0.47 | 16 |
+| 9 | 842d527ffffffff | eastern_black_sea | Ochamchire | 0.85 | 0.47 | - |
+| 10 | 842d2e9ffffffff | central_offshore | Sevastopol | 0.85 | 0.47 | 19 |
 
 
 Recommended CV baselines: Siamese ResNet-18/ConvNeXt-T (shared weights, |f(before) - f(after)| head) on 3-channel SAR; DINOv2-S frozen features + logistic head for few-shot; CFAR counts and change scores as a non-learned baseline. 256 px at 10 m resolves medium/large vessels (>~20-30 m) only.
 
 ## Caveats
 
-- News-derived records (GDELT) are geocoded from titles/URLs to port-level points: they indicate *where coverage concentrates*, not exact event positions. Cross-source duplicates (e.g. GDELT vs ACLED) are not merged.
+- News-derived records (GDELT) are geocoded from titles/URLs to port-level points: they indicate *where coverage concentrates*, not exact event positions. A GDELT record matching a verified ACLED event (same zone and category, <= 48 h, <= 30 km) is merged into the ACLED record.
 - SeaLagom free tier returns warnings *in force* only; cancelled warnings from earlier in the window are missing unless earlier daily snapshots were cached. NGA ASAM is frequently unreachable outside the US.
 - GPSJam measures ADS-B integrity degradation of aircraft above the area - a proxy for GNSS jamming/spoofing exposure, not a maritime receiver measurement.
 - GFW/ACLED rows appear only when the Tier 2 tokens are configured; GFW behaviours are weak labels.

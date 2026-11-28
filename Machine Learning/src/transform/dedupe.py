@@ -7,6 +7,9 @@ tokens, threshold DEDUPE_SIM_THRESHOLD (0.35). NAVAREA/NAVTEX warnings re-broadc
 stations are collapsed the same way on their text (72 h, 0.60). Each cluster becomes one canonical
 incident; `mention_count` = sum of member mentions, so both *unique incidents* and *media volume*
 survive. Other sources (GPSJam hex-days, GFW, ACLED, ASAM) are already event-level and pass through.
+
+Cross-source: a verified ACLED event and a GDELT incident with the same zone + category, within 48 h and 30 km,
+are the same event - the GDELT one is dropped and its mention_count added to the ACLED record (ACLED is canonical).
 """
 from __future__ import annotations
 
@@ -18,6 +21,7 @@ from urllib.parse import urlparse
 import pandas as pd
 
 from src import config as C
+from src import geo
 from src.gazetteer import normalize_text
 from src.schema import GDELT_FAMILY, sha256_id
 
@@ -84,6 +88,33 @@ def _canonical(members: pd.DataFrame) -> dict:
     return row
 
 
+def merge_cross_source(corpus: pd.DataFrame, primary: str = "acled", window_h: int = 48,
+                       max_km: float = 30.0) -> tuple[pd.DataFrame, int]:
+    """Fold GDELT incidents into the matching verified `primary` event. Returns (corpus, n_merged)."""
+    prim = corpus.index[corpus["source"] == primary]
+    if not len(prim):
+        return corpus, 0
+    corpus = corpus.copy()
+    sec = corpus[corpus["source"].isin(GDELT_FAMILY) & corpus["named_zone"].notna()]
+    window, drop = timedelta(hours=window_h), set()
+    for i in prim:
+        r = corpus.loc[i]
+        cand = sec[(sec["named_zone"] == r["named_zone"]) & (sec["threat_category"] == r["threat_category"])
+                   & ((sec["timestamp_utc"] - r["timestamp_utc"]).abs() <= window) & ~sec.index.isin(drop)]
+        if pd.notna(r["lat"]) and len(cand):
+            near = [geo.haversine_km(r["lat"], r["lon"], la, lo) <= max_km if pd.notna(la) else False
+                    for la, lo in zip(cand["lat"], cand["lon"])]
+            cand = cand[near]
+        if cand.empty:
+            continue
+        drop |= set(cand.index)
+        corpus.at[i, "mention_count"] = int(r["mention_count"] + cand["mention_count"].sum())
+        meta = dict(r["raw_metadata"])
+        meta["merged_gdelt_ids"] = list(cand["incident_id"].iloc[:25])
+        corpus.at[i, "raw_metadata"] = meta
+    return corpus.drop(index=list(drop)), len(drop)
+
+
 def dedupe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     if df.empty:
         return df.copy(), {}
@@ -104,9 +135,11 @@ def dedupe(df: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     passthrough = df[~handled].drop(columns=["_text", "_zone"]).to_dict("records")
     corpus = pd.DataFrame(out + passthrough).drop(columns=["_text", "_zone"], errors="ignore")
     corpus = corpus[df.drop(columns=["_text", "_zone"]).columns]
+    corpus, n_cross = merge_cross_source(corpus)
     corpus = corpus.sort_values(["timestamp_utc", "incident_id"]).reset_index(drop=True)
     for src, n_in in df["source"].value_counts().items():
         n_out = int((corpus["source"] == src).sum())
         stats[src] = {"records_in": int(n_in), "incidents_out": n_out,
                       "amplification_ratio": round(n_in / n_out, 2) if n_out else None}
+    stats["cross_source"] = {"gdelt_merged_into_acled": n_cross}
     return corpus, stats

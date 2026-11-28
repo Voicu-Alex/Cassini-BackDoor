@@ -1,7 +1,9 @@
 """Deterministic Black Sea gazetteer + text geoparsing (explicit coordinates, place names, regions).
 
 Resolution order used by `geocode_text`:
-  1. a named place (port, river port, cape, island, offshore asset, strait)  -> `port_level`
+  1. a named place (port, river port, cape, island, offshore asset, strait)  -> `port_level`; with several places,
+     the one introduced as the event location wins ("near/off/in/port of X" beats "departing/bound for Y"), then
+     the earliest mention
   2. a directional phrase ("north-western Black Sea")                          -> `zone_centroid`
   3. a region name (Crimea, Sea of Azov, Danube Delta, Romanian waters...)    -> `zone_centroid`
 A bare "Black Sea" mention is *not* geocoded (it would bias `central_offshore`); such records stay
@@ -163,12 +165,26 @@ class GeoMatch:
     candidates: tuple[str, ...]
 
 
+_LOCATIVE = re.compile(r"\b(?:near|off|in|at|outside|close to|port of|coast of|waters of|waters off|around|"
+                       r"over|hit|struck|attacked|strike on|attack on)\s+(?:the\s+)?(?:port of\s+|city of\s+)?$")
+_ORIGIN_DEST = re.compile(r"\b(?:from|departing|departed|leaving|left|bound for|en route to|heading to|headed to|"
+                          r"sailing to|sailed to|towards?|to)\s+(?:the\s+)?(?:port of\s+)?$")
+
+
+def _context_score(before: str) -> int:
+    """+2 when the place is introduced as the event location ("near Sulina", "off Odesa", "port of Izmail"),
+    -2 when it is an origin or destination ("departing Constanta", "bound for Varna")."""
+    if _ORIGIN_DEST.search(before):
+        return -2
+    return 2 if _LOCATIVE.search(before) else 0
+
+
 def geocode_text(text: str | None) -> GeoMatch | None:
     norm = normalize_text(text)
     if not norm:
         return None
     pattern, lookup = _alias_index()
-    places: list[Place] = []
+    places: dict[str, tuple[int, int, Place]] = {}      # name -> (best context score, first position, place)
     regions: list[tuple[str, str]] = []
     for m in pattern.finditer(norm):
         kind, obj = lookup[m.group(0)]
@@ -176,13 +192,15 @@ def geocode_text(text: str | None) -> GeoMatch | None:
             place = obj  # type: ignore[assignment]
             if place.exclude and re.search(place.exclude, norm):
                 continue
-            if place not in places:
-                places.append(place)
+            score = _context_score(norm[max(0, m.start() - 30):m.start()])
+            prev = places.get(place.name)
+            places[place.name] = (max(score, prev[0]) if prev else score, prev[1] if prev else m.start(), place)
         elif obj not in regions:
             regions.append(obj)  # type: ignore[arg-type]
-    candidates = tuple([p.name for p in places] + [r[0] for r in regions])
-    if places:
-        p = places[0]
+    ranked = sorted(places.values(), key=lambda t: (-t[0], t[1]))
+    candidates = tuple([t[2].name for t in ranked] + [r[0] for r in regions])
+    if ranked:
+        p = ranked[0][2]
         return GeoMatch(p.lat, p.lon, "port_level", p.name, geo.zone_of_point(p.lat, p.lon), candidates)
     d = _DIRECTION_RE.search(norm)
     if d:

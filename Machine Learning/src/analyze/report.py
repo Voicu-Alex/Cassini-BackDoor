@@ -213,26 +213,34 @@ def build(cfg: RunConfig, status: dict, norm_stats: dict, dedupe_stats: dict, co
     if forecast_eval is not None and not forecast_eval.empty:
         test = forecast_eval[forecast_eval["split"] == "test"]
         out += ["", "### Next-week forecaster - does it beat simple rules? (`data/outputs/forecast_eval.csv`)", "",
-                "Test weeks only (chronologically last). precision@20 = share of the 20 flagged cells that had the event "
-                "the following week; recall@20 = share of that week's events caught.", "",
-                _table(test, ["target", "method", "precision_at_20", "recall_at_20", "pr_auc", "base_rate", "positives",
-                              "weeks"],
-                       ["target", "method", "precision@20", "recall@20", "PR-AUC", "base rate", "positives", "weeks"])]
+                "Test weeks only (chronologically last). precision@K = share of the K flagged cells that had the event "
+                "the following week. Rules: persistence = same as this week, recent_mean = 4-week level, history = how "
+                "often the cell had the event before, rebound = cell below its long-run jamming level. For "
+                "jamming_spike only history/rebound are fair (chronic cells cannot spike by construction).", "",
+                _table(test, ["target", "method", "precision_at_5", "precision_at_20", "recall_at_20", "pr_auc", "roc_auc",
+                              "base_rate", "positives", "weeks"],
+                       ["target", "method", "precision@5", "precision@20", "recall@20", "PR-AUC", "ROC-AUC", "base rate",
+                        "positives", "weeks"])]
     if watch is not None and not watch.empty:
-        out += ["", f"### Watchlist for the week of {watch['forecast_week_utc'].iloc[0]} "
-                    f"(features from week {watch['features_week_utc'].iloc[0]}, "
-                    f"{int(watch['week_days_in_window'].iloc[0])} days observed)", ""]
+        out += ["", f"### Watchlist for {watch['forecast_week_utc'].iloc[0]} "
+                    f"(features from {watch['features_week_utc'].iloc[0]}, "
+                    f"{int(watch['week_days_in_window'].iloc[0])} days observed)", "",
+                "Each list uses the method that ranked best on the validation weeks (model or rule). `risk score` only "
+                "orders cells (for the model it is class-weighted, not a probability; for `history` it is the cell's "
+                "past event frequency); `expected hit rate` is how often cells in that rank band had the event in the "
+                "test weeks.", ""]
+        watch = watch.assign(persistence_rank=watch["persistence_rank"].astype("Int64"))
         for name, g in watch.groupby("target", sort=False):
-            out += [f"**{name}** (top 10 of 20, `data/outputs/next_week_watchlist.csv`)", "",
-                    _table(g.head(10), ["rank", "h3_res4", "named_zone", "nearest_landmark", "probability",
-                                        "persistence_rank"],
-                           ["#", "cell", "zone", "landmark", "probability", "rank by last week"]), ""]
+            out += [f"**{name}** - method `{g['method'].iloc[0]}` (top 10 of 20, `data/outputs/next_week_watchlist.csv`)", "",
+                    _table(g.head(10), ["rank", "h3_res4", "named_zone", "nearest_landmark", "risk_score",
+                                        "expected_hit_rate", "persistence_rank"],
+                           ["#", "cell", "zone", "landmark", "risk score", "expected hit rate", "rank by last week"]), ""]
     out += ["", "Recommended CV baselines: Siamese ResNet-18/ConvNeXt-T (shared weights, |f(before) - f(after)| head) "
             "on 3-channel SAR; DINOv2-S frozen features + logistic head for few-shot; CFAR counts and change "
             "scores as a non-learned baseline. 256 px at 10 m resolves medium/large vessels (>~20-30 m) only.",
             "", "## Caveats", "",
             "- News-derived records (GDELT) are geocoded from titles/URLs to port-level points: they indicate *where "
-            "coverage concentrates*, not exact event positions. Cross-source duplicates (e.g. GDELT vs ACLED) are not merged.",
+            "coverage concentrates*, not exact event positions. A GDELT record matching a verified ACLED event (same zone and category, <= 48 h, <= 30 km) is merged into the ACLED record.",
             "- SeaLagom free tier returns warnings *in force* only; cancelled warnings from earlier in the window are "
             "missing unless earlier daily snapshots were cached. NGA ASAM is frequently unreachable outside the US.",
             "- GPSJam measures ADS-B integrity degradation of aircraft above the area - a proxy for GNSS jamming/"

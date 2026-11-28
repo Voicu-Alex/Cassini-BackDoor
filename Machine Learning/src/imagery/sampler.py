@@ -31,7 +31,7 @@ from src import config as C
 from src import geo
 from src.analyze.stats import incident_weight, incidents_only
 from src.imagery import change_detection as cd
-from src.imagery.cdse_process import CDSEAuth, SentinelHub, chip_geometry
+from src.imagery.cdse_process import CDSEAuth, SentinelHub, chip_geometry, group_passes
 from src.schema import sha256_id
 
 log = logging.getLogger(__name__)
@@ -221,9 +221,8 @@ def _dt(value: str) -> datetime:
 def _s1_chip(sh: SentinelHub, s: Spec, lo: datetime, hi: datetime, target: datetime):
     _, _, wbox = chip_geometry(s.lat, s.lon)
     hi = min(hi, datetime.now(timezone.utc))
-    for f in sorted(sh.search("s1", wbox, lo, hi), key=lambda f: abs(_dt(f["datetime"]) - target))[:3]:
-        t = _dt(f["datetime"])
-        arr = sh.process("s1", s.lat, s.lon, t)
+    for t in sorted(group_passes(sh.search("s1", wbox, lo, hi)), key=lambda t: abs(t - target))[:3]:
+        arr = sh.process("s1", s.lat, s.lon, t)                     # exactly this pass
         if arr is not None and (arr[3] > 0.5).mean() >= 0.5:
             return arr[:3].copy(), t, float((arr[3] > 0.5).mean())
     return None, None, 0.0

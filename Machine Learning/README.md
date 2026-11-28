@@ -3,7 +3,7 @@
 *CASSINI Hackathon #12 - Challenge 3: countering transnational crime and terrorism with space data*
 
 The Black Sea is both a war zone and a smuggling route. This project uses **free EU satellite data**
-(Copernicus Sentinel-1 radar, Sentinel-2 optical) plus open sources (news events, navigation warnings,
+(Copernicus Sentinel-1 radar, Sentinel-2 optical) plus open sources (news events from the GDELT database, navigation warnings,
 aircraft GNSS reports, Global Fishing Watch ship data) to answer three questions:
 
 1. **Where is it dangerous?** - drones, attacks on ships, sea mines, smuggling.
@@ -13,7 +13,7 @@ aircraft GNSS reports, Global Fishing Watch ship data) to answer three questions
 
 ---
 
-## Next week's forecast: 30 Nov - 6 Dec 2026
+## Next week's forecast: 27 Nov - 3 Dec 2026
 
 ![Where to look next week](docs/img/next_week_forecast_map.png)
 
@@ -52,22 +52,25 @@ aircraft GNSS reports, Global Fishing Watch ship data) to answer three questions
 | Rank | Highest risk of an incident (drones, attacks...) | Highest risk of a GNSS jamming spike |
 |---|---|---|
 | 1 | Odesa | Bilhorod-Dnistrovskyi (Dniester estuary) |
-| 2 | Izmail (Danube) | Neptun Deep gas field (Romanian offshore) |
-| 3 | Kerch Strait | Cape Tarkhankut (west Crimea) |
-| 4 | Chilia (Danube) | open sea ~80 km off Constanta |
-| 5 | Vylkove (Danube mouth) | open sea ~70 km off Gelendzhik |
-| 6 | Tuapse | Galati / lower Danube |
-| 7 | Cape Kaliakra | open sea ~50 km off Sevastopol |
-| 8 | Sulina | Tulcea |
-| 9 | Nesebar | Sea of Azov, ~60 km off Berdiansk |
-| 10 | Sochi | open sea ~130 km south-east of Neptun Deep |
+| 2 | Novorossiysk | Neptun Deep gas field (Romanian offshore) |
+| 3 | Izmail (Danube) | open sea ~50 km south-west of Sevastopol |
+| 4 | Sochi | open sea ~65 km south of Sfantu Gheorghe (Danube Delta) |
+| 5 | Tuapse | open sea ~90 km north-west of Cape Tarkhankut |
+| 6 | Kerch Strait | off Sukhumi (Abkhazia) |
+| 7 | Vylkove (Danube mouth) | open sea ~40 km south of Gelendzhik |
+| 8 | Sea of Azov near Berdiansk | open sea ~90 km south-west of Neptun Deep |
+| 9 | Nesebar | Georgian / Abkhaz coast near Ochamchire |
+| 10 | Bosphorus approaches | open sea ~130 km south-west of Sevastopol |
 
-**How much to trust it** (tested on 8 recent weeks the model had never seen):
-- **GNSS jamming: about 7 out of 10** flagged areas really had a jamming spike the next week
-  (a simple "same as last week" guess gets about 3 out of 10).
-- **Incidents: about 1 out of 6** flagged areas had an incident (pure chance would be about 1 in 50). This is as good
-  as "where something happened in the last month" - it tells you where activity keeps recurring, not where the next
-  attack will be.
+**How much to trust it** (tested on the 8 most recent weeks, which were never used for training or tuning):
+- **GNSS jamming spikes: about 4 out of 10** flagged areas really had a spike the next week. Pure chance gives about
+  1 in 7, the best simple rule about 3 in 10. *(An earlier version of this page said 7 in 10. That number was
+  inflated by a counting mistake - the last week of data had only 4 days - and is now fixed.)*
+- **Incidents: about 1 in 5** flagged areas had an incident the next week, and **1 in 2 of the top 5** (pure chance:
+  1 in 50). Here a simple rule - "where incidents happened before" - is as good as the model, so the incident list
+  uses that rule. It tells you where activity keeps recurring, not where the next attack will be.
+- The CSV file gives each area a **risk score** (only for ordering - it is not a probability) and an **expected hit
+  rate**: how often areas at that rank really had the event in the test weeks.
 
 Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watchlist.csv`.
 
@@ -77,10 +80,10 @@ Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watch
 
 | Tool | What it does, in plain words | Data it learns from | Result |
 |---|---|---|---|
-| **1. Forecast model** (machine learning) | Splits the sea into ~370 hexagons of ~1,800 km2 and learns, from one year of weekly history, which areas tend to have trouble the following week. | News events, navigation warnings, aircraft GNSS reports, ship behaviour from Global Fishing Watch | GNSS jamming forecast right ~7 in 10 times (vs ~3 in 10 for a simple rule). Incidents: ~1 in 6, same as the "last month" rule. |
+| **1. Forecast model** (machine learning) | Splits the sea into ~370 hexagons of ~1,800 km2 and learns, from one year of weekly history, which areas tend to have trouble the following week. | News events, navigation warnings, aircraft GNSS reports, ship behaviour from Global Fishing Watch | GNSS jamming spikes: right ~4 in 10 times (chance ~1 in 7, best simple rule ~3 in 10). Incidents: a simple "where it happened before" rule is as good (~1 in 5), so the incident list uses it. |
 | **2. Ship detector** (computer vision) | Finds ships in Sentinel-1 **radar** images - works through clouds and at night. | 825 example ships in Black Sea radar images, labelled with Global Fishing Watch detections | Finds the ships in **97 %** of test images from months it never saw, **0** false alarms on empty sea. Misses most very small boats. |
-| **3. Hidden-ship check** (computer vision + AIS) | Compares the ships the radar *sees* with the ships that *announce themselves* over AIS. | Detector output + Global Fishing Watch AIS positions | Week of 20-26 Nov: Sevastopol **0 of 17** ships broadcasting, Odesa **0 of 5**, Novorossiysk **4 of 25** - vs Constanta anchorage **26 of 27**. |
-| **4. Radar-jamming map** (satellite image analysis) | Finds where the satellite radar itself is blinded by military transmitters (electronic warfare). | 365 daily Sentinel-1 images of the whole sea | Kerch Strait blinded on **49 %** of days, eastern sea 11 %, Crimea/Azov 9 %, Romania and Bulgaria ~0-1 %. Blind areas repeat week after week (58 % of the time). |
+| **3. Hidden-ship check** (computer vision + AIS) | Compares the ships the radar *sees* with the ships that *announce themselves* over AIS. | Detector output + Global Fishing Watch AIS positions | Week of 20-26 Nov: Sevastopol **0 of 14** detections broadcasting AIS, Odesa **0 of 5**, Novorossiysk **3 of 20** - vs Constanta anchorage **24 of 25**. |
+| **4. Radar-jamming map** (satellite image analysis) | Finds where the satellite radar itself is blinded by military transmitters (electronic warfare). | 365 daily Sentinel-1 images of the whole sea | Kerch Strait blinded on **49 %** of days, eastern sea 11 %, Crimea/Azov 9 %, Romania and Bulgaria ~0-1 %. Blind areas repeat week after week (60 % of the time). |
 
 ![Ships seen by our radar detector vs AIS](docs/img/dark_vessels_gallery.png)
 
@@ -93,9 +96,11 @@ Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watch
 - **Circles** = ships found by our detector (computer vision):
   **orange = no AIS signal from that spot within +-1 hour** (a silent, "dark" ship);
   **blue = the ship is broadcasting AIS**.
-- **Panel title** = totals for the whole week (all satellite passes), e.g. "17 vessels over 7 passes, 17 without AIS".
+- **Panel title** = totals for the whole week (all satellite passes), e.g. "14 detections over 6 passes, 14 without
+  AIS". A ship anchored all week is counted once per pass. The image shows one of those passes.
 - **Constanta and northern Bosphorus anchorages are controls** - places where ships normally broadcast AIS. Constanta
-  (26 of 27 matched) shows the method works.
+  (24 of 25 matched) shows the method works. At the Bosphorus only 3 ships were seen in 2 usable passes and none
+  matched - too few to judge; ships moving in the traffic lane are easily missed by hourly AIS positions.
 - **The Kerch panel is almost white**: the radar was blinded by radio interference (next map). In 3 of 4 passes that
   week no ship could be detected there at all.
 
@@ -112,7 +117,7 @@ Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watch
   land/water map.
 - **Why it matters:** it shows where electronic-warfare equipment is active; it marks **blind spots of satellite
   monitoring** - exactly where a ship could hide; and it is **predictable**: a hexagon blinded this week is blinded
-  again next week in 58 % of cases (vs 11 % normally).
+  again next week in 60 % of cases (vs 11 % normally).
 
 ---
 
@@ -182,6 +187,11 @@ is what this challenge is about.
   reliable.
 - **GNSS jamming is measured from aircraft (GPSJam)**; there are few flights over Crimea and the east, so jamming
   there is under-measured.
+- **The ship detector was trained on data prepared before a fix**: for a ship seen in the morning, the evening image
+  of the same day was sometimes used. Every label still sits on a real ship, but some ships were lost, so the training
+  set is smaller than it could be. Rebuilding it and retraining is the next step.
+- **ACLED** (verified conflict data) is supported but needs an account; this run used news (GDELT) and official
+  navigation warnings only.
 
 ---
 
@@ -192,6 +202,7 @@ python3 -m venv .venv && source .venv/bin/activate && pip install -r requirement
 cp .env.example .env      # optional free keys: Global Fishing Watch, Copernicus Data Space
 python run_pipeline.py --days 365          # collect data, rank zones, train the forecast, write the report
 python -m src.cv.detect --top-hotspots 10  # scan recent Sentinel-1 passes for ships with / without AIS
+python docs/make_figures.py --gallery      # rebuild the images on this page from the outputs
 ```
 
 Results land in `data/outputs/` (`summary_report.md`, `next_week_watchlist.csv`, `zone_stats.csv`, maps).

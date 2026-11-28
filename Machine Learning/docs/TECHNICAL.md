@@ -17,10 +17,10 @@ pipeline - no web app, server or database - that answers three operational quest
 | Most affected zone (Composite Threat Index) | Odesa - Snake Island corridor, CTI 100, 179 unique incidents, dominant threat drones |
 | Vessels seen by Sentinel-1 radar (GFW detections) | 68,584, of which **50.5 % had no AIS** |
 | No-AIS share by zone | Crimea/Kerch 83 %, Odesa 83 %, eastern ports 71 % vs Romania 20 %, Bulgaria 15 % |
-| Next-week GNSS jamming-spike forecast | **71 %** of the 20 flagged cells hit, vs 26 % for "same as last week" |
+| Next-week GNSS jamming-spike forecast | **42 %** of the 20 flagged cells hit (chance 14 %), vs 33 % for the best fair rule (rebound). An earlier 71 % was inflated by a partial last week - corrected, see section 2 |
 | Our Sentinel-1 vessel detector (YOLO11) | mAP50 0.88 on held-out months, 96.6 % of vessel chips found, 0 false alarms on empty sea |
 | Sentinel-1 blinded by radio interference (electronic warfare) | Kerch Strait **49 % of days**; eastern basin 10.6 %, Crimea/Azov 9.3 % of cell-days vs Romania/Odesa ~0.1 % |
-| Interference is predictable | a cell with interference this week has it again next week in 58 % of cases (base rate 11 %) |
+| Interference is predictable | a cell with interference this week has it again next week in 60 % of cases (base rate 11 %) |
 
 ![Incident density and GNSS interference per H3 cell](img/hotspots_map.png)
 
@@ -80,6 +80,13 @@ H3 res-4 cells, and deduplicated (40 articles about one drone strike become one 
 The one-year corpus has 31,170 rows: 796 incidents (565 geolocated), 25,173 jammed GPSJam cell-days and
 5,201 offshore loitering events (context layers, not counted as incidents).
 
+**The main OSINT source is the GDELT Events export** (755 of the 780 news/warning incident records; GDELT DOC adds 9,
+NAVAREA III 16). Its positions come from GDELT's own geocoder, refined from the article title/URL with a 68-place
+gazetteer that prefers the place named as the event location ("off Odesa", "near Sulina") over origins and
+destinations ("departing Constanta", "bound for Varna"). When ACLED is configured, a GDELT record matching a verified
+ACLED event (same zone and category, <= 48 h, <= 30 km) is folded into the ACLED record (its `mention_count` added).
+No ACLED account was available for this run, so ACLED contributes nothing to the numbers here.
+
 | # | Zone | CTI | Incidents | Dominant threat | GNSS severity | Radar vessels | No AIS | S1 interference |
 |---|---|---|---|---|---|---|---|---|
 | 1 | Odesa - Snake Island | 100.0 | 179 | drones | 35.5 | 852 | 83 % | 0.1 % |
@@ -99,18 +106,50 @@ above, hatched cells had too few flights to judge GNSS interference: *no coverag
 
 `src/ml/forecast.py` trains gradient boosting (LightGBM when available, else scikit-learn HistGradientBoosting) on a
 leakage-free `(H3 cell, week)` panel - lags, 4-week rolls, ring-1 neighbours, GNSS jamming dynamics, GFW
-behaviour, radar dark-vessel counts, Sentinel-1 interference - and scores the 8 chronologically last weeks against two
-simple rules.
+behaviour, radar dark-vessel counts, Sentinel-1 interference. Weeks are 7-day blocks counted back from the end of the
+data, so the week the forecast starts from is always complete. Training uses the first 36 weeks, model choice the
+next 8 (validation), and every number below comes from the last 8 (test), which nothing was tuned on.
 
-![Forecast skill vs simple rules](img/forecast_skill.png)
+Four targets per cell for the following week:
 
-- **GNSS jamming spikes are genuinely predictable**: 71 % of the 20 cells the model flags have a spike the next
-  week, about 2.7x the simple rules. This is the EGNOS/Galileo use case: warn where navigation will degrade.
-- **Incidents are not**, beyond recurrence: the model (17.5 %) beats "same as last week" (12 %) but the 4-week
-  average (20 %) is as good.
-  Labels come from news, so the honest message is "where activity recurs", not "where the next attack will be".
-- Output for the week of 30 Nov 2026 (`data/outputs/next_week_watchlist.csv`): incidents - Odesa, Izmail, Kerch
-  Strait, Chilia, Vylkove; jamming spikes - Bilhorod-Dnistrovskyi, **Neptun Deep**, Cape Tarkhankut, Constanta, Gelendzhik.
+| Target | Meaning | Base rate (test) |
+|---|---|---|
+| incident | any incident (news, warnings) | 2.1 % |
+| drone | a drone incident | 1.5 % |
+| jammed | >= 10 % of aircraft GNSS-degraded (level; chronic cells count) | 58 % |
+| jamming spike | >= 10 % and >= 5 points above the cell's own last-4-weeks mean (a sudden rise) | 14 % |
+
+Every target is compared with rules that need no model: *same as this week*, *4-week average*, *the cell's own
+history* (how often it had the event before) and, for spikes, a *rebound* rule (cell currently below its long-run
+jamming level). "Same as this week" is not a fair rule for spikes: a chronically jammed cell (95 % every week) cannot
+spike by definition, so ranking by current level puts the least eligible cells first.
+
+![Forecast skill vs the best simple rule](img/forecast_skill.png)
+
+| Test weeks, precision@20 | Model | Same as this week | 4-week average | Cell history | Rebound |
+|---|---|---|---|---|---|
+| incident | 17.5 % | 13.8 % | **22.5 %** | 21.3 % | - |
+| drone | 15.0 % | 11.3 % | **18.8 %** | **18.8 %** | - |
+| jammed | **100 %** | 98.1 % | 96.9 % | 96.9 % | - |
+| jamming spike | **41.9 %** | (24.4 %) | (23.8 %) | 29.4 % | 33.1 % |
+
+- **GNSS jamming spikes are predictable beyond simple rules**: 42 % of the 20 flagged cells spike the next week
+  (chance 14 %, best fair rule 33 %). This is the EGNOS/Galileo use case: warn where navigation is about to degrade.
+- **"Jammed" is easy** because jamming is chronic: last week's level is already 98 % right; the model adds little.
+- **Incidents and drones: a simple rule wins.** The cell's own history or the 4-week average beat the model, so the
+  watchlist uses the rule for these targets (picked on the validation weeks). Labels come from news: the honest
+  message is "where activity recurs", not "where the next attack will be".
+- **Correction:** an earlier version reported 71 % for spikes. Calendar weeks left a 4-day last week whose low counts
+  looked like a quiet week and inflated "rebound" spikes; the old comparison also used the unfair "same as this
+  week" rule. Both are fixed.
+- **Scores are rankings, not probabilities.** Class weighting pushes raw model scores to 0.9+ even when few flagged
+  cells hit. The watchlist reports `risk_score` (ordering only) and `expected_hit_rate`, the hit rate of that rank
+  band on the test weeks (ranks 1-5 / 6-10 / 11-20).
+- **Satellite features add nothing measurable here**: removing the Sentinel-1 interference or the radar vessel
+  features moves test precision@20 by at most 2.5 points, inside the noise of 8 weeks. Their value is the maps.
+- Output for 27 Nov - 3 Dec 2026 (`data/outputs/next_week_watchlist.csv`): incidents - Odesa, Novorossiysk, Izmail,
+  Sochi, Tuapse; jamming spikes - Bilhorod-Dnistrovskyi, **Neptun Deep**, open sea SW of Sevastopol, off Sfantu
+  Gheorghe, west of Cape Tarkhankut.
 
 ## 3. Which vessels are hiding: Sentinel-1 radar vessel detection
 
@@ -125,17 +164,23 @@ a year, so here dark vessels can only be found by radar.
 
 ### Training data from Global Fishing Watch labels
 68,584 GFW Sentinel-1 detections (position +- 1 km, AIS-matched or not) are the labels. For a balanced sample
-(8 zones x with/without AIS) a 2.56 km Sentinel-1 chip of the same day is cut at 10 m/px and the vessel is
-localised with a calibrated CFAR (peak >= 9 dB above the sea inside the GFW cell, >= 15 dB anywhere). Result:
-621 chips, 825 labelled vessels, chronological split (train to Aug 2026, val Aug-Sep, test 24 Sep - 24 Nov).
-Clouds are irrelevant: this is radar.
+(8 zones x with/without AIS) a 2.56 km Sentinel-1 chip is cut at 10 m/px from the pass of that day that localises
+the most GFW detections (morning and evening passes are tried separately), and the vessel is localised with a
+calibrated CFAR (peak >= 9 dB above the sea inside the GFW cell, >= 15 dB anywhere). Result: 621 chips, 825 labelled
+vessels, chronological split (train to Aug 2026, val Aug-Sep, test 24 Sep - 24 Nov). Clouds are irrelevant: this is
+radar.
+
+*Note on the current model:* the dataset behind `models/blacksea_vessel_yolo11s.onnx` was built before the pass fix,
+when a whole-day request returned the latest pass of the day. Every box still sits on a real bright target (CFAR
+must find one inside the GFW cell), but some vessels of the other pass were lost as "unlocalised". Rebuilding the
+dataset and retraining with the updated notebook is the next step.
 
 ![Random sample of training labels](img/cv_training_labels.png)
 
 ```bash
 python -m src.cv.build_dataset --positives 600 --negatives 400   # ~620 chips, ~370 PU; needs CDSE + GFW tokens
 # upload data/cv/blacksea_s1_vessels.zip as a Kaggle Dataset, run notebooks/kaggle_train_vessel_detector.ipynb
-# (GPU T4 x2, Internet on, ~8 min), put blacksea_vessel_yolo11s.onnx in models/
+# (one T4 GPU, AdamW lr 0.001 cosine, AMP off, class "vessel"; Internet on), put blacksea_vessel_yolo11s.onnx in models/
 ```
 
 ### Model: YOLO11s fine-tuned on Kaggle (2x T4)
@@ -154,15 +199,21 @@ python -m src.cv.build_dataset --positives 600 --negatives 400   # ~620 chips, ~
 ![Training curves](img/cv_training_curves.png)
 
 Training losses fall smoothly; validation metrics jump because the validation set is only 51 chips - the test
-set (217 vessels) is the reliable number. **Honest limitation:** where GFW saw a vessel but CFAR found nothing,
+set (217 vessels) is the reliable number. The jumps were made worse by 2-GPU DDP with mixed precision on ~13 batches
+per epoch; the notebook now trains on one GPU with AMP off and a cosine AdamW schedule (the shipped model predates
+this change). **Honest limitation:** where GFW saw a vessel but CFAR found nothing,
 the model recovers only 9 % - it learned the clearly visible vessels its labels describe; faint/small boats need
 their own labels (next step: more chips, point labels for faint targets).
 
 ### Dark-vessel scan (radar vs AIS)
 `python -m src.cv.detect --top-hotspots 10 --days 14` fetches every Sentinel-1 pass over the targets as 10 x 10 km
-tiles, blanks land with a Sentinel-2 SCL water mask, runs the detector and checks GFW hourly AIS presence
-(+-1 h, +-1.5 km). Control result: Constanta anchorage 26 of 27 vessels matched to AIS, Sevastopol 0 of 17,
-Odesa 0 of 5, Novorossiysk/CPC 4 of 25 (gallery at the top). Matching is reliable for anchored or slow vessels;
+tiles (catalogue slices < 2 min apart are one pass; each pass is requested for its own +-5 min window), blanks land
+with a Sentinel-2 SCL water mask, runs the detector on overlapping 256 px windows, merges boxes across window seams
+(NMS + centre-inside suppression) and checks GFW hourly AIS presence (+-1 h, +-1.5 km). Passes blinded by
+interference (`rfi_suspected`) or at the noise floor almost everywhere (`no_data`) are logged, not counted as
+"0 vessels". Week of 20-26 Nov 2026: Constanta anchorage 24 of 25 detections matched to AIS, Sevastopol 0 of 14
+(6 passes), Odesa 0 of 5, Novorossiysk/CPC 3 of 20, Bosphorus 0 of 3 (2 usable passes - too few to judge), Kerch
+3 of 4 passes blinded (gallery at the top). Matching is reliable for anchored or slow vessels;
 fast vessels in shipping lanes can be over-flagged because AIS presence has one position per hour.
 
 ## 4. Electronic warfare: where Sentinel-1 is blinded (RFI)
@@ -184,12 +235,12 @@ A cell-day is affected when >= 5 % of its sea pixels exceed VH -15 dB. One year,
 - **Where**: Kerch Strait 49 % of observed days, Sea of Azov near Taganrog/Temryuk ~32 %, Russian/Abkhaz coast near
   Sochi-Sukhumi ~26 %, west of Crimea; by zone eastern basin 10.6 %, Crimea/Kerch/Azov 9.3 %, central 1.5 %,
   Bulgaria 1.0 %, Odesa and Romania ~0.1 %, Danube Delta and Bosphorus 0 %.
-- **Predictable**: a cell with interference this week has it again next week in 58 % of cases vs 11 % base rate
+- **Predictable**: a cell with interference this week has it again next week in 60 % of cases vs 11 % base rate
   (x5.5) - last weeks' map is a good forecast of next week's radar blind spots.
 - **Complementary to GNSS jamming**: per-cell rank correlation with the GPSJam chronic score is only 0.21, so it adds
   an independent electronic-warfare layer (C-band radar interference vs GNSS jamming measured from aircraft).
-- **As a forecaster feature** it adds a little for incidents (test precision@20 17.5 % vs 15.6 % without, recall
-  47 % vs 43 %) and nothing for drones or jamming - its main value is the map itself.
+- **As a forecaster feature** it adds nothing measurable (test precision@20 within +-2.5 points with or without
+  it) - its value is the map itself.
 
 Why it matters: emitters sit at fixed military sites, so interference is persistent and predictable; it marks
 active electronic warfare (complementary to GNSS jamming) and the places where satellite radar monitoring is
@@ -243,14 +294,22 @@ is the stronger computer-vision product.
 ## Method notes and limitations
 
 * **Scope mask**: bbox AND sea + ~30 km coast (+ Danube Delta); inland events are out of scope, not "central sea".
-* **Geocoding**: explicit coordinates -> `exact`; 68-place gazetteer -> `port_level`; regions -> `zone_centroid`;
-  a bare "Black Sea" stays unmapped on purpose.
+* **Geocoding**: explicit coordinates -> `exact`; 68-place gazetteer -> `port_level` (the place introduced as the
+  event location wins over origins/destinations); regions -> `zone_centroid`; a bare "Black Sea" stays unmapped on
+  purpose.
+* **Dedup**: within GDELT (48 h, same zone/category, title similarity) and within NAVAREA; GDELT -> ACLED folding when
+  ACLED is configured.
 * **News labels are weak**: GDELT positions are where coverage concentrates, not exact event locations.
 * **GNSS**: GPSJam measures aircraft ADS-B degradation - a proxy for jamming exposure, not a ship receiver;
   northern/eastern airspace is closed, so coverage there is low.
 * **AIS matching** uses one AIS position per vessel per hour - reliable for anchored vessels, conservative for fast ones.
-* **ML leakage control**: panel features use weeks <= t and targets week t+1 with a chronological split; CV uses a
-  chronological split (vessel detector) or H3 res-3 spatial blocks ordered by time (change pairs).
+* **ML leakage control**: panel features use weeks <= t and targets week t+1 with a chronological split;
+  `mean_eo_change_score` stays in the panel for analysis but is not a model input (chip locations were chosen from
+  full-window hotspots). CV uses a chronological split (vessel detector) or H3 res-3 spatial blocks ordered by time
+  (change pairs).
+* **Sentinel-1 passes**: requests use the exact pass (+-5 min around the acquisition time), never a whole day - a
+  whole-day "most recent" mosaic returned the evening pass for a morning acquisition, double-counting vessels and
+  checking AIS 12 h off.
 
 ## Verify
 
