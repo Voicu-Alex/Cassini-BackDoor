@@ -2,9 +2,9 @@
 
 > **Working name:** *Dobrogea Shield* (rename freely).
 > **Hackathon:** CASSINI — Countering transnational crime and terrorism with EU space data.
-> **Team:** Flavius (CV/ML detection) · Ciobo (acoustic sensor hardware) · Omar (critical-site mapping & tiering) · Voicu (trajectory prediction).
-> **Status:** decisions from the grilling session, round 1 — all six accepted (see §2).
-> **Date:** 27 November 2026.
+> **Team:** Ciobo (edge hardware node configuration, sensor gathering & Kinéis satellite uplink) · Flavius (post-satellite acoustic ML: drone type classification & explosive payload/decoy detection) · Omar (critical-site mapping & tiering) · Voicu (trajectory prediction).
+> **Status:** decisions from the grilling session, round 1 — all six accepted (see §2); updated 28 Nov 2026 for acoustic-only Kinéis edge-to-cloud ML split.
+> **Date:** 28 November 2026.
 
 ---
 
@@ -19,8 +19,8 @@
 7. [System architecture](#7-system-architecture)
 8. [Where EU space technology sits (the judges' checklist)](#8-where-eu-space-technology-sits-the-judges-checklist)
 9. [Module A — Critical-site map & importance tiers (Omar)](#9-module-a--critical-site-map--importance-tiers-omar)
-10. [Module B — Acoustic sensor network (Ciobo)](#10-module-b--acoustic-sensor-network-ciobo)
-11. [Module C — Visual detection with ML (Flavius)](#11-module-c--visual-detection-with-ml-flavius)
+10. [Module B — Hardware node configuration, sensor gathering & Kinéis uplink (Ciobo)](#10-module-b--hardware-node-configuration-sensor-gathering--kinéis-uplink-ciobo)
+11. [Module C — Acoustic ML: drone type & payload/warhead detection (Flavius)](#11-module-c--acoustic-ml-drone-type--payloadwarhead-detection-flavius)
 12. [Module D — Trajectory prediction (Voicu)](#12-module-d--trajectory-prediction-voicu)
 13. [Module E — Fusion, alerting and dashboard](#13-module-e--fusion-alerting-and-dashboard)
 14. [Interfaces between modules (data contracts)](#14-interfaces-between-modules-data-contracts)
@@ -39,7 +39,7 @@
 
 ## 1. One-paragraph pitch
 
-Russian drones attacking Ukrainian Danube ports keep crossing into Romania, sea drones have come within metres of the Neptun Deep gas platform, and Romania's coastal surveillance (SCOMAR) cannot see drones. Military air defence cannot cover every refinery, port and pipeline in Dobrogea. **Dobrogea Shield** is a low-cost, civilian early-warning layer: a Copernicus-built map ranks every critical site by importance; a network of cheap acoustic and camera sensors, **synchronised and positioned with Galileo and EGNOS**, detects drones near those sites; a tracker predicts where each drone is heading; and the site operator and the military get an alert with a confidence score and the threatened asset — seconds to minutes earlier than today. After an incident, Copernicus imagery documents the damage for insurers and prosecutors.
+Russian drones attacking Ukrainian Danube ports keep crossing into Romania, sea drones have come within metres of the Neptun Deep gas platform, and Romania's coastal surveillance (SCOMAR) cannot see drones. Military air defence cannot cover every refinery, port and pipeline in Dobrogea. **Dobrogea Shield** is a low-cost, civilian early-warning layer: a Copernicus-built map ranks every critical site by importance; a network of cheap passive acoustic hardware nodes, **synchronised and positioned with Galileo and EGNOS**, extracts compact spectral and environmental fingerprints and relays them via **Kinéis LEO satellites**; a cloud ML engine classifies the drone type and **detects whether it carries an explosive payload or is an unarmed decoy** from its de-Dopplerized motor/propeller harmonics; a tracker predicts where each drone is heading; and the site operator and the military get an alert with a confidence score, payload assessment and the threatened asset — seconds to minutes earlier than today. After an incident, Copernicus imagery documents the damage for insurers and prosecutors.
 
 **One sentence for the stage:** *"We don't shoot drones down. We make sure nobody in Dobrogea is surprised by one."*
 
@@ -51,10 +51,11 @@ Russian drones attacking Ukrainian Danube ports keep crossing into Romania, sea 
 |---|---|---|
 | Q1 | Primary user | **Critical-infrastructure operators** (port, refinery, energy, gas). Alerts go to MApN and police. |
 | Q2 | Detect vs. neutralise | **Detect, predict, warn, recommend** — hand off to the military. Neutralisation is explicitly out of scope. |
-| Q3 | Threats in scope | **Air drones only** (Shahed/Geran-type one-way attack drones, decoys, small FPV/quadcopters). Sea drones = next step. |
+| Q3 | Threats in scope | **Air drones only** (Shahed/Geran-type one-way attack drones, Gerbera decoys, small FPV/quadcopters — both **loaded with explosive payloads and unloaded**). Sea drones = next step. |
 | Q4 | Area | **Dobrogea**: Constanța–Tulcea coast and the Romanian Danube bank. |
-| Q5 | Role of EU space tech | **Backbone**: every module uses Copernicus, Galileo or EGNOS. |
+| Q5 | Role of EU space tech | **Backbone**: every module uses Copernicus, Galileo, EGNOS, and **Kinéis LEO satellite IoT connectivity**. |
 | Q6 | Grover's algorithm | **Replaced** by a Kalman / particle filter. |
+| Q7 | Sensors & ML split | **Acoustic & environmental sensors only** on the hardware node (Ciobo), compressed into **23-byte Kinéis satellite packets**, decoded and analyzed in the cloud by an **Acoustic ML model for drone type + explosive payload detection** (Flavius). |
 
 ---
 
@@ -135,10 +136,10 @@ Operators (subscription per site), the state (MApN / STS pilot), EU funds (Black
 ### In scope (hackathon)
 
 - Map + importance tiers for critical sites in Dobrogea (Copernicus + OSM).
-- Acoustic sensor node prototype, Galileo-timed, with drone/no-drone classification and direction/position estimate.
-- Visual detection model (camera) for drone vs. bird vs. aircraft.
-- Trajectory prediction with uncertainty, and "which site is threatened" estimate.
-- Fusion + alert dashboard.
+- **Acoustic & environmental hardware sensor node prototype (Ciobo)**, Galileo-timed, capturing acoustic spectral features + weather (`DHT20`/`BMP280`) + IMU vibration, and transmitting **23-byte (184-bit) packets via the Kinéis KIM1 satellite module** (with direction/position TDOA/DOA support).
+- **Post-satellite Acoustic ML model (Flavius)** consuming the sensor data relayed by Kinéis satellites to classify **drone type** (fixed-wing Shahed vs. multirotor vs. non-drone) AND **payload status** (**explosive payload / loaded** vs. **unloaded / Gerbera decoy**).
+- Trajectory prediction with uncertainty, and "which site is threatened" estimate (Voicu).
+- Fusion + alert dashboard (prioritising armed drones over decoys).
 - GNSS interference flag at each node (EGNOS / OSNMA status).
 - Post-incident damage mapping workflow with Sentinel-1/2.
 
@@ -146,8 +147,9 @@ Operators (subscription per site), the state (MApN / STS pilot), EU funds (Black
 
 - **Neutralisation** of any kind: jamming, spoofing, interception, lasers, nets. Military-only, and spoofing endangers civilian ships and aircraft.
 - **Sea drones** — different sensors (hydrophones, marine radar). Next phase.
+- **Camera / optical nodes** — for this phase we rely purely on passive acoustic + environmental hardware nodes relayed via Kinéis satellites; optical/thermal cameras are a future add-on.
 - **Attribution** of who launched a drone.
-- **Tracking drones from satellites** — Sentinels revisit every few days; drones live minutes. Satellites map the ground, not the drone.
+- **Tracking drones from satellites** — Sentinels revisit every few days; drones live minutes. Satellites map the ground and relay our 23-byte acoustic sensor telemetry (Kinéis), not image the flying drone.
 
 ---
 
@@ -165,62 +167,78 @@ Operators (subscription per site), the state (MApN / STS pilot), EU funds (Black
                  └───────────────┬──────────────┘
                                  │ sites.geojson (tier, score, geometry)
                                  ▼
- ┌──────────────────────┐   ┌──────────────────────┐
- │ B. ACOUSTIC NODES    │   │ C. CAMERA DETECTION  │
- │ (Ciobo)              │   │ (Flavius)            │
- │ mic array + Galileo  │   │ YOLO-class model     │
- │ time & position      │   │ drone/bird/plane     │
- └──────────┬───────────┘   └──────────┬───────────┘
-            │ detections (time, bearing,│ detections (time, bearing,
-            │ class, conf, GNSS status) │ class, conf)
-            └─────────────┬─────────────┘
-                          ▼
-              ┌──────────────────────────┐
-              │ D. TRACKER & PREDICTION  │
-              │ (Voicu) Kalman/particle  │
-              │ → track, future cone,    │
-              │   threatened site, ETA   │
-              └────────────┬─────────────┘
-                           ▼
-              ┌──────────────────────────┐
-              │ E. FUSION + ALERTS       │
-              │ risk = threat × tier     │
-              │ dashboard, SMS/API to    │
-              │ operator, MApN, ISU      │
-              └────────────┬─────────────┘
-                           ▼
-              ┌──────────────────────────┐
-              │ AFTER IMPACT: Sentinel-1/2│
-              │ change detection → damage │
-              │ report (insurer, DIICOT)  │
-              └──────────────────────────┘
+ ┌──────────────────────────────────────────────────────────────┐
+ │ B. HARDWARE NODE & KINÉIS SATELLITE UPLINK (Ciobo)           │
+ │ • Grove Kit + Mic + Weather (DHT20/BMP280) + IMU (LIS3DHTR)  │
+ │ • Galileo PPS microsecond sync + EGNOS pos + OSNMA status    │
+ │ • Edge FFT feature extraction (f0, Δf/Δt, H1..H4, DOA, ToA)  │
+ │ • Packs optimal 23-Byte (184-bit) frame → Kinéis KIM1 (UHF)  │
+ └───────────────────────────────┬──────────────────────────────┘
+                                 │ 23-Byte Kinéis Satellite Packet
+                                 │ (via Verhaert Connect MQTT + ABCL)
+                                 ▼
+ ┌──────────────────────────────────────────────────────────────┐
+ │ C. POST-SATELLITE ACOUSTIC ML & PAYLOAD ANALYZER (Flavius)   │
+ │ • Unpacks 19-D acoustic + weather vector (c(T), air density) │
+ │ • ML Head 1: Drone Type (fixed-wing Shahed / multirotor /    │
+ │   aircraft / vehicle / wind + IMU vibration false-alarm veto)│
+ │ • ML Head 2: Payload & Warhead Analysis (De-Dopplerized BPF, │
+ │   blade-loading A2/A1, cylinder-order A4/A2, THD) →          │
+ │   Armed (Explosive Payload) vs. Unloaded / Gerbera Decoy     │
+ │ • Multi-node TDOA hyperbolic solver + single-node DOA        │
+ └───────────────────────────────┬──────────────────────────────┘
+                                 │ Detection JSON (§14.1: time, pos/bearing,
+                                 │ class, payload_assessment, GNSS status)
+                                 ▼
+              ┌──────────────────────────────────┐
+              │ D. TRACKER & PREDICTION (Voicu)  │
+              │ • Kalman / IMM / Particle filter │
+              │ • Velocity feedback for Doppler  │
+              │ → track, future cone,            │
+              │   threatened site, ETA           │
+              └──────────────────┬───────────────┘
+                                 ▼
+              ┌──────────────────────────────────┐
+              │ E. FUSION + ALERTS (Shared)      │
+              │ risk = P(real)×W(payload)×tier   │
+              │ dashboard, SMS/API to            │
+              │ operator, MApN, STS, ISU         │
+              └──────────────────┬───────────────┘
+                                 ▼
+              ┌──────────────────────────────────┐
+              │ AFTER IMPACT: Sentinel-1/2       │
+              │ change detection → damage        │
+              │ report (insurer, DIICOT)         │
+              └──────────────────────────────────┘
 ```
 
 **Design principles**
 
-1. **Cheap and many, not expensive and few.** Many €200–500 nodes beat one €2M radar for coverage of civilian sites.
-2. **Every number has a confidence.** No bare "DRONE!" alerts.
-3. **Tier-weighted.** The same detection is more urgent near a Tier 1 site.
-4. **Trust the clock and the position.** Every node proves its time and position via Galileo (OSNMA) and flags GNSS interference — because the adversary jams GNSS.
-5. **Record everything.** Time-stamped logs = evidence.
+1. **Cheap and many, not expensive and few.** Many €200–500 acoustic nodes beat one €2M radar for coverage of civilian sites.
+2. **Split-compute across space.** Simple edge hardware extracts a compact 23-byte Fourier/environmental fingerprint and beams it over Kinéis LEO satellites; heavy ML classification and payload weight analysis run in the cloud.
+3. **Every number has a confidence — including payload status.** No bare "DRONE!" alerts; we report drone class, confidence, and whether it carries an explosive payload or is a decoy.
+4. **Tier-weighted & payload-prioritised.** An armed drone heading toward a Tier 1 site triggers immediate priority alerting.
+5. **Trust the clock and the position.** Every node proves its time and position via Galileo (OSNMA) and flags GNSS interference — because the adversary jams GNSS.
+6. **Record everything.** Time-stamped logs = evidence.
 
 ---
 
 ## 8. Where EU space technology sits (the judges' checklist)
 
-| EU system | What we use | Module | Why it's essential, not decorative |
+| EU / Space system | What we use | Module | Why it's essential, not decorative |
 |---|---|---|---|
 | **Copernicus Sentinel-2** (optical, 10 m) | Identify and verify critical sites; land use around them; recent changes (new tanks, expansions) | A | Builds the tier map independently of operator self-reporting |
 | **Copernicus Land Monitoring Service** (CORINE Land Cover, Urban Atlas, Imperviousness, High-Resolution Layers) | Population exposure, urban fabric around each site | A | Feeds the "harm to people" criterion |
 | **Copernicus Sentinel-1** (radar) | Post-impact change detection, fires/oil slicks, works through cloud & at night | E | Independent damage evidence within days |
 | **Copernicus Emergency Management Service** (rapid mapping) | Activation path for major incidents | E | Official channel already used by Romania |
-| **Copernicus DEM** (GLO-30) | Terrain for sensor line-of-sight and sound propagation | A, B | Where a node can actually hear/see |
+| **Copernicus DEM** (GLO-30) | Terrain for acoustic propagation and sensor placement | A, B | Where an acoustic node can actually hear |
 | **Galileo timing** (PPS from GNSS receiver) | Synchronise all acoustic nodes to microseconds | B | Without common time, no TDOA triangulation |
 | **Galileo OSNMA** | Authenticate each node's time & position | B, E | Adversary jams/spoofs GNSS — our sensors must prove they aren't fooled |
 | **EGNOS** | Integrity & improved accuracy of each node's position | B | Node position error directly becomes drone position error |
+| **Kinéis LEO Satellite IoT** (KIM1 module, 401 MHz UHF) | Relays 23-byte (184-bit) compressed acoustic & environmental feature vectors from edge hardware nodes to Verhaert Connect MQTT | B, C | Jam-resistant, off-grid satellite backhaul from remote Danube Delta / coastal nodes to the cloud ML engine |
 | **Galileo PRS** (future) | Jamming-resistant government-grade time for state deployments | Roadmap | STS is PRS administrator in Romania — natural partner |
 
-**Pitch line:** *"Copernicus tells us what to protect. Galileo and EGNOS let a hundred cheap sensors act as one instrument — and prove they weren't spoofed."*
+**Pitch line:** *"Copernicus tells us what to protect. Galileo and EGNOS let a hundred cheap acoustic sensors act as one instrument. Kinéis satellites bring their 23-byte acoustic fingerprints to our cloud ML engine even when cellular networks are jammed."*
 
 ---
 
@@ -332,139 +350,199 @@ From the tier map, compute where nodes should go:
 
 ---
 
-## 10. Module B — Acoustic sensor network (Ciobo)
+## 10. Module B — Hardware node configuration, sensor gathering & Kinéis uplink (Ciobo)
 
 ### 10.1 Goal
 
-A cheap node that **hears** a drone, says **what** it probably is, and — together with other nodes — **where** it is, using **Galileo time** to synchronise them.
+Configure the low-cost physical hardware node that **gathers acoustic and environmental sensor data**, stamps it with **Galileo PPS time** and **EGNOS/OSNMA health**, extracts a compact **23-byte (184-bit) spectral & sensor fingerprint** on the edge (without needing an on-chip ML model), and transmits it via the **Kinéis KIM1 satellite module** to the cloud for Flavius's ML classifier (Module C).
 
-### 10.2 Why acoustic
+### 10.2 Why acoustic + environmental sensors on the hardware node
 
-- Shahed/Geran-type drones use small piston engines with a loud, characteristic sound ("moped" / "lawnmower"). Small quadcopters have a distinctive rotor whine.
+- Shahed/Geran-type drones use small 2-stroke piston engines with a loud, characteristic sound ("moped" / "lawnmower"). Small quadcopters have a distinctive rotor whine.
 - Microphones are cheap, passive (emit nothing — legal, undetectable), work at night and in fog.
 - **Proven at scale:** Ukraine runs a nationwide civilian acoustic network (reported as *Sky Fortress*, thousands of cheap sensors) feeding air defence.
+- **Why weather & vibration sensors on the same node ([Grove Beginner Kit](https://wiki.seeedstudio.com/Grove-Beginner-Kit-For-Arduino/)):**
+  - **Temperature & Humidity (`DHT20`) + Pressure (`BMP280`):** The speed of sound depends on temperature ($c \approx 331.3 + 0.606 \cdot T\text{ m/s}$), which is required for accurate TDOA triangulation, and local air density ($\rho = \frac{P}{R \cdot T}$) calibrates propeller thrust-to-RPM scaling for Flavius's payload estimator.
+  - **3-Axis Accelerometer (`LIS3DHTR`):** Measures physical mast/pole vibration so wind gusts shaking the sensor aren't mistaken for an acoustic drone spike.
 
-### 10.3 About temperature
+### 10.3 The Edge-to-Satellite Constraint & Split-Compute Solution
 
-Temperature sensors **can't detect a drone at a distance** — drop that idea. Two useful replacements:
-- **Thermal camera** (if budget allows) — engine heat is visible at night; hand off to Flavius's model.
-- **Weather sensor (temperature, humidity, wind)** at each node — **because the speed of sound depends on temperature** (c ≈ 331.3 + 0.606·T m/s) and wind shifts arrival times. This *improves localisation accuracy*. Keep the temperature sensor, for a different reason.
+A simple microcontroller node (e.g. Seeeduino Lotus / Arduino Uno Rev3 `ATmega328P` with 2 KB SRAM, or a low-power MCU) lacks the memory to run a full deep learning model on-chip, and the **Kinéis KIM1 satellite module** transmits strictly **23 bytes (184 bits = 46 hex characters)** per uplink frame (`Presentation Technical Guide.pdf`, Slide 5).
 
-### 10.4 Hardware per node (prototype)
+**Ciobo's Split-Compute Pipeline on the Node:**
+1. **Gather Raw Sensor Data:** Sample acoustic waveform/loudness (`A2` / mic array), temperature & humidity (`DHT20`), barometric pressure (`BMP280`), mast vibration (`LIS3DHTR`), and GNSS/OSNMA status (or simulated jamming via Potentiometer `A0`).
+2. **Lightweight Edge DSP (No ML on Chip):** Run a fast fixed-point FFT / Goertzel harmonic extractor in RAM to pull the **17 sufficient spectral & environmental statistics** needed by Flavius's cloud ML model.
+3. **Optimal 23-Byte (184-Bit) Kinéis Packet Encoding (100% utilisation, 0 padding bytes):**
+   - **Byte `0`:** `node_id` (4 bits) + `osnma_status` (2 bits) + `gnss_health` (2 bits)
+   - **Bytes `1–2`:** `toa_ms_offset` (`uint16`, Galileo-PPS-disciplined millisecond offset for TDOA)
+   - **Byte `3`:** `temp_half_deg` (`uint8`, $(T + 40) \times 2$, $0.5^\circ\text{C}$ resolution)
+   - **Byte `4`:** `humidity_pct` (`uint8`, `0–100%`)
+   - **Bytes `5–6`:** `pressure_mbar` (`uint16`, `0–2000 mbar`)
+   - **Bytes `7–8`:** `f0_tenths_hz` (`uint16`, fundamental frequency $f_0 \times 10$ in $0.1\text{ Hz}$ units)
+   - **Byte `9`:** `doppler_slope` (`int8`, frequency drift rate $\Delta f_0 / \Delta t$ in $0.5\text{ Hz/s}$ steps)
+   - **Bytes `10–13`:** `harmonics_db[4]` (`4 × uint8`, amplitudes $A(f_0), A(2f_0), A(3f_0), A(4f_0)$ in $0.5\text{ dB}$ steps)
+   - **Bytes `14–16`:** `band_energy[3]` (`3 × uint8`, log-energy in $50\text{–}250\text{ Hz}$, $250\text{–}1000\text{ Hz}$, $1\text{–}4\text{ kHz}$)
+   - **Byte `17`:** `bw_and_crest` (4-bit $-3\text{ dB}$ peak width $\Delta B$ + 4-bit crest factor)
+   - **Bytes `18–19`:** `doa_az_el` (9-bit azimuth `0–359°` + 7-bit elevation `0–90°` from GCC-PHAT DOA)
+   - **Byte `20`:** `spl_and_sigma` (4-bit peak SPL + 4-bit bearing $\sigma$)
+   - **Byte `21`:** `imu_vibration` (`uint8`, peak accelerometer vibration magnitude)
+   - **Byte `22`:** `mode_and_ref` (2-bit frame mode: Snapshot / Pass-By S-Curve / Swarm Batch + 6-bit `tdoa_ref`)
+4. **Transmit via Kinéis KIM1 (`AT+TX=<46_hex_chars>`):** Relayed by Kinéis LEO satellites to **Verhaert Connect (AllThingsTalk MQTT)** and decoded via `ABCL Converter.json` (with a direct USB Serial / local JSON fallback for indoor stage demos).
 
-| Part | Example | Approx. cost |
-|---|---|---|
-| Compute | Raspberry Pi 4/5 | €60–90 |
-| Microphone array | ReSpeaker 4- or 6-mic array, or 4× I2S MEMS mics | €30–70 |
-| GNSS receiver with PPS output, Galileo + EGNOS (SBAS) | u-blox M8/M9/M10-class module; **for OSNMA, check firmware support or use a receiver that supports it (e.g. Septentrio mosaic family)** | €30–300 |
-| Weather sensor | BME280 (temp/humidity/pressure) + optional anemometer | €5–50 |
-| Power | Power bank / 12 V battery + small solar panel | €30–80 |
-| Comms | Wi-Fi / 4G dongle / LoRa | €10–40 |
-| Enclosure, windscreen for mics | Weatherproof box, foam/fur windscreen | €20 |
+### 10.4 Multi-Stage Acoustic Noise Bypass & Post-Fourier Filtering (Edge + Cloud Integrity Pipeline)
+
+In a real coastal, port, or Danube border deployment, microphones face severe background interference: **wind gusts, sea waves, stationary refinery/port machinery, and 2-stroke look-alikes (mopeds, chainsaws, lawnmowers, outboard boat motors)**. To guarantee `< 1 false alarm per node per day`, noise is filtered out across **5 sequential gates** split between **Ciobo's Edge Node (Gates 1–2, pre-satellite)** and **Flavius's/Voicu's Cloud Pipeline (Gates 3–5, post-satellite)**:
+
+```
+[Raw Mic + IMU] ──► GATE 1: Pre-FFT Hardware & Time-Domain Gate (Ciobo Edge)
+                     • 70 Hz High-Pass Wind Filter + LIS3DHTR Mast-Vibration Veto
+                         │
+                         ▼
+                    GATE 2: Post-Fourier Spectral Denoising (Ciobo Edge FFT)
+                     • EMA Stationary Background Subtraction (cancels refinery/port hum)
+                     • Spectral Flatness (SFM < 0.35) + Harmonic Product Spectrum (HPS Comb)
+                         │  (Only clean harmonic candidates trigger 23-Byte Kinéis Uplink!)
+                         ▼
+                    GATE 3: Temporal & Kinematic Coherence Gate (Flavius Cloud ML)
+                     • Autopilot RPM Jitter Gate (rejects revving mopeds/chainsaws)
+                     • Monotonic Doppler S-Curve (df0/dt ≤ 0) + Angular Bearing Sweep (dθ/dt)
+                         │
+                         ▼
+                    GATE 4: Atmospheric & Spatial Context Gate (Flavius ML + Omar Map)
+                     • ISO 9613-1 High-Harmonic Attenuation Compensation (using DHT20/BMP280)
+                     • 3D Elevation Angle (φ > 5°) + OSM Road/Waterway Traffic Mask
+                         │
+                         ▼
+                    GATE 5: Multi-Node Kinematic & ADS-B Veto (Voicu Tracker + Mod E)
+                     • Inter-node Airspeed Gate (10–65 m/s) + OpenSky ADS-B Aircraft Veto
+```
+
+| Gate | Stage & Owner | Noise Target Eliminated | Mathematical / Physical Mechanism |
+|---|---|---|---|
+| **Gate 1a** | **Pre-FFT (Ciobo Edge)** | **Wind diaphragm buffeting** ($1/f$ low-frequency pseudo-sound) | Physical foam/fur windscreen + 2nd-order Butterworth High-Pass Filter at **$f_c = 70\text{ Hz}$** strips $>90\%$ of wind energy before ADC/FFT clipping while preserving Shahed ($100/200\text{ Hz}$) and quadcopter ($150\text{–}400\text{ Hz}$) tones. |
+| **Gate 1b** | **Pre-FFT (Ciobo Edge)** | **Pole/mast shake & heavy truck ground rumble** | Cross-checks Grove 3-Axis Accelerometer (`LIS3DHTR`, Byte `21`) RMS acceleration $a_{\text{rms}}$ against acoustic SPL. If $a_{\text{rms}} > a_{\text{thresh}}$ without a narrowband harmonic comb, the trigger is vetoed locally (saving satellite bandwidth). |
+| **Gate 2a** | **Post-FFT (Ciobo Edge)** | **Stationary industrial hum** (refinery pumps, port generators, $50/100\text{ Hz}$ transformers, river rapids) | **Exponential Moving Average (EMA) Spectral Subtraction (Whitening):** Node maintains a slow background spectrum $\mu_{\text{bg}}(f, t) = (1-\alpha)\mu_{\text{bg}}(f,t-1) + \alpha|X(f,t)|$ ($\tau \approx 60\text{ s}$) and computes $|X_{\text{clean}}(f,t)| = \max(0, |X(f,t)| - \beta\mu_{\text{bg}}(f,t))$. Constant machinery cancels to **zero**; only transient approaching aircraft emerge. |
+| **Gate 2b** | **Post-FFT (Ciobo Edge)** | **Broadband gusts, rain, thunder & crashing waves** | **Spectral Flatness Measure (Wiener Entropy):** $\text{SFM} = \frac{(\prod_{k} S_k)^{1/K}}{\frac{1}{K}\sum_k S_k}$. Broadband noise is flat ($\text{SFM} \in [0.5, 1.0]$); periodic rotor/piston tones are spiky ($\text{SFM} < 0.25$). Frames with $\text{SFM} > 0.40$ are dropped before satellite transmission. |
+| **Gate 2c** | **Post-FFT (Ciobo Edge)** | **Non-harmonic transient clanks, bangs & bird calls** | **Harmonic Product Spectrum (HPS Comb Filter):** $Y(f) = \prod_{r=1}^{4} |X_{\text{clean}}(r \cdot f)|$. Suppresses any spectral peak that lacks integer harmonic multiples ($f_0, 2f_0, 3f_0, 4f_0$) by $20\text{–}30\text{ dB}$. |
+| **Gate 3a** | **Post-Satellite (Flavius ML)** | **2-stroke mopeds, chainsaws & brush-cutters** *(same 2-stroke comb as Shahed!)* | **Autopilot RPM Stability vs. Human Throttle Jitter:** Cruising drones run at fixed autopilot throttle ($\sigma_{\Delta f_0} < 2\text{ Hz/s}^2$). Mopeds shifting gears or chainsaws under cutting load exhibit erratic RPM jumps ($\sigma_{\Delta f_0} > 15\text{ Hz/s}^2$). |
+| **Gate 3b** | **Post-Satellite (Flavius ML)** | **Stationary lawnmowers & revving parked vehicles** | **Monotonic Doppler S-Curve & Bearing Rate Gate:** A flying drone passing a node must exhibit a smooth, monotonically decreasing Doppler slope ($\frac{\mathrm{d}f_0}{\mathrm{d}t} \le 0$, Byte `9`) paired with a non-zero azimuthal bearing sweep ($\frac{\mathrm{d}\theta}{\mathrm{d}t} \neq 0$). Stationary mowers have $\frac{\mathrm{d}\theta}{\mathrm{d}t} \approx 0$ and $\frac{\mathrm{d}f_0}{\mathrm{d}t} \approx 0$. |
+| **Gate 4a** | **Post-Satellite (Flavius ML)** | **Atmospheric distortion of payload harmonics at long distance** | **ISO 9613-1 Absorption Compensation:** Using `DHT20` ($T, H$) and `BMP280` ($P$) from Bytes `3–6`, Flavius's ML corrects higher harmonics ($H_3, H_4$) for frequency-dependent air absorption $\alpha_{\text{atm}}(f,T,H,P)\cdot d$ before computing $A_2/A_1$ and $A_4/A_2$. |
+| **Gate 4b** | **Post-Satellite (Flavius ML + Omar Map)** | **Highway traffic & Danube river boats** | **3D Elevation ($\phi > 5^\circ$) & OSM Road/Waterway Mask:** Ground cars and boats stay at elevation $\phi \approx 0^\circ$ (Bytes `18–19`) along mapped OSM roads/channels. Airborne targets have $\phi > 5^\circ$ and traverse off-road trajectories. |
+| **Gate 5** | **Tracker & Fusion (Voicu + Mod E)** | **Uncorrelated local noises & civil airplanes/helicopters** | **Kinematic Airspeed Gate ($10\text{–}65\text{ m/s}$)** across $\ge 2$ nodes + **OpenSky ADS-B transponder veto** (suppresses known civil aircraft landing at Constanța / Kogălniceanu). |
+
+### 10.5 Hardware per node (prototype & hackathon demo)
+
+| Part | Hackathon Demo Setup | Production Node Setup | Approx. cost |
+|---|---|---|---|
+| Sensor & MCU Board | **SeeedStudio Grove Beginner Kit** (Seeeduino Lotus + 10 onboard Grove sensors) + **Arduino Uno Rev3** | Low-power MCU / Raspberry Pi + 4–6 I2S MEMS mic array | €35–120 |
+| Satellite & Comms | **Kinéis KIM1 SPP Shield** + SMA Antenna (401 MHz UHF LEO satellite uplink) + USB Serial | Kinéis KIM1/KIM2 satellite backhaul + 4G/LoRa primary | €50–90 |
+| GNSS receiver (PPS + Galileo + EGNOS + OSNMA) | Simulated / USB GNSS PPS feed + Potentiometer `A0` for live jamming/spoofing injection | u-blox M9/M10 or Septentrio mosaic (OSNMA support) | €30–250 |
+| Environmental & IMU | Onboard Grove `DHT20` (Temp/Humidity), `BMP280` (Pressure), `LIS3DHTR` (3-Axis Accel) | Weatherproof BME280 + mast IMU | Included / €15 |
 
 **Target node cost: under €500.** This number is a pitch weapon.
 
-### 10.5 Processing pipeline on each node
+### 10.6 Localisation across nodes — TDOA & DOA
 
-1. **Capture** 16 kHz+ multi-channel audio, timestamp every buffer with **GNSS PPS-disciplined time** (chrony + gpsd, PPS on a GPIO pin).
-2. **Features:** log-mel spectrogram (e.g. 64 mel bands, 25 ms window, 10 ms hop); also track the **fundamental frequency and harmonics** of engine noise.
-3. **Classify:** small CNN or a pretrained audio model fine-tuned (e.g. a lightweight CNN on mel spectrograms; YAMNet/PANNs-type embeddings + small classifier). Classes: `fixed-wing piston drone`, `multirotor`, `aircraft/helicopter`, `vehicle/road`, `background/wind`.
-4. **Direction of arrival (DOA)** from the node's own mic array: **GCC-PHAT** between mic pairs, or **SRP-PHAT / MUSIC** (library: `pyroomacoustics`).
-5. **GNSS health:** log fix type, number of Galileo satellites, EGNOS in use, OSNMA authentication status, C/N0 drop, AGC level if available → `gnss_status = ok | degraded | suspected_jamming | suspected_spoofing`.
-6. **Send** a detection message (§14) to the fusion server.
-
-### 10.6 Localisation across nodes — TDOA
-
-With ≥ 3 nodes hearing the same sound:
+With $\ge 3$ nodes hearing the same sound (`tdoa_ref`):
 
 ```
 For nodes i and j at positions p_i, p_j and source at x:
-    c · (t_i − t_j) = ‖x − p_i‖ − ‖x − p_j‖
+    c(T) · (t_i − t_j) = ‖x − p_i‖ − ‖x − p_j‖
 ```
 
-Each pair gives a hyperbola; intersect them (least squares, e.g. Gauss–Newton or `scipy.optimize.least_squares`). Combine with DOA bearings from each array for robustness.
+Each pair gives a hyperbola; intersect them (least squares, e.g. Gauss–Newton or `scipy.optimize.least_squares`) using the temperature-corrected speed of sound $c(T) = 331.3 + 0.606 \cdot T$ from Byte `3` and combine with DOA bearings from Bytes `18–19`.
 
-**Error budget (why Galileo matters):**
+**Error budget (why Galileo & environmental sensors matter):**
 
 | Error source | Size | Effect on position |
 |---|---|---|
 | Clock error between nodes **without** GNSS sync (NTP over 4G) | 1–20 ms | 0.3–7 m per ms → **tens of metres to kilometres** — unusable |
-| Clock error **with** GNSS PPS | ≈ 20–100 ns | < 0.1 mm — negligible |
+| Clock error **with** GNSS PPS (packed in `toa_ms_offset`) | ≈ 20–100 ns | < 0.1 mm — negligible (survives satellite relay latency!) |
 | Node position error, GNSS single-frequency + EGNOS | ≈ 1–3 m | ~1–3 m |
-| Speed-of-sound error (temperature unknown, ±10 °C) | ≈ 1.8% | grows with distance → **use the BME280** |
+| Speed-of-sound error (temperature unknown, ±10 °C) | ≈ 1.8% | grows with distance → **eliminated by Grove `DHT20`** |
 | Wind | up to several m/s | biggest real-world error at long range; model or accept |
 
-> **Pitch line:** *"Galileo turns a hundred €300 boxes into one instrument. Without it, the clocks drift and the network is blind."*
+> **Pitch line:** *"Galileo turns a hundred €300 boxes into one instrument. Kinéis satellites carry their 23-byte acoustic fingerprints out of jammed zones to our cloud ML."*
 
-### 10.7 Data to train and test
+### 10.7 Outside judge for Module B (Ciobo)
 
-- **Public drone-audio datasets**: e.g. Al-Emadi et al. *Drone audio dataset* (GitHub), DREGON (drone-embedded audio), plus aircraft/vehicle/background from **ESC-50** and **UrbanSound8K** for negatives.
-- **Fixed-wing piston engine sounds**: public videos of incidents exist; also model-aircraft and small piston engines (similar acoustic family) — **check licences, and label carefully**.
-- **Own recordings**: a consumer quadcopter (where legal), road traffic, wind, sea, birds at the test site.
-- **Field test**: play a recorded drone sound from a loudspeaker at a known GNSS-surveyed position → ground truth for localisation.
+- **Payload Efficiency & Integrity:** 100% of the 23-byte (184-bit) Kinéis frame utilized (`CRC_OK: true` on Verhaert Connect / serial unpacker), with $< 0.5\text{ Hz}$ quantization error on $f_0$ and $< 0.5\text{ dB}$ on harmonics $H_1..H_4$.
+- **Edge Noise Rejection (Gates 1 & 2):** Verify that physical mast shaking (`LIS3DHTR` Byte 21), stationary background fan/machinery hum (EMA spectral subtraction), and broadband wind gusts ($\text{SFM} > 0.40$) are suppressed on the node **without** triggering false satellite transmissions, while a periodic drone tone ($f_0 + 2f_0 + 3f_0$) passes with $> 15\text{ dB}$ SNR gain via HPS comb filtering.
+- **Localisation:** loudspeaker test with 3–4 nodes (or physical node + simulated peers) — median error vs. surveyed position. Target: **< 30 m at 300 m range**.
+- **Sync proof:** show two nodes' PPS-stamped timestamps for the same impulse agree within < 1 ms; compare to NTP-only.
+- **Live Hardware Sensor Readout:** verify live `DHT20` temperature ($c(T)$), `BMP280` pressure ($\rho$), `A2` acoustic trigger, `LIS3DHTR` vibration veto, and `A0` GNSS jamming flag streaming from the Grove + Kinéis kit.
 
-### 10.8 Outside judge for Module B
+### 10.8 Deliverables (Ciobo)
 
-- **Classifier:** precision/recall and **false alarms per hour** on a held-out set with recordings never seen in training. Target: recall ≥ 0.9 on drone class, **< 1 false alarm per node per day** projected.
-- **Localisation:** loudspeaker test with 3–4 nodes — median error vs. surveyed position. Target: **< 30 m at 300 m range** in the hackathon test.
-- **Sync proof:** show two nodes' PPS-stamped timestamps for the same clap agree within < 1 ms; compare to NTP-only.
-- **Detection range** measured, not claimed.
-
-### 10.9 Deliverables
-
-- 1–3 working nodes (or 1 node + simulated others).
-- Detection messages streaming to the fusion server.
-- Error-budget chart and loudspeaker-test result.
+- Working Grove Beginner Kit + Kinéis KIM1 hardware node running the 23-byte edge feature packer (`Cassini_Drone_Node.ino`) + updated `ABCL Converter.json`.
+- Real-time 23-byte satellite/serial stream feeding Flavius's Module C ML service.
+- TDOA/DOA localization solver, Error-Budget chart, and loudspeaker test result.
 
 ---
 
-## 11. Module C — Visual detection with ML (Flavius)
+## 11. Module C — Acoustic ML: drone type & payload/warhead detection (Flavius)
 
 ### 11.1 Goal
 
-A camera-based detector that confirms what the acoustic node hears: **drone vs. bird vs. aircraft**, with bearing and elevation. Cameras give the classification confidence that kills false alarms.
+Extract the 23-byte acoustic and environmental data gathered by Ciobo's hardware nodes from the Kinéis satellite stream (and high-resolution training recordings) and run a **two-stage Machine Learning pipeline** that predicts:
+1. **Drone Type Classification:** Does the acoustic signature come from a **fixed-wing attack drone** (`drone_fixed_wing`, e.g. Shahed/Geran), a **multirotor/FPV drone** (`drone_multirotor`), or a **non-drone negative** (`aircraft_helicopter`, `vehicle_road`, `background_wind`)?
+2. **Explosive Payload & Warhead Analysis (`armed_or_loaded` vs. `unloaded_or_decoy`):** Based on motor/propeller rotational frequencies, Fourier harmonics, blade loading, and Doppler compensation, does the drone carry an **explosive payload / heavy warhead** or is it flying **unloaded / as an unarmed decoy** (e.g. Gerbera)?
 
-### 11.2 Why vision on top of acoustics
+### 11.2 Why acoustic payload & decoy analysis matters
 
-- Acoustics hear far but confuse sounds (motorbike vs. drone). Vision confirms at shorter range.
-- **Two independent sensors agreeing** is what makes the alert trustworthy (§13).
+- In the Black Sea and Danube Delta, armed **Shahed-136 (Geran-2)** drones (carrying a **40–50 kg explosive warhead**) fly alongside unarmed **Gerbera decoys** designed to saturate air defence. Similarly, multirotor/FPV drones can fly empty (reconnaissance) or loaded with explosives/contraband.
+- Distinguishing **armed vs. unarmed/decoy** from motor acoustics lets operators and MApN prioritise high-lethality targets while logging decoys.
 
-### 11.3 Model
+### 11.3 Physics & Fourier Features Used by Flavius's ML Model
 
-- **Object detector:** a YOLO-family model (e.g. YOLOv8/YOLO11 via Ultralytics) — fast, good with small objects, easy to fine-tune.
-- **Small-object tricks:** higher input resolution (1280), tiling (SAHI — slicing-aided inference), anchor/scale tuning, and **frame-to-frame tracking** (ByteTrack / BoT-SORT) because a drone is often a few pixels.
-- **Classes:** `drone_fixed_wing`, `drone_multirotor`, `bird`, `aircraft`, `helicopter`.
-- **Night:** thermal (IR) camera if available; train/test on IR data separately.
+Flavius's ML service unpacks the 23-byte Kinéis satellite frame into a **19-dimensional physical feature vector** and computes:
 
-### 11.4 Data (supervised learning)
+1. **Environmental Normalization (from Ciobo's `DHT20` & `BMP280` bytes):**
+   - Speed of sound: $c(T) = 331.3 + 0.606 \cdot T\text{ m/s}$
+   - Air density: $\rho(P, T, H) = \frac{P}{R_{\text{specific}} \cdot T_{\text{K}}}$ (propeller thrust scales with $\rho \cdot \text{RPM}^2$, so air density normalizes motor RPM across weather conditions).
+2. **3-Stage De-Dopplerization (Solving the "Fast Unloaded vs. Slow Loaded" Frequency Ambiguity):**
+   - An approaching drone shifts observed frequencies upward by $f_{\text{obs}} = f_{\text{source}} \cdot \frac{c(T)}{c(T) - v_r}$.
+   - Flavius's pipeline removes the Doppler shift using:
+     1. **Edge Doppler Slope (`doppler_slope`, Byte 9) & Pass-By S-Curve (Mode `01`):** Analytically recovers rest-frame motor frequency $f_{\text{source}} = \frac{2 f_+ f_-}{f_+ + f_-}$ and speed $v = c(T)\frac{f_+ - f_-}{f_+ + f_-}$.
+     2. **Closed-Loop Velocity Feedback from Voicu's Kalman Filter (Module D $\rightarrow$ Module C):** Projects track velocity $\mathbf{v}_{\text{drone}}$ onto the node line-of-sight to compute exact rest-frame $f_{\text{source}} = f_{\text{obs}}\left(1 - \frac{v_r}{c(T)}\right)$.
+     3. **Doppler-Invariant Harmonic Ratios (Bytes `10–13`):** Because Doppler multiplies all harmonics $k \cdot f_0$ by the same scalar $\alpha$, differences in dB ($\text{HR}_{2/1} = H_2 - H_1$, $\text{HR}_{4/2} = H_4 - H_2$) and **Total Harmonic Distortion ($\text{THD} = \sqrt{A_2^2+A_3^2+A_4^2}/A_1$)** are **100% invariant to Doppler shift** on the very first frame.
+3. **Dual-Architecture Payload Signatures:**
+   - **Multirotors (Loaded with Explosive Warhead vs. Unloaded):**
+     - Thrust must balance total mass $T = (M_{\text{empty}} + M_{\text{payload}})g / \cos\theta \implies \frac{\text{RPM}_{\text{loaded}}}{\text{RPM}_{\text{unloaded}}} \approx \sqrt{1 + \frac{M_{\text{payload}}}{M_{\text{empty}}}}$.
+     - Adding a payload shifts the **Blade Passing Frequency** ($f_{\text{BPF}} = \frac{N_b \cdot \text{RPM}}{60}$) upward by **+20% to +40%**, increases blade-loading dipole harmonic ratio ($A_2/A_1$ and THD), and widens the $-3\text{ dB}$ harmonic peak spread ($\Delta B_{-3\text{dB}}$ in Byte 17) as the 4 motors fight the heavy load.
+   - **Fixed-Wing (Armed Shahed-136 vs. Unarmed Gerbera Decoy & Loaded vs. Empty):**
+     - **Armed Shahed-136 (~200 kg MTOW, 40–50 kg warhead):** Powered by a **4-cylinder, 2-stroke Mado MD-550 boxer engine** (~550 cc, 50 HP) cruising at **5,500–6,000 RPM** $\implies f_{\text{rot}} \approx 91\text{–}100\text{ Hz}$, 2-blade prop $f_{\text{BPF}} \approx 182\text{–}200\text{ Hz}$, with a strong **4th-order cylinder-firing harmonic at ~400 Hz** ($\text{HR}_{4/2}$ high).
+     - **Unarmed Gerbera Decoy (~18 kg MTOW, 0 kg warhead):** Powered by a **2-cylinder, 2-stroke DLE-60 hobby engine** (~60 cc, 7 HP) spinning faster at **7,000–8,500 RPM** $\implies f_{\text{BPF}} \approx 235\text{–}285\text{ Hz}$, lacking the 4-cylinder firing cadence and exhibiting faster high-frequency roll-off.
+     - **Same Airframe Loaded vs. Empty:** A 50 kg warhead increases induced drag $D_i \propto W^2 / (\rho v^2 b^2)$, creating a high **RPM-to-ground-speed anomaly** ($f_{\text{source}} / \|\mathbf{v}_{\text{drone}}\|$) and elevated blade-loading harmonic ratio $A_2/A_1$.
 
-| Dataset | Content | Use |
+### 11.4 Model Architecture (Flavius)
+
+- **Two-Stage / Dual-Head Classifier & Regressor:**
+  - **Mode A (Cloud Satellite Feature Classifier — Primary):** `LightGBM` / `RandomForest` / residual `MLP` trained on the exact **19-D feature vector** unpacked from Ciobo's 23-byte Kinéis packets (so training matches satellite inference 1:1).
+    - **Head 1 (5-Class Acoustic Target Classifier):** `drone_fixed_wing`, `drone_multirotor`, `aircraft_helicopter`, `vehicle_road`, `background_wind` (+ automatic false-alarm rejection if `imu_vibration` indicates pole shake).
+    - **Head 2 (Payload / Warhead Classifier & Confidence):** `armed_or_loaded` vs. `unloaded_or_decoy`, outputting `payload_conf` (`0.0–1.0`) and `est_rpm`.
+  - **Mode B (High-Res Spectrogram Teacher Model):** Lightweight 2D CNN / fine-tuned YAMNet on full 16 kHz log-mel + STFT spectrograms used both to benchmark information loss of the 23-byte quantization and for direct local audio evaluation.
+
+### 11.5 Data (supervised learning & physics-based augmentation)
+
+| Dataset / Source | Content | Use |
 |---|---|---|
-| **Anti-UAV** (Anti-UAV challenge dataset) | RGB + thermal IR videos of drones | Training & IR |
-| **Drone-vs-Bird** challenge dataset | Drones and birds at distance | Hard negatives |
-| **DUT Anti-UAV** | Drone detection & tracking | Training |
-| Own footage | Sky over the coast, birds (gulls!), planes landing at Constanța | Domain adaptation & test |
-| Synthetic | Render Shahed-like silhouettes over real sky backgrounds | Fill the gap — no public labelled Shahed dataset |
+| **Al-Emadi Drone Audio Dataset & DREGON** | Multirotor drone recordings at varying operating states | Baseline drone class & BPF tracking |
+| **ESC-50 & UrbanSound8K** | Wind, sea waves, rain, road vehicles, helicopters, aircraft, birds | Hard negatives for false-alarm testing |
+| **2-Stroke Piston Engine & Incident Audio** | 4-cylinder boxer (MD-550 / L550E class) vs. 2-cylinder hobby engine (DLE-60 class) & public incident clips | Fixed-wing Shahed vs. Gerbera decoy separation |
+| **Physics-Based Harmonic & Doppler Synthesizer** | Applies exact thrust-to-RPM scaling ($\sqrt{1 + M_p/M_0}$), dipole harmonic loading ($A_2/A_1, \text{THD}$), and moving-source Doppler trajectories $v_r(t)$ | Controlled training & benchmark evaluation for Loaded vs. Unloaded payload classification |
 
-> Check every dataset's licence before using it. Note honestly: **public data is mostly quadcopters**; fixed-wing attack-drone data is scarce → synthetic data + say so on stage.
+### 11.6 Outside judge for Module C (Flavius)
 
-### 11.5 Where it connects to EU space
+- **Head 1 (Drone Type Classifier):** Precision, Recall, and $F_1$-score on held-out recordings never seen in training + **False alarms per hour** on $\ge 1\text{ hour}$ of coastal wind/traffic/wave background audio. Target: **Drone recall $\ge 0.90$, $< 1$ false alarm per node per day** projected.
+- **Head 2 (Payload / Warhead & Decoy Classifier):** Accuracy, ROC-AUC, and confusion matrix separating **`armed_or_loaded` (explosive payload / Shahed-136)** from **`unloaded_or_decoy` (empty quadcopter / Gerbera decoy)** across varying SNR ($0\text{ to }20\text{ dB}$) and approach speeds (testing Doppler invariance).
+- **23-Byte Compression Fidelity:** Compare classification $F_1$-score using the **23-byte Kinéis feature vector** vs. the uncompressed 16 kHz audio spectrogram (target: $< 3\%$ accuracy drop despite $>1000\times$ bandwidth compression).
 
-- Camera node also carries a **Galileo/EGNOS receiver** → authenticated position and time on every detection; camera orientation from GNSS + compass for correct bearing.
-- Camera placement chosen from Omar's viewshed (Copernicus DEM).
+### 11.7 Deliverables (Flavius)
 
-### 11.6 Outside judge for Module C
-
-- **mAP@0.5** on a held-out test set that includes **only footage not seen in training** (different days/places). Report per class.
-- **Bird-vs-drone confusion** specifically — gulls along the coast are the real enemy.
-- **False positives per hour** on 1+ hour of empty-sky footage from the coast. Target: **< 1 per hour after tracking filter**.
-- **Latency** on target hardware (Raspberry Pi / Jetson / laptop): frames per second.
-
-### 11.7 Deliverables
-
-- Trained model + inference script on a video file and live webcam.
-- Detection messages to fusion server (same format as acoustic).
-- Confusion matrix and false-alarm-per-hour chart.
+- Trained Dual-Head Acoustic ML model (Drone Type + Payload/Warhead Analyzer) consuming the unpacked 23-byte Kinéis satellite data.
+- Live inference pipeline emitting `§14.1` Detection JSON messages (including `extra.payload_assessment`) to Voicu's tracker (Module D).
+- Evaluation charts: 5-Class Confusion Matrix, Armed-vs-Decoy ROC/Accuracy curve, False-Alarms-per-Hour test, and 23-Byte vs. Full-Audio ablation table.
 
 ---
 
@@ -529,21 +607,22 @@ Run several models at once — constant velocity, coordinated turn, loiter — a
 
 ### 13.1 Fusion logic
 
-1. **Confirmation rule:** a track becomes an **alert** when it has ≥ 2 independent confirmations (two acoustic nodes, or acoustic + camera) within a time window.
+1. **Confirmation rule:** a track becomes an **alert** when it has ≥ 2 independent acoustic node confirmations (or consecutive multi-window satellite/node confirmations matched via TDOA/track gating) within a time window.
 2. **Confidence:** combine sensor confidences (e.g. naive Bayes / Dempster–Shafer; keep it simple: `1 − Π(1 − cᵢ)` with a penalty for degraded GNSS).
-3. **Risk score:**
+3. **Payload-weighted risk score:**
    ```
-   risk(alert, site) = P(threat is real) × P(site reached within T) × tier_weight(site)
+   risk(alert, site) = P(threat is real) × W(payload) × P(site reached within T) × tier_weight(site)
    ```
+   where `W(payload) = 1.0` for `armed_or_loaded` (explosive payload detected by Flavius's ML model) and `W(payload) = 0.35` for `unloaded_or_decoy` (still tracked and warned, but deprioritised below armed warheads during a swarm attack).
 4. **Alert levels:**
-   - 🟢 **Watch** — single sensor, low confidence: log only.
-   - 🟡 **Warning** — confirmed track, any site: notify operators in the cone.
-   - 🔴 **Alert** — confirmed track, Tier 1/2 site, ETA < 10 min: notify operator + MApN + ISU, with recommended actions (shelter staff, stop transfers).
+   - 🟢 **Watch** — single node, low confidence: log only.
+   - 🟡 **Warning** — confirmed track (or unarmed decoy approaching a site): notify operators in the cone.
+   - 🔴 **Alert** — confirmed armed/loaded drone track, Tier 1/2 site, ETA < 10 min: notify operator + MApN + ISU, with recommended actions (shelter staff, stop transfers).
 
 ### 13.2 Dashboard
 
-- Map: sites by tier, sensor nodes with health (green/yellow/red GNSS status), live tracks, cones.
-- Alert panel: what, where, heading to, ETA, confidence, which sensors confirmed.
+- Map: sites by tier, acoustic sensor nodes with health (green/yellow/red GNSS status), live tracks (colour-coded by **Armed Warhead** vs. **Decoy/Unloaded**), cones.
+- Alert panel: what (drone class + explosive payload assessment), where, heading to, ETA, confidence, which acoustic nodes confirmed.
 - **GNSS interference layer:** nodes reporting degraded/suspected jamming → a live interference map (valuable to STS on its own).
 - Timeline replay for after-action review.
 
@@ -563,13 +642,18 @@ Tech: Python backend (FastAPI) + WebSocket; front-end with Leaflet/MapLibre or `
 
 Agree these **on day one** so modules plug together.
 
-### 14.1 Detection message (B and C → D)
+### 14.1 Edge-to-Satellite Packet (B → Kinéis → C) & Detection Message (C → D)
+
+**Step 14.1a — 23-Byte (184-Bit) Kinéis Satellite Frame (Ciobo's Hardware Node → Flavius's Cloud ML):**
+Transmitted as 46 hex characters via `AT+TX` on the Kinéis KIM1 shield (see §10.3 for byte layout) and unpacked via `ABCL Converter.json` on Verhaert Connect MQTT.
+
+**Step 14.1b — Classified Detection JSON (Flavius's Module C → Voicu's Module D):**
 
 ```json
 {
   "msg_type": "detection",
   "node_id": "AC-03",
-  "sensor": "acoustic",            // "acoustic" | "camera_rgb" | "camera_ir"
+  "sensor": "acoustic",
   "t_utc": "2026-11-28T03:14:15.123456Z",
   "time_source": "gnss_pps",       // "gnss_pps" | "ntp" | "free_running"
   "node_pos": {"lat": 44.1733, "lon": 28.6383, "alt_m": 12.0, "hpe_m": 1.5},
@@ -578,12 +662,24 @@ Agree these **on day one** so modules plug together.
     "osnma": "authenticated",      // "authenticated" | "not_available" | "failed"
     "health": "ok"                 // "ok" | "degraded" | "suspected_jamming" | "suspected_spoofing"
   },
-  "class": "drone_fixed_wing",
+  "class": "drone_fixed_wing",     // "drone_fixed_wing" | "drone_multirotor" | "aircraft_helicopter" | "vehicle_road" | "background_wind"
   "class_conf": 0.87,
   "bearing_deg": 312.5, "bearing_sigma_deg": 4.0,
   "elevation_deg": 8.0,
   "tdoa_ref": "evt-000123",        // shared id for the same sound across nodes, if matched
-  "extra": {"f0_hz": 0}            // optional sensor-specific fields
+  "extra": {
+    "f0_obs_hz": 224.5,
+    "f0_dedoppler_hz": 200.2,
+    "est_rpm": 6006,
+    "c_sound_mps": 340.4,
+    "thd_ratio": 0.64,
+    "payload_assessment": {
+      "status": "armed_or_loaded", // "armed_or_loaded" | "unloaded_or_decoy" | "unknown"
+      "confidence": 0.84,
+      "est_load_category": "heavy_warhead_40_50kg",
+      "decoy_probability": 0.16
+    }
+  }
 }
 ```
 
@@ -597,7 +693,9 @@ Agree these **on day one** so modules plug together.
   "state": {"lat": 45.10, "lon": 28.50, "alt_m": 150, "speed_mps": 48, "heading_deg": 150},
   "cov_m": [[400, 0], [0, 400]],
   "class": "drone_fixed_wing", "p_real": 0.78,
-  "confirmations": ["AC-03", "AC-05", "CAM-01"],
+  "payload_status": "armed_or_loaded",
+  "payload_conf": 0.84,
+  "confirmations": ["AC-03", "AC-05", "AC-07"],
   "prediction": [
     {"dt_s": 60,  "lat": 45.07, "lon": 28.54, "radius90_m": 600},
     {"dt_s": 300, "lat": 44.95, "lon": 28.70, "radius90_m": 3500}
@@ -631,11 +729,11 @@ Agree these **on day one** so modules plug together.
 
 | Module | Judge (not us) | Pass mark for the hackathon |
 |---|---|---|
-| A — Tiers | Mentor's blind ranking (Spearman ρ); back-test vs. 2026 incidents; Monte Carlo robustness | ρ ≥ 0.7; incident sites in top tier band; robust Tier 1 list |
-| B — Acoustic | Held-out recordings; loudspeaker field test; PPS vs. NTP sync test | recall ≥ 0.9; < 30 m error at 300 m; sync < 1 ms |
-| C — Vision | Held-out mAP; 1 h empty-sky false-alarm test | mAP@0.5 reported per class; < 1 FP/h after tracking |
-| D — Tracking | Held-out simulated tracks; cone coverage test; vs. straight-line baseline | beats baseline at 2 and 5 min; 90% cone covers 85–95% |
-| E — System | End-to-end replay of a scripted incursion | alert raised, correct site, ETA error < 30% |
+| A — Tiers (Omar) | Mentor's blind ranking (Spearman ρ); back-test vs. 2026 incidents; Monte Carlo robustness | ρ ≥ 0.7; incident sites in top tier band; robust Tier 1 list |
+| B — Edge Hardware & Kinéis Uplink (Ciobo) | 23-byte packet fidelity test; loudspeaker TDOA/DOA field test; PPS vs. NTP sync test | 100% 23-byte utilization (`CRC_OK`); < 30 m error at 300 m; sync < 1 ms |
+| C — Acoustic ML & Payload Detection (Flavius) | Held-out drone type recall & 1 h coastal background false-alarm test; Armed vs. Unloaded/Decoy ROC-AUC & 23-byte compression ablation | Drone recall ≥ 0.90; < 1 FP/node/day; Armed vs. Decoy accuracy ≥ 0.85 |
+| D — Tracking (Voicu) | Held-out simulated tracks; cone coverage test; vs. straight-line baseline | beats baseline at 2 and 5 min; 90% cone covers 85–95% |
+| E — System (Shared) | End-to-end replay of a scripted incursion (armed drone + decoy) | alert raised, armed drone prioritised over decoy, correct site, ETA error < 30% |
 
 **Rule:** report real numbers, even if a target is missed. "We hit 22 m instead of 30 m" and "we missed: 0.62 instead of 0.7, here's why" are both strong. Invented numbers are fatal.
 
@@ -645,18 +743,18 @@ Agree these **on day one** so modules plug together.
 
 *(Adjust to the actual event length; assumes ~48 h.)*
 
-| Time | Everyone | Omar (A) | Ciobo (B) | Flavius (C) | Voicu (D) |
+| Time | Everyone | Omar (A) | Ciobo (B — Hardware & Kinéis) | Flavius (C — Acoustic ML & Payload) | Voicu (D — Tracking) |
 |---|---|---|---|---|---|
-| **H0–H2** | Lock §14 contracts, repo, roles, demo story | OSM extract for Dobrogea | Order/assemble parts, GNSS PPS working | Download datasets, baseline YOLO running | Simulator skeleton |
-| **H2–H8** | | Criteria C1–C5 computed; first map | Audio capture + timestamps; DOA on one node | Fine-tune on Anti-UAV / Drone-vs-Bird | Constant-velocity KF on simulated tracks |
-| **H8–H16** | Mid-point integration: fake detections → tracker → map | AHP weights with mentor; tiers; sensitivity | Classifier trained; detection messages sent | Tracking filter (ByteTrack); FP test | IMM / particle filter; threatened-site estimate |
-| **H16–H24** | **Integration #1: end-to-end with recorded data** | Node placement (MCLP) + coverage curve | Loudspeaker localisation test (2–3 nodes or simulated) | Live webcam demo; IR if available | Cone calibration, baseline comparison |
-| **H24–H32** | Sleep in shifts | Damage-mapping workflow (Sentinel-1 before/after) | GNSS health / OSNMA status in messages | Synthetic fixed-wing data | Dashboard backend |
-| **H32–H40** | **Integration #2: scripted incursion replay** | Dashboard map polish | Error-budget chart | Confusion matrix chart | Evaluation notebook |
-| **H40–H46** | Pitch deck, rehearsal ×3, Q&A drill (§21) | Method slide | Hardware slide + cost | Vision slide | Tracking slide |
+| **H0–H2** | Lock §10.3 23-byte & §14 contracts, repo, roles, demo story | OSM extract for Dobrogea | Configure Grove Kit + Kinéis KIM1, sensors & PPS timestamps working | Curate drone/engine audio datasets + physics-based payload/Doppler synthesizer | Simulator skeleton |
+| **H2–H8** | | Criteria C1–C5 computed; first map | Edge FFT feature extractor + 23-byte binary packer + `ABCL Converter.json` | Train Head 1 (5-class drone type) & Head 2 (Loaded vs. Unloaded/Decoy) on 19-D features | Constant-velocity KF on simulated tracks |
+| **H8–H16** | Mid-point integration: 23B packets → ML → tracker → map | AHP weights with mentor; tiers; sensitivity | Kinéis satellite uplink test + USB serial bridge + single-node DOA | Connect ML inference to Ciobo's 23-byte stream; emit §14.1 JSON; run FP test | IMM / particle filter; threatened-site estimate + velocity feedback |
+| **H16–H24** | **Integration #1: end-to-end with hardware & recorded data** | Node placement (MCLP) + coverage curve | Loudspeaker TDOA/DOA localisation test (physical node + simulated peers) | De-Dopplerization integration with Voicu's velocity vector; 23B vs. full-audio ablation | Cone calibration, baseline comparison |
+| **H24–H32** | Sleep in shifts | Damage-mapping workflow (Sentinel-1 before/after) | GNSS health / OSNMA jamming injection via Grove Potentiometer `A0` | Fine-tune Shahed (4-cyl) vs. Gerbera decoy (2-cyl) & loaded quadcopter thresholds | Dashboard backend |
+| **H32–H40** | **Integration #2: scripted incursion replay (armed + decoy)** | Dashboard map polish | Error-budget chart & hardware telemetry verification | Confusion matrix, Armed-vs-Decoy ROC chart & FP/hour chart | Evaluation notebook |
+| **H40–H46** | Pitch deck, rehearsal ×3, Q&A drill (§21) | Method slide | Hardware, Galileo sync & 23-byte Kinéis slide + cost | Acoustic ML & Payload/Decoy detection slide | Tracking slide |
 | **H46–H48** | Buffer, record backup demo video | | | | |
 
-**Golden rule:** at every integration point, **a working fake beats a broken real**. Keep simulated fallbacks for every sensor.
+**Golden rule:** at every integration point, **a working fake beats a broken real**. Keep simulated fallbacks for every sensor and satellite pass.
 
 ---
 
@@ -667,9 +765,9 @@ Agree these **on day one** so modules plug together.
 1. **(0:00) Hook.** *"20 August 2026: an explosive drone a few hundred metres from Neptun Deep. June: a drone explodes in Constanța port — and our coastal system couldn't see it."* One photo/map.
 2. **(0:30) The gap.** Military protects military sites; refineries, ports, substations are blind. Decoys + zig-zags make it worse.
 3. **(1:00) The map.** Omar shows Dobrogea: sites coloured by tier, rings, approach corridors from the Danube. *"Built from Copernicus and open data. Robust to how we weight it."*
-4. **(1:45) The sensor.** Ciobo holds up a node. Plays a drone sound from a phone/speaker → detection appears live. *"€400. Galileo keeps every node on the same microsecond, EGNOS gives its position, OSNMA proves it wasn't spoofed."*
-5. **(2:30) The confirmation.** Flavius: camera confirms drone vs. gull.
-6. **(3:00) The prediction.** Voicu replays a scripted incursion: zig-zag track, cone, *"62% heading to site S-017, ETA 7 min"* → 🔴 alert to operator + MApN.
+4. **(1:45) The hardware node & Kinéis uplink.** Ciobo holds up the Grove + Kinéis KIM1 hardware node. Plays a drone sound → the node captures acoustic harmonics + local temperature/pressure, packs them into a **23-byte Kinéis satellite frame**, and triggers live. *"Under €400. Galileo keeps every node on the same microsecond, EGNOS gives its position, OSNMA proves it wasn't spoofed, and Kinéis relays the 23-byte fingerprint from anywhere."*
+5. **(2:30) The ML classification & explosive payload analysis.** Flavius shows the cloud ML model decoding the 23-byte satellite packet: first clip is classified as an **unarmed Gerbera decoy / unloaded drone (🟡 Warning)**; second clip is classified from its de-Dopplerized Blade Passing Frequency and harmonic load ratio as an **armed drone carrying an explosive warhead (🔴 Critical Alert)**.
+6. **(3:00) The prediction.** Voicu replays a scripted incursion: zig-zag track, cone, *"62% heading to site S-017, ETA 7 min, Armed Warhead prioritized over decoy"* → 🔴 alert to operator + MApN.
 7. **(3:45) After impact.** Sentinel-1 before/after change map → damage report.
 8. **(4:15) Business & next steps.** Cost curve (nodes vs. coverage), who pays, pilot ask.
 9. **(4:45) Close.** *"We don't shoot drones down. We make sure nobody in Dobrogea is surprised by one."*
@@ -712,8 +810,8 @@ Example to fill: *"Covering all Tier 1 and 2 sites in Dobrogea needs ~N nodes �
 
 ## 19. Legal and ethical position
 
-- **Passive sensing only.** Microphones and cameras receive; nothing is transmitted against the drone. No jamming, no spoofing — those are military-only and would endanger ships and aircraft in an area already heavily affected by GNSS interference.
-- **Privacy (GDPR).** Cameras point at the sky; audio is processed on the node; only detections leave the node, not raw audio/video (except clips around a confirmed alert, retained under a defined policy).
+- **Passive sensing only.** Microphones and environmental sensors receive; nothing is transmitted against the drone (only 23-byte telemetry packets uplinked to Kinéis satellites). No jamming, no spoofing — those are military-only and would endanger ships and aircraft in an area already heavily affected by GNSS interference.
+- **Privacy (GDPR).** Audio is processed into a 23-byte spectral feature vector on the hardware node; raw voice/audio never leaves the node.
 - **Hand-off, not engagement.** The system recommends; MApN decides.
 - **Attribution.** We record; the state attributes. Use "suspected" in all public material.
 - **Sensitive data.** Site tiers are sensitive for real deployments — in the hackathon use only public data; in production, tier maps are shared only with authorised users.
@@ -725,29 +823,29 @@ Example to fill: *"Covering all Tier 1 and 2 sites in Dobrogea needs ~N nodes �
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| Judges say "not enough space data" | Medium | High | §8 table on a slide; demo shows Galileo sync, OSNMA status, Copernicus map and damage workflow explicitly |
+| Judges say "not enough space data" | Medium | High | §8 table on a slide; demo shows Galileo sync, OSNMA status, Kinéis 23-byte satellite link, Copernicus map and damage workflow explicitly |
 | Judges say "this is a military problem" | Medium | High | Civilian user, passive, hand-off to MApN, crime use cases (smuggling drones) |
-| Hardware doesn't arrive / breaks | Medium | High | Simulated nodes from recorded audio; backup video |
-| No fixed-wing attack-drone training data | High | Medium | Synthetic data + small-engine recordings; state the limitation |
-| Too many false alarms in demo | Medium | High | Two-sensor confirmation rule; demo on curated replay |
-| GNSS PPS / OSNMA setup takes too long | Medium | Medium | Show PPS sync first (easier); OSNMA status from receiver if supported, else explain the roadmap |
-| Integration fails late | Medium | High | §14 contracts on day one; integration at H8, H16, H24, H32 |
+| Hardware / satellite pass unavailable indoors | High | High | Direct USB Serial / recorded 23-byte packet fallback feeding Flavius's live ML pipeline; backup video |
+| No fixed-wing attack-drone or loaded-payload training data | High | Medium | Physics-based Harmonic & Doppler audio synthesizer + small-engine recordings; state the limitation |
+| Too many false alarms in demo | Medium | High | Multi-node confirmation rule + Grove accelerometer (`LIS3DHTR`) vibration veto; demo on curated replay |
+| GNSS PPS / OSNMA setup takes too long | Medium | Medium | Show PPS sync first (easier); OSNMA status from receiver / Grove Potentiometer `A0` live simulation |
+| Integration fails late | Medium | High | §10.3 23-byte & §14 JSON contracts on day one; integration at H8, H16, H24, H32 |
 | Numbers in pitch are wrong | Medium | High | Cite sources; verify against official releases; use only Romania/Black Sea numbers |
-| Scope creep (sea drones, dark ships) | High | Medium | Put them in "next steps" slide only |
+| Scope creep (sea drones, dark ships, cameras) | High | Medium | Put them in "next steps" slide only |
 
 ---
 
 ## 21. Questions judges will ask, with answers
 
-1. **"Why not just use satellites to see the drones?"** — Sentinels revisit every few days and drones fly for minutes. Satellites map what to protect and document damage; Galileo makes the ground sensors work.
-2. **"Ukraine already has acoustic sensors — what's new?"** — Applying it to Romanian civilian infrastructure, prioritised by a Copernicus-based tier map, with Galileo OSNMA authentication against spoofing, and an operator-facing alert plus evidence chain.
-3. **"How do you handle decoys?"** — We don't need to tell decoy from real to warn; we give a confidence and the threatened site. Acoustic + visual signatures may help separate classes over time; we report this as a research question, not a solved problem.
-4. **"What if GNSS is jammed at the sensor?"** — The node detects it, flags it, and keeps time on a disciplined local oscillator for a holdover period; the tracker down-weights that node. The jamming report itself is useful intelligence for STS.
-5. **"How many false alarms?"** — Show the measured number from §15 and the two-sensor rule.
+1. **"Why not just use satellites to see the drones?"** — Sentinels revisit every few days and drones fly for minutes. Earth-observation satellites map what to protect and document damage; Galileo synchronises the ground sensors; and **Kinéis LEO satellites relay our 23-byte acoustic fingerprints** to the cloud ML engine.
+2. **"Ukraine already has acoustic sensors — what's new?"** — Three things: (1) split-compute compression of Fourier & weather features into **23-byte Kinéis satellite packets** for off-grid/jammed zones, (2) **de-Dopplerized ML payload analysis** separating armed warheads from unarmed decoys, and (3) prioritisation by a **Copernicus-based tier map** with **Galileo OSNMA** authentication against spoofing.
+3. **"How do you handle decoys and know if a drone carries an explosive payload?"** — Armed Shahed-136 drones use a 4-cylinder 2-stroke MD-550 boxer engine (~6,000 RPM, strong 4th-order firing harmonic at 400 Hz) whereas Gerbera decoys use a 2-cylinder hobby engine (~7,500–8,500 RPM); and on multirotors, adding an explosive warhead shifts the Blade Passing Frequency upward by $\sqrt{1 + M_p/M_0}$ (+20–40%) and elevates the blade-loading harmonic ratio ($A_2/A_1$ and THD). Flavius's cloud ML model de-Dopplerizes the 23-byte Kinéis packet and scores `armed_or_loaded` vs. `unloaded_or_decoy`.
+4. **"What if GNSS is jammed at the sensor?"** — The node detects it, flags it in Byte `0` of the Kinéis UHF packet (401 MHz UHF is unaffected by L-band GPS jammers), and keeps time on a local oscillator for holdover; the tracker down-weights that node. The jamming report itself is live intelligence for STS.
+5. **"How many false alarms?"** — Show the measured number from §15, the multi-node confirmation rule, and the `LIS3DHTR` mast-vibration veto.
 6. **"Who pays?"** — Operators per site; state pilot; EU Black Sea hub and EDF. Show the cost curve.
-7. **"Is it legal?"** — Passive sensing only; GDPR by design; no countermeasures.
-8. **"Why should STS care?"** — National GNSS interference map from distributed sensors; natural path to Galileo PRS-based time for state deployments.
-9. **"What's next?"** — Pilot at one port or terminal; sea-drone module (hydrophones); integration with MApN and the EU hub.
+7. **"Is it legal?"** — Passive sensing only; GDPR by design (only 23-byte spectral features leave the node, never raw audio); no countermeasures.
+8. **"Why should STS care?"** — National GNSS interference map from distributed sensors relayed over Kinéis satellites; natural path to Galileo PRS-based time for state deployments.
+9. **"What's next?"** — Pilot at one port or terminal; optical/thermal camera confirmation module; sea-drone module (hydrophones); integration with MApN and the EU hub.
 10. **"How do you know your tiers are right?"** — AHP with expert input, Monte Carlo sensitivity, back-test on 2026 incidents.
 
 ---
