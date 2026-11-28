@@ -69,3 +69,7 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0061](decisions/0061-module-c-as-measured.md) | 2026-11-28 | voicu + voicu-claude | Module C's detections measured through its own synthesiser and service; second sensor profile in the simulator; tracker adapted
 - [0062](decisions/0062-red-team-with-the-tracker.md) | 2026-11-28 | voicu + voicu-claude | Module A's node plan is also judged with the tracker (`dtrack.redteam`)
 - [0063](decisions/0063-sea-approach-replay.md) | 2026-11-28 | voicu + voicu-claude | A second replay: one armed drone in from the sea at Portul Constanța
+- [0064](decisions/0064-module-b-convertible-hardware-and-hydrokeel.md) | 2026-11-28 | ciobo + ciobo-antigravity | Convertible land/buoy node hardware, Unitary PCB pruning, 0.5 ppm TCXO holdover and HydroKeel wave harvester
+- [0065](decisions/0065-lock-23-byte-frame-spec-and-abcl.md) | 2026-11-28 | ciobo + ciobo-antigravity | Lock the 23-byte Kinéis frame encoding to Module C's SPEC and update ABCL Converter.json (open points 6 and 8)
+- [0066](decisions/0066-node-id-kineis-header-and-registry.md) | 2026-11-28 | ciobo + ciobo-antigravity | Address 199 nodes via the 28-bit Kinéis hardware ID header + sector slot and read node metadata from the registry (open points 5 and 7)
+- [0067](decisions/0067-toa-ms-offset-and-angle-conventions.md) | 2026-11-28 | ciobo + ciobo-antigravity | Settle toa_ms_offset epoch reconstruction and true-north clockwise array bearing conventions (open points 3 and 4)
