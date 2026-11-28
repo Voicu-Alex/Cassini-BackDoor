@@ -1,0 +1,40 @@
+{
+ "features": [
+  "f0_obs_hz",
+  "f0_src_hz",
+  "f0_src_norm_hz",
+  "doppler_slope_hz_s",
+  "rel_doppler_slope",
+  "hr21_db",
+  "hr31_db",
+  "hr41_db",
+  "hr42_db",
+  "thd_log",
+  "harm_slope_db",
+  "e_low_mid_db",
+  "e_high_mid_db",
+  "tonality_db",
+  "bw_hz",
+  "crest_db"
+ ],
+ "head2_extra_feature": "is_fixed_wing",
+ "head1_classes": [
+  "aircraft_helicopter",
+  "background_wind",
+  "drone_fixed_wing",
+  "drone_multirotor",
+  "vehicle_road"
+ ],
+ "payload_min_conf": 0.6,
+ "sklearn": "1.9.1",
+ "trained_utc": "2026-11-28T14:39:50Z",
+ "training_frames": {
+  "synthetic": 11472,
+  "real": 1201,
+  "head2_synthetic_drones": 3780
+ },
+ "synthetic_events_per_kind": {
+  "train": 60,
+  "test": 25
+ }
+}
