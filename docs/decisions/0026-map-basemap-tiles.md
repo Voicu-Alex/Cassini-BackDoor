@@ -2,7 +2,7 @@
 
 - Date: 2026-11-28
 - Who: omar + omar-claude
-- Status: accepted
+- Status: accepted, CARTO line superseded by 0027
 - Supersedes: 0025 (the basemap line only)
 - Affects: `module_a/out/map.html`; Module A (and Module E if it reuses the map)
 

@@ -527,10 +527,13 @@ def judges(sites, xy, C1, C2, C3, C4, C6, C7, S, tier, p_t1, threat, incidents, 
 def make_map(fc, military, spill, watch, hot, incidents):
     import folium
     import h3
-    # OSM's own tile servers refuse file:// pages (no Referer), so use CARTO light + Esri imagery (decision 0026)
+    # OSM refuses file:// pages and CARTO now needs a key, so Esri light gray + imagery (decisions 0026, 0027)
+    esri = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"
     m = folium.Map(location=[44.6, 28.6], zoom_start=8, tiles=None)
-    folium.TileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", name="Light (CARTO)",
-                     attr="&copy; OpenStreetMap contributors &copy; CARTO", subdomains="abcd", max_zoom=20).add_to(m)
+    folium.TileLayer(esri.format("Canvas/World_Light_Gray_Base"), name="Light gray (Esri)", max_zoom=16,
+                     attr="Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors").add_to(m)
+    folium.TileLayer(esri.format("Canvas/World_Light_Gray_Reference"), name="Place names", overlay=True, max_zoom=16,
+                     attr="Esri").add_to(m)
     folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
                      name="Satellite (Esri)", attr="Tiles &copy; Esri, Maxar, Earthstar Geographics").add_to(m)
     poly = h3.LatLngPoly([(43.65, 27.2), (45.6, 27.2), (45.6, 29.9), (43.65, 29.9)])
