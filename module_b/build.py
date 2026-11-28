@@ -366,7 +366,7 @@ def make_figure(j1: dict, j2: dict, j34: dict) -> None:
     ax4.legend(loc="upper left", fontsize=7.6, facecolor="#0b1320")
     ax4.grid(True, axis="y", alpha=0.15)
 
-    fig.suptitle("DOBROGEA SHIELD — Module B (Edge Hardware, Kinéis 23B Uplink & TDOA) Outside-Judge Verification", fontsize=12.5, weight="bold", y=0.98)
+    fig.suptitle("PROJECT ICARUS — Module B (Edge Hardware, Kinéis 23B Uplink & TDOA) Outside-Judge Verification", fontsize=12.5, weight="bold", y=0.98)
     fig.tight_layout(rect=[0, 0, 1, 0.95])
     fig.savefig(OUT / "error_budget_and_tdoa.png", facecolor=fig.get_facecolor())
     plt.close(fig)

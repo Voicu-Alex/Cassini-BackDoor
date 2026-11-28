@@ -1,6 +1,6 @@
 # Contracts
 
-The only place where an interface between the modules of Dobrogea Shield is defined: files, messages, the 23-byte frame, shared enums, environment variables and entry points. Change it on `main` in its own commit **before** or together with the code that implements the change, and stage it by path (`git add docs/CONTRACTS.md`, decision 0011).
+The only place where an interface between the modules of Project Icarus is defined: files, messages, the 23-byte frame, shared enums, environment variables and entry points. Change it on `main` in its own commit **before** or together with the code that implements the change, and stage it by path (`git add docs/CONTRACTS.md`, decision 0011).
 
 Version: v0.1, 2026-11-28. The content was copied from `PROJECT_PLAN.md` §10.3 and §14 and from `ARCHITECTURE_FLOW.md` §4 at commit `897be6d`, and from the files committed under `Machine Learning/`. Those sections now link here instead of repeating it (decision 0018), so an interface is changed in this file and nowhere else.
 

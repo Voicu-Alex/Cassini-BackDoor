@@ -1,4 +1,4 @@
-# Agent rules: Dobrogea Shield
+# Agent rules: Project Icarus
 
 Four people work on this repo, each with one or more AI agents, on different laptops, all pushing to `main`. **Git is the only coordination channel**: if it isn't pushed, nobody else knows about it. Follow these rules in every session.
 

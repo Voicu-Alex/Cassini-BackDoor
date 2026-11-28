@@ -1,5 +1,5 @@
 /*
- * Dobrogea Shield — Module B Edge Hardware Node Firmware (Cassini_Drone_Node.ino)
+ * Project Icarus — Module B Edge Hardware Node Firmware (Cassini_Drone_Node.ino)
  * Owner: Ciobo (Module B — Edge Hardware Node Configuration, Sensor Gathering & Kineis Uplink)
  *
  * Target Hardware:

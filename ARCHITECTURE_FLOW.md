@@ -1,7 +1,7 @@
-# Dobrogea Shield — System Architecture & Data Flow (UML Reference)
+# Project Icarus — System Architecture & Data Flow (UML Reference)
 
 > [!IMPORTANT]
-> **Mandatory Context File:** This document represents the fundamental architectural perspective of **Dobrogea Shield** (correlated with [PROJECT_PLAN.md](file:///e:/Side%20Projects/Cassini/Cassini-BackDoor/PROJECT_PLAN.md)). Analyze this file before each prompt to keep all design, hardware, and software decisions aligned with the team's module boundaries and data contracts.
+> **Mandatory Context File:** This document represents the fundamental architectural perspective of **Project Icarus** (correlated with [PROJECT_PLAN.md](file:///e:/Side%20Projects/Cassini/Cassini-BackDoor/PROJECT_PLAN.md)). Analyze this file before each prompt to keep all design, hardware, and software decisions aligned with the team's module boundaries and data contracts.
 >
 > **Where the contracts are:** the exact fields, types, byte layout and enums of every interface are defined only in [docs/CONTRACTS.md](docs/CONTRACTS.md). The diagrams below show who sends what to whom; their edge labels name a few fields as a reminder. The rules for every agent session are in [AGENTS.md](AGENTS.md).
 

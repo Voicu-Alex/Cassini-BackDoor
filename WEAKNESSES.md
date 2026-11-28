@@ -1,4 +1,4 @@
-# Dobrogea Shield — Active Architectural & Operational Weaknesses
+# Project Icarus — Active Architectural & Operational Weaknesses
 
 > **Target Document:** [PROJECT_PLAN.md](./PROJECT_PLAN.md)
 > **Status:** Active Backlog of Unresolved Weaknesses (remove each entry once mitigated in `PROJECT_PLAN.md`).
@@ -124,7 +124,7 @@ Because all 4 team members and their agents commit and push directly to `origin/
 ### W7 — Geographic & Atmospheric Scalability Beyond Dobrogea (NATO Eastern Flank & Middle East / Iraq / Iran)
 - **Affected Modules:** `Module A (Omar)` · `Module B (Ciobo)` · `Module C (Flavius)` ([`PROJECT_PLAN.md §2, §8, §9`](./PROJECT_PLAN.md))
 - **Problem Statement:**
-  Scaling *Dobrogea Shield* to other high-threat theaters exposes three regional constraints:
+  Scaling *Project Icarus* to other high-threat theaters exposes three regional constraints:
   1. **NATO Eastern Flank (Baltics, Poland, Finland, Carpathians):** Dense forest canopies and winter snow packs absorb mid/high-frequency acoustics ($5\text{–}15\text{ dB/100 m}$) and rugged terrain creates acoustic shadow zones, shrinking per-node radius $R_{\text{max}}$ from $2\text{ km}$ down to $0.5\text{–}1.0\text{ km}$.
   2. **Middle East (Iraq, Iran, Gulf):** Hot, arid desert air ($40\text{–}55^\circ\text{C}$, $10\text{–}20\%$ RH) increases ISO 9613-1 molecular absorption of $1\text{–}4\text{ kHz}$ frequencies by $3\times\text{–}5\times$, and daytime ground heating creates upward thermal refraction ($c_{\text{ground}} > c_{\text{air}}$) that bends sound waves over the heads of ground microphones beyond $500\text{ m}$.
   3. **EU Space Regional Boundary:** While Copernicus Sentinel-1/2, Galileo (PPS + OSNMA + HAS), and Kinéis LEO satellites provide **global coverage** (working in Iraq/Iran), **EGNOS (SBAS)** covers only Europe/North Africa and **CORINE Land Cover** is Europe-only.

@@ -1,4 +1,4 @@
-# Dobrogea Shield — Convertible Ground/Buoy Hardware Device Engineering Plan (`Module B`)
+# Project Icarus — Convertible Ground/Buoy Hardware Device Engineering Plan (`Module B`)
 
 > **Owner:** 🟧 **`[CIOBO :: MOD-B]`** (Edge Hardware Node Configuration, Sensor Gathering & Kinéis Satellite Uplink)
 > **Architecture Alignment:** Synchronized with [ARCHITECTURE_FLOW.md](./ARCHITECTURE_FLOW.md), [CIOBO_TASKS_AND_PAYLOAD_ANALYSIS.md](./CIOBO_TASKS_AND_PAYLOAD_ANALYSIS.md), and [PROJECT_PLAN.md](../Cassini-BackDoor/PROJECT_PLAN.md).
@@ -8,7 +8,7 @@
 
 ## 1. Executive Summary & Conversation Results Consolidated
 
-From our technical analysis of the [Presentation Technical Guide.pdf](./Presentation_Technical_Guide.pdf), the [`allthingstalk/cassini-hackathons`](./cassini-hackathons) repository, and the **Dobrogea Shield** architecture, the hardware node is designed around five locked principles:
+From our technical analysis of the [Presentation Technical Guide.pdf](./Presentation_Technical_Guide.pdf), the [`allthingstalk/cassini-hackathons`](./cassini-hackathons) repository, and the **Project Icarus** architecture, the hardware node is designed around five locked principles:
 
 1. **100% Passive Acoustic & Environmental Sensing (No Ground Cameras):**
    - The hardware node gathers **acoustic waveforms/SPL (`A2`)**, **ambient temperature & relative humidity (`DHT20`)**, **barometric pressure (`BMP280`)**, **3-axis mechanical acceleration/tilt (`LIS3DHTR`)**, and **Galileo/EGNOS timing & OSNMA spoofing status**.
@@ -310,7 +310,7 @@ Tested directly against Flavius's merged [`module_c/edge.py`](../Cassini-BackDoo
 
 ## 5. Dual-Mode Versatility: Rapid Ground-to-Buoy Conversion ("One Core Pod, Two Mounts")
 
-A core requirement for *Dobrogea Shield* is that the **exact same hardware device** must protect **onshore/river corridors** (Petromidia, Cernavodă, Tulcea Danube bank) and **offshore maritime zones** (Neptun Deep platform perimeter, Sulina approaches).
+A core requirement for *Project Icarus* is that the **exact same hardware device** must protect **onshore/river corridors** (Petromidia, Cernavodă, Tulcea Danube bank) and **offshore maritime zones** (Neptun Deep platform perimeter, Sulina approaches).
 
 Instead of building two separate products, we engineer a **Modular Universal Core Capsule ("The Dobrogea Pod")** with an **ISO Bayonet Twist-Lock Collar** and two mechanical adapter kits:
 
@@ -420,7 +420,7 @@ Comparing our **Kinéis KIM1 $401.62\text{ MHz}$ UHF LEO satellite uplink ($650\
 
 While L-band jammers (`Pole-21`, `Zhitel`) cannot block our $401.62\text{ MHz}$ Kinéis uplink, they **can** jam the L-band (`1575.42 MHz`) GNSS receiver on the node, interrupting the `1PPS` timing pulse (`D2 / INT0`) used for TDOA triangulation. A 2,000-trial Monte Carlo simulation across a 4-node cluster ($5.5\text{ km}$ baseline) demonstrates how our 3-layer hardware + EKF fallback preserves drone localization integrity:
 
-| EW Scenario | `Byte 0` Flags (`gnss_health`, `OSNMA`) | Oscillator / Timing Drift ($\sigma_{t,\text{clock}}$) | Pure TDOA RMSE ($\sigma_{\text{pos}}$) | **Dobrogea Shield Hybrid (`TDOA + DOA` EKF) RMSE** | Operational Result vs. $1\text{–}5\text{ km}$ Protection Rings |
+| EW Scenario | `Byte 0` Flags (`gnss_health`, `OSNMA`) | Oscillator / Timing Drift ($\sigma_{t,\text{clock}}$) | Pure TDOA RMSE ($\sigma_{\text{pos}}$) | **Project Icarus Hybrid (`TDOA + DOA` EKF) RMSE** | Operational Result vs. $1\text{–}5\text{ km}$ Protection Rings |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **1. Nominal (Galileo 1PPS + `DHT20`/`BME280`)** | `health = 11`, `OSNMA = 1` | $100\text{ ns}$ | **$0.95\text{ m}$** | **$0.94\text{ m}$** *(Mean: $0.82\text{ m}$)* | 🟢 **Sub-meter pinpoint accuracy** ($33.8\times$ better than uncompensated acoustic). |
 | **2A. L-Band Jamming (`10 min` vs. `1 hr`) — Stock Arduino Ceramic Resonator ($\pm 50\text{ ppm}$)** | `health = 00` *(Holdover)* | $30\text{ ms}$ ($10\text{ m}$) / $180\text{ ms}$ ($1\text{ hr}$) | $11.31\text{ m}$ ($10\text{ m}$) / **$63.84\text{ m}$ ($1\text{ hr}$)** | $10.95\text{ m}$ ($10\text{ m}$) / **$63.56\text{ m}$ ($1\text{ hr}$)** | 🟡 Usable for short spikes ($<10\text{ min}$), but drifts $>61\text{ m/hr}$ during sustained jamming. |
@@ -471,9 +471,9 @@ All byte slots and quantization scales below match the locked [`docs/CONTRACTS.m
 
 ---
 
-### 8.3 Head-to-Head Specification Benchmark: *Dobrogea Shield* vs. Competing Systems in Active Combat Zones
+### 8.3 Head-to-Head Specification Benchmark: *Project Icarus* vs. Competing Systems in Active Combat Zones
 
-| Specification / Capability | 🟧 *Dobrogea Shield* Node (`Unitary / Grove + Kinéis + HydroKeel`) | 🇺🇦 *Sky Fortress / Zvook* (Ukraine Acoustic Network) | 🏢 *Dedrone / Squarehead* (Commercial C-UAS Acoustic Arrays) | 📡 *Thales / Hensoldt Spexer* (Tactical C-UAS Radar) | 🌊 *Standard Marine AIS / MetBuoy* (Offshore Buoys) |
+| Specification / Capability | 🟧 *Project Icarus* Node (`Unitary / Grove + Kinéis + HydroKeel`) | 🇺🇦 *Sky Fortress / Zvook* (Ukraine Acoustic Network) | 🏢 *Dedrone / Squarehead* (Commercial C-UAS Acoustic Arrays) | 📡 *Thales / Hensoldt Spexer* (Tactical C-UAS Radar) | 🌊 *Standard Marine AIS / MetBuoy* (Offshore Buoys) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Unit Hardware Cost (CAPEX)** | **€191 (Ground) / €245.65 (`HydroKeel` Buoy)** *(Grove Prototype: €218 / €272.50)* | ~€450–€800 *(Android phone + Parabolic mirror + PoE/4G mast)* | €15,000 – €45,000 per directional array | €350,000 – €1,200,000+ per radar unit | €4,000 – €12,000 *(No drone acoustics)* |
 | **Backhaul / Telemetry Link** | **Dual-Path:** Fast Terrestrial/LoRa ($<3.5\text{ s}$) + **Kinéis $401.62\text{ MHz}$ LEO Satellite** ($650\text{ km}$ orbit, survives total ground jamming & works $200\text{ km}$ offshore) | Terrestrial 4G/LTE Cellular or wired Ethernet (fails offshore & during grid blackouts) | Wired Gigabit PoE / Fiber or local 4G | Wired Military C2 / Microwave Line-of-Sight | Iridium / AIS VHF (no edge FFT drone features) |
@@ -488,7 +488,7 @@ All byte slots and quantization scales below match the locked [`docs/CONTRACTS.m
 
 ### 8.4 Cross-Module Hardware Interface & Dependency Matrix (How Modules A, C, D, E Use Module B Specs)
 
-To ensure all components of *Dobrogea Shield* operate with consistent constants, every module consumes the following exact hardware parameters from **Module B**:
+To ensure all components of *Project Icarus* operate with consistent constants, every module consumes the following exact hardware parameters from **Module B**:
 
 | Downstream Module & Owner | Hardware Parameters Consumed from `Module B` | Exact Specification Value / Formula Used in Repo Code | Why It Matters for System Consistency |
 | :--- | :--- | :--- | :--- |

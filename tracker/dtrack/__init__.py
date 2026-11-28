@@ -1,1 +1,1 @@
-"""Module D of Dobrogea Shield: tracking and trajectory prediction."""
+"""Module D of Project Icarus: tracking and trajectory prediction."""

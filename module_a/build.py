@@ -964,7 +964,7 @@ def make_map(fc, military, spill, cells, incidents, why, zones):
         'Hover an outline for its sites, a dot for what it hears.</div>')
     m.get_root().html.add_child(folium.Element(
         '<div style="position:fixed;top:10px;left:50px;z-index:9999;background:#fff;padding:8px 12px;border-radius:6px;'
-        'box-shadow:0 1px 4px rgba(0,0,0,.3);font:600 16px sans-serif">Dobrogea Shield · critical sites and sensors '
+        'box-shadow:0 1px 4px rgba(0,0,0,.3);font:600 16px sans-serif">Project Icarus · critical sites and sensors '
         '(Module A)</div>' + legend +
         '<div style="position:fixed;bottom:4px;left:12px;z-index:9999;font:11px sans-serif;color:#444;'
         f'background:rgba(255,255,255,.8);padding:2px 6px;max-width:calc(100vw - 600px)">Sites: OSM {osm_date} (© OpenStreetMap contributors, ODbL) · '
