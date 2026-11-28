@@ -763,6 +763,8 @@ def make_map(fc, military, spill, cells, incidents, why, zones):
     nodes_f, extra_f = OUT / "nodes_plan.geojson", OUT / "nodes_map.json"
     nodes = json.loads(nodes_f.read_text(encoding="utf-8"))["features"] if nodes_f.exists() else []
     extra = json.loads(extra_f.read_text(encoding="utf-8")) if nodes and extra_f.exists() else {}
+    sea_f = OUT / "sea_nodes.geojson"
+    buoys = json.loads(sea_f.read_text(encoding="utf-8"))["features"] if sea_f.exists() else []
 
     # risk context, off at start so the sensor reach stays readable
     poly = h3.LatLngPoly([(43.65, 27.2), (45.6, 27.2), (45.6, 29.9), (43.65, 29.9)])
@@ -860,9 +862,55 @@ def make_map(fc, military, spill, cells, incidents, why, zones):
                 folium.CircleMarker([p["lat"], p["lon"]], radius=5, color="#257de0", weight=3, fill=True,
                                     fill_color="#fff", fill_opacity=1, tooltip=tip).add_to(g)
         g.add_to(m)
+    assets_f = OUT / "sea_assets.geojson"
+    sea_assets = json.loads(assets_f.read_text(encoding="utf-8"))["features"] if assets_f.exists() else []
+    if sea_assets:  # offshore context (decision 0070): platforms, subsea wells, anchorage, pipelines, traffic lanes
+        g = folium.FeatureGroup("Offshore assets, pipelines, shipping lanes")
+        for f in sea_assets:
+            p = f["properties"]
+            if f["geometry"]["type"] == "LineString":
+                pipe = p["kind"] == "pipeline"
+                folium.PolyLine([c[::-1] for c in f["geometry"]["coordinates"]], color="#555" if pipe else "#8a8a8a",
+                                weight=1.5 if pipe else 2, dash_array=None if pipe else "8 6",
+                                tooltip=("subsea pipeline" if pipe else "shipping lane (traffic separation)")
+                                + (f": {p['name']}" if p["name"] else "")).add_to(g)
+            else:
+                lon, lat = f["geometry"]["coordinates"]
+                folium.Marker([lat, lon], tooltip=f"<b>{p['name']}</b> ({p['kind']})<br>position: {p['source']}",
+                              icon=folium.DivIcon(icon_size=(18, 18), icon_anchor=(9, 12), html=(
+                                  '<div style="font:18px sans-serif;color:#252525;text-shadow:0 0 2px #fff">'
+                                  '&#9651;</div>'))).add_to(g)
+        g.add_to(m)
+    if buoys:  # maritime nodes (decisions 0069, 0070): blue like every sensor; the shape says how it is mounted
+        hb = next(f["properties"]["acoustic_horizon_m"] for f in buoys if f["properties"]["acoustic_horizon_m"])
+        heard = [f for f in buoys if f["properties"]["acoustic_horizon_m"]]
+        g = folium.FeatureGroup(f"Sea sensors ({len(buoys)}: buoys, platforms, subsea; reach {hb / 1000:.2f} km)")
+        folium.GeoJson(mapping(transform(UTM_TO_LL, unary_union([Point(TO_UTM(f["properties"]["lon"], f["properties"]["lat"]))
+                                                                   .buffer(hb, 48) for f in heard]).simplify(20))),
+                       style_function=lambda _: {"color": "#257de0", "weight": 1, "dashArray": "4 3",
+                                                 "fillColor": "#257de0", "fillOpacity": 0.15}).add_to(g)
+        shape_html = {
+            "moored_buoy": '<div style="width:10px;height:10px;background:#257de0;border:2px solid #fff;'
+                           'transform:rotate(45deg);box-shadow:0 0 2px #000"></div>',
+            "platform": '<div style="width:12px;height:12px;background:#257de0;border:2px solid #fff;'
+                        'box-shadow:0 0 0 2px #252525"></div>',
+            "subsea_template": '<div style="width:10px;height:10px;background:#fff;border:2px solid #257de0;'
+                               'transform:rotate(45deg);box-shadow:0 0 2px #000"></div>'}
+        for f in buoys:
+            p = f["properties"]
+            what = {"moored_buoy": "buoy, air mic", "platform": "on the platform, air mic + hydrophone",
+                    "subsea_template": "subsea hydrophone, not modelled"}[p["mount"]]
+            folium.Marker([p["lat"], p["lon"]], tooltip=(
+                f"<b>{p['node_id']}</b> ({what}, {p['offshore_m'] / 1000:.1f} km offshore)<br>protects: "
+                + ", ".join(p["covered_site_names"][:6]) + (" ..." if len(p["covered_site_names"]) > 6 else "")),
+                icon=folium.DivIcon(icon_size=(16, 16), icon_anchor=(8, 8), html=shape_html[p["mount"]])).add_to(g)
+        g.add_to(m)
     folium.PolyLine([list(p) for p in BORDER], color="#000", weight=2, dash_array="4 4",
                     tooltip="RO-UA border (approx.)").add_to(m)
     x0, y0, x1, y1 = red.union(orange).bounds if orange is not None else red.bounds
+    if sea_assets:  # open wide enough to show the offshore fields (decision 0070)
+        x0, y0, x1, y1 = shapely.MultiPoint([(x0, y0), (x1, y1)] + [TO_UTM(*f["geometry"]["coordinates"])
+                                                                  for f in sea_assets if f["geometry"]["type"] == "Point"]).bounds
     (lo0, la0), (lo1, la1) = UTM_TO_LL(x0, y0), UTM_TO_LL(x1, y1)
     m.fit_bounds([[la0, lo0], [la1, lo1]])
 
@@ -881,6 +929,22 @@ def make_map(fc, military, spill, cells, incidents, why, zones):
         f'<span style="color:#257de0">&#9632;</span> light blue: where a sensor hears a Shahed-class drone at '
         f'{extra.get("h_design", 500):g} m ({nodes[0]["properties"]["acoustic_horizon_m"] / 1000:.2f} km, measured)<br>'
     ) if nodes else '<b>Sensors:</b> run place_nodes.py to add them<br>'
+    if buoys:
+        cnt = lambda k: sum(f["properties"]["mount"] == k for f in buoys)  # noqa: E731
+        sq = lambda bg, bd, rot, ring="": (f'<span style="display:inline-block;width:8px;height:8px;background:{bg};'  # noqa: E731
+                                           f'border:2px solid {bd};{rot}{ring}margin:0 3px;vertical-align:middle"></span>')
+        sensors += ('<b style="display:block;margin-top:4px">Sea sensors: ' + str(len(buoys)) + '</b>'
+                    + sq("#257de0", "#fff", "transform:rotate(45deg);", "box-shadow:0 0 1px #000;")
+                    + f' moored buoy, air mic ({cnt("moored_buoy")})<br>'
+                    + sq("#257de0", "#fff", "", "box-shadow:0 0 0 2px #252525;")
+                    + f' on a platform, air mic + hydrophone ({cnt("platform")})<br>'
+                    + sq("#fff", "#257de0", "transform:rotate(45deg);")
+                    + f' subsea hydrophone, not modelled ({cnt("subsea_template")})<br>'
+                    'dashed blue: what the sea sensors hear<br>')
+    if sea_assets:
+        sensors += ('<span style="color:#252525">&#9651;</span> offshore asset (platform, wells, anchorage) · '
+                    '<span style="color:#555">&#8212;</span> pipeline · '
+                    '<span style="color:#8a8a8a">- -</span> shipping lane<br>')
     legend = (
         '<div style="position:fixed;bottom:46px;left:12px;z-index:9999;background:#fff;padding:10px 12px;'
         'border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font:12px/1.6 sans-serif;max-width:330px">'
@@ -905,7 +969,7 @@ def make_map(fc, military, spill, cells, incidents, why, zones):
         '<div style="position:fixed;bottom:4px;left:12px;z-index:9999;font:11px sans-serif;color:#444;'
         f'background:rgba(255,255,255,.8);padding:2px 6px;max-width:calc(100vw - 600px)">Sites: OSM {osm_date} (© OpenStreetMap contributors, ODbL) · '
         'Population: GHSL 2025 (JRC) · Threat: C1 run to 2026-11-27 · DEM: Copernicus GLO-90 · '
-        'Placeholder weights (decisions 0019-0027, 0036-0054)</div>'))
+        'Placeholder weights (decisions 0019-0027, 0036-0054, 0069-0070)</div>'))
     folium.LayerControl(collapsed=False).add_to(m)
     m.save(OUT / "map.html")
 

@@ -1,0 +1,8389 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.533,
+     44.034
+    ]
+   },
+   "properties": {
+    "node_id": "SN-01",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.034,
+    "lon": 30.533,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 120620,
+    "covered_sites": [],
+    "covered_site_names": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.9699,
+     44.0717
+    ]
+   },
+   "properties": {
+    "node_id": "SN-02",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.0717,
+    "lon": 29.9699,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 94910,
+    "covered_sites": [],
+    "covered_site_names": []
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.46809,
+     44.5324
+    ]
+   },
+   "properties": {
+    "node_id": "SN-03",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.5324,
+    "lon": 29.46809,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 31280,
+    "covered_sites": [
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.44679,
+     44.54603
+    ]
+   },
+   "properties": {
+    "node_id": "SN-04",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.54603,
+    "lon": 29.44679,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 29170,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54868,
+     44.52725
+    ]
+   },
+   "properties": {
+    "node_id": "SN-05",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.52725,
+    "lon": 29.54868,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 34640,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54705,
+     44.53398
+    ]
+   },
+   "properties": {
+    "node_id": "SN-06",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.53398,
+    "lon": 29.54705,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 33910,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.35952,
+     44.60002
+    ]
+   },
+   "properties": {
+    "node_id": "SN-07",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.60002,
+    "lon": 29.35952,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 20710,
+    "covered_sites": [
+     "X-P1",
+     "X-P2"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.64534,
+     44.48107
+    ]
+   },
+   "properties": {
+    "node_id": "SN-08",
+    "role": "sea_detect",
+    "mount": "platform",
+    "sensors": [
+     "air_mic",
+     "hydrophone"
+    ],
+    "lat": 44.48107,
+    "lon": 29.64534,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 42640,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69092,
+     44.14959
+    ]
+   },
+   "properties": {
+    "node_id": "SN-09",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.14959,
+    "lon": 28.69092,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2690,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69066,
+     44.14059
+    ]
+   },
+   "properties": {
+    "node_id": "SN-10",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.14059,
+    "lon": 28.69066,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2780,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69118,
+     44.15859
+    ]
+   },
+   "properties": {
+    "node_id": "SN-11",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.15859,
+    "lon": 28.69118,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2610,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.67766,
+     44.12277
+    ]
+   },
+   "properties": {
+    "node_id": "SN-12",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.12277,
+    "lon": 28.67766,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1940,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69169,
+     44.17659
+    ]
+   },
+   "properties": {
+    "node_id": "SN-13",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.17659,
+    "lon": 28.69169,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2380,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.6774,
+     44.11377
+    ]
+   },
+   "properties": {
+    "node_id": "SN-14",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.11377,
+    "lon": 28.6774,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2030,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.68938,
+     44.09559
+    ]
+   },
+   "properties": {
+    "node_id": "SN-15",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09559,
+    "lon": 28.68938,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3190,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69195,
+     44.18559
+    ]
+   },
+   "properties": {
+    "node_id": "SN-16",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.18559,
+    "lon": 28.69195,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2230,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.71801,
+     44.22121
+    ]
+   },
+   "properties": {
+    "node_id": "SN-17",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.22121,
+    "lon": 28.71801,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3620,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.50815,
+     44.54869
+    ]
+   },
+   "properties": {
+    "node_id": "SN-18",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.54869,
+    "lon": 29.50815,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 31070,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.77733,
+     44.11226
+    ]
+   },
+   "properties": {
+    "node_id": "SN-19",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.11226,
+    "lon": 28.77733,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 10000,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.67613,
+     44.06878
+    ]
+   },
+   "properties": {
+    "node_id": "SN-20",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06878,
+    "lon": 28.67613,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2440,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69298,
+     44.22158
+    ]
+   },
+   "properties": {
+    "node_id": "SN-21",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.22158,
+    "lon": 28.69298,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1640,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.49404,
+     44.51299
+    ]
+   },
+   "properties": {
+    "node_id": "SN-22",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.51299,
+    "lon": 29.49404,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 34130,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.7042,
+     44.1764
+    ]
+   },
+   "properties": {
+    "node_id": "SN-23",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.1764,
+    "lon": 28.7042,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3370,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.49635,
+     44.56695
+    ]
+   },
+   "properties": {
+    "node_id": "SN-24",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.56695,
+    "lon": 29.49635,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 28840,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.52151,
+     44.5664
+    ]
+   },
+   "properties": {
+    "node_id": "SN-25",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.5664,
+    "lon": 29.52151,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 29780,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70654,
+     44.25739
+    ]
+   },
+   "properties": {
+    "node_id": "SN-26",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.25739,
+    "lon": 28.70654,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2050,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-090",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "Portul Constanța",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70836,
+     44.32039
+    ]
+   },
+   "properties": {
+    "node_id": "SN-27",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.32039,
+    "lon": 28.70836,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1020,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70862,
+     44.32939
+    ]
+   },
+   "properties": {
+    "node_id": "SN-28",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.32939,
+    "lon": 28.70862,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 870,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.48109,
+     44.50427
+    ]
+   },
+   "properties": {
+    "node_id": "SN-29",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.50427,
+    "lon": 29.48109,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 34540,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70784,
+     44.30239
+    ]
+   },
+   "properties": {
+    "node_id": "SN-30",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.30239,
+    "lon": 28.70784,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1310,
+    "covered_sites": [
+     "S-039",
+     "S-042",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Constanța",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.48071,
+     44.49527
+    ]
+   },
+   "properties": {
+    "node_id": "SN-31",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.49527,
+    "lon": 29.48071,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 35420,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.67588,
+     44.05978
+    ]
+   },
+   "properties": {
+    "node_id": "SN-32",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05978,
+    "lon": 28.67588,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2520,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.57144,
+     44.55628
+    ]
+   },
+   "properties": {
+    "node_id": "SN-33",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.55628,
+    "lon": 29.57144,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 32550,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61886,
+     43.7995
+    ]
+   },
+   "properties": {
+    "node_id": "SN-34",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.7995,
+    "lon": 28.61886,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2300,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61935,
+     43.8175
+    ]
+   },
+   "properties": {
+    "node_id": "SN-35",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.8175,
+    "lon": 28.61935,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2030,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.7011,
+     44.06841
+    ]
+   },
+   "properties": {
+    "node_id": "SN-36",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06841,
+    "lon": 28.7011,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 4430,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54393,
+     44.50289
+    ]
+   },
+   "properties": {
+    "node_id": "SN-37",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.50289,
+    "lon": 29.54393,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 36900,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.63129,
+     43.79932
+    ]
+   },
+   "properties": {
+    "node_id": "SN-38",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.79932,
+    "lon": 28.63129,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3290,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.44376,
+     44.51408
+    ]
+   },
+   "properties": {
+    "node_id": "SN-39",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.51408,
+    "lon": 29.44376,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 32240,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.59539,
+     44.52873
+    ]
+   },
+   "properties": {
+    "node_id": "SN-40",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.52873,
+    "lon": 29.59539,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 36130,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.4586,
+     44.56777
+    ]
+   },
+   "properties": {
+    "node_id": "SN-41",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.56777,
+    "lon": 29.4586,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 27420,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.8159,
+     44.14767
+    ]
+   },
+   "properties": {
+    "node_id": "SN-42",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.14767,
+    "lon": 28.8159,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 12660,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.73184,
+     44.26601
+    ]
+   },
+   "properties": {
+    "node_id": "SN-43",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.26601,
+    "lon": 28.73184,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3880,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-042",
+     "S-090",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Luminița",
+     "Portul Constanța",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.40679,
+     44.53287
+    ]
+   },
+   "properties": {
+    "node_id": "SN-44",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.53287,
+    "lon": 29.40679,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 29070,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54354,
+     44.49389
+    ]
+   },
+   "properties": {
+    "node_id": "SN-45",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.49389,
+    "lon": 29.54354,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 37780,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.59619,
+     44.54672
+    ]
+   },
+   "properties": {
+    "node_id": "SN-46",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.54672,
+    "lon": 29.59619,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 34370,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.41899,
+     44.52361
+    ]
+   },
+   "properties": {
+    "node_id": "SN-47",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.52361,
+    "lon": 29.41899,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 30420,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.67512,
+     44.03278
+    ]
+   },
+   "properties": {
+    "node_id": "SN-48",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.03278,
+    "lon": 28.67512,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2770,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72142,
+     44.3382
+    ]
+   },
+   "properties": {
+    "node_id": "SN-49",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.3382,
+    "lon": 28.72142,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1640,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.51048,
+     44.60265
+    ]
+   },
+   "properties": {
+    "node_id": "SN-50",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.60265,
+    "lon": 29.51048,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 25780,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.40716,
+     44.54186
+    ]
+   },
+   "properties": {
+    "node_id": "SN-51",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.54186,
+    "lon": 29.40716,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 28180,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.63104,
+     43.79032
+    ]
+   },
+   "properties": {
+    "node_id": "SN-52",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.79032,
+    "lon": 28.63104,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3410,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.77679,
+     44.09427
+    ]
+   },
+   "properties": {
+    "node_id": "SN-53",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09427,
+    "lon": 28.77679,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 10160,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.58044,
+     44.47506
+    ]
+   },
+   "properties": {
+    "node_id": "SN-54",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.47506,
+    "lon": 29.58044,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 40960,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.58242,
+     44.52003
+    ]
+   },
+   "properties": {
+    "node_id": "SN-55",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.52003,
+    "lon": 29.58242,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 36550,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.55886,
+     44.55657
+    ]
+   },
+   "properties": {
+    "node_id": "SN-56",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.55657,
+    "lon": 29.55886,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 32070,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.61772,
+     44.46521
+    ]
+   },
+   "properties": {
+    "node_id": "SN-57",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.46521,
+    "lon": 29.61772,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 43250,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.44602,
+     44.56804
+    ]
+   },
+   "properties": {
+    "node_id": "SN-58",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.56804,
+    "lon": 29.44602,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 26950,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.79145,
+     44.16606
+    ]
+   },
+   "properties": {
+    "node_id": "SN-59",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.16606,
+    "lon": 28.79145,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 10440,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.60692,
+     43.81768
+    ]
+   },
+   "properties": {
+    "node_id": "SN-60",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.81768,
+    "lon": 28.60692,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1040,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.68098,
+     44.23977
+    ]
+   },
+   "properties": {
+    "node_id": "SN-61",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.23977,
+    "lon": 28.68098,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 360,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-090",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "Portul Constanța",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.65743,
+     44.5093
+    ]
+   },
+   "properties": {
+    "node_id": "SN-62",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.5093,
+    "lon": 29.65743,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 40250,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.58441,
+     44.56499
+    ]
+   },
+   "properties": {
+    "node_id": "SN-63",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.56499,
+    "lon": 29.58441,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 32140,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.4464,
+     44.57704
+    ]
+   },
+   "properties": {
+    "node_id": "SN-64",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.57704,
+    "lon": 29.4464,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 26070,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.46624,
+     44.45057
+    ]
+   },
+   "properties": {
+    "node_id": "SN-65",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.45057,
+    "lon": 29.46624,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 39360,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.61731,
+     44.45621
+    ]
+   },
+   "properties": {
+    "node_id": "SN-66",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.45621,
+    "lon": 29.61731,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 44130,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.43119,
+     44.51434
+    ]
+   },
+   "properties": {
+    "node_id": "SN-67",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.51434,
+    "lon": 29.43119,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 31770,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.68913,
+     44.08659
+    ]
+   },
+   "properties": {
+    "node_id": "SN-68",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.08659,
+    "lon": 28.68913,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3270,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.53097,
+     44.49417
+    ]
+   },
+   "properties": {
+    "node_id": "SN-69",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.49417,
+    "lon": 29.53097,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 37310,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.34536,
+     44.57016
+    ]
+   },
+   "properties": {
+    "node_id": "SN-70",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.57016,
+    "lon": 29.34536,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 23180,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.34499,
+     44.56116
+    ]
+   },
+   "properties": {
+    "node_id": "SN-71",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.56116,
+    "lon": 29.34499,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 24060,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.39754,
+     44.61408
+    ]
+   },
+   "properties": {
+    "node_id": "SN-72",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.61408,
+    "lon": 29.39754,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 20660,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.33493,
+     44.62438
+    ]
+   },
+   "properties": {
+    "node_id": "SN-73",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.62438,
+    "lon": 29.33493,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 17420,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72169,
+     44.34719
+    ]
+   },
+   "properties": {
+    "node_id": "SN-74",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.34719,
+    "lon": 28.72169,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1250,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.63392,
+     44.54586
+    ]
+   },
+   "properties": {
+    "node_id": "SN-75",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.54586,
+    "lon": 29.63392,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 35780,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54746,
+     44.58383
+    ]
+   },
+   "properties": {
+    "node_id": "SN-76",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.58383,
+    "lon": 29.54746,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 28960,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.32162,
+     44.60665
+    ]
+   },
+   "properties": {
+    "node_id": "SN-77",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.60665,
+    "lon": 29.32162,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 18710,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.66754,
+     44.45505
+    ]
+   },
+   "properties": {
+    "node_id": "SN-78",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.45505,
+    "lon": 29.66754,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 46020,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.66264,
+     44.03296
+    ]
+   },
+   "properties": {
+    "node_id": "SN-79",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.03296,
+    "lon": 28.66264,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1770,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.80258,
+     44.12087
+    ]
+   },
+   "properties": {
+    "node_id": "SN-80",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.12087,
+    "lon": 28.80258,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 11910,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.32091,
+     44.58866
+    ]
+   },
+   "properties": {
+    "node_id": "SN-81",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.58866,
+    "lon": 29.32091,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 20480,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61959,
+     43.8265
+    ]
+   },
+   "properties": {
+    "node_id": "SN-82",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.8265,
+    "lon": 28.61959,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1890,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.80396,
+     44.16587
+    ]
+   },
+   "properties": {
+    "node_id": "SN-83",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.16587,
+    "lon": 28.80396,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 11430,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.74304,
+     44.22083
+    ]
+   },
+   "properties": {
+    "node_id": "SN-84",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.22083,
+    "lon": 28.74304,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 5600,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72195,
+     44.35619
+    ]
+   },
+   "properties": {
+    "node_id": "SN-85",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.35619,
+    "lon": 28.72195,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 860,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.68092,
+     44.47274
+    ]
+   },
+   "properties": {
+    "node_id": "SN-86",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.47274,
+    "lon": 29.68092,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 44730,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.80368,
+     44.15687
+    ]
+   },
+   "properties": {
+    "node_id": "SN-87",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.15687,
+    "lon": 28.80368,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 11570,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.37272,
+     44.6236
+    ]
+   },
+   "properties": {
+    "node_id": "SN-88",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.6236,
+    "lon": 29.37272,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 18830,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.38531,
+     44.62334
+    ]
+   },
+   "properties": {
+    "node_id": "SN-89",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.62334,
+    "lon": 29.38531,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 19300,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.66289,
+     44.04196
+    ]
+   },
+   "properties": {
+    "node_id": "SN-90",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04196,
+    "lon": 28.66289,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1690,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.50817,
+     44.00918
+    ]
+   },
+   "properties": {
+    "node_id": "SN-91",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.00918,
+    "lon": 30.50817,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 121680,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.52063,
+     44.00879
+    ]
+   },
+   "properties": {
+    "node_id": "SN-92",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.00879,
+    "lon": 30.52063,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 122290,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.53308,
+     44.00841
+    ]
+   },
+   "properties": {
+    "node_id": "SN-93",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.00841,
+    "lon": 30.53308,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 122910,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.54553,
+     44.00802
+    ]
+   },
+   "properties": {
+    "node_id": "SN-94",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.00802,
+    "lon": 30.54553,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 123540,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.49625,
+     44.01854
+    ]
+   },
+   "properties": {
+    "node_id": "SN-95",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.01854,
+    "lon": 30.49625,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 120280,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.94852,
+     44.04301
+    ]
+   },
+   "properties": {
+    "node_id": "SN-96",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04301,
+    "lon": 29.94852,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 97020,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.97345,
+     44.04236
+    ]
+   },
+   "properties": {
+    "node_id": "SN-97",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04236,
+    "lon": 29.97345,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 97960,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.98591,
+     44.04204
+    ]
+   },
+   "properties": {
+    "node_id": "SN-98",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04204,
+    "lon": 29.98591,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 98430,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.49678,
+     44.02753
+    ]
+   },
+   "properties": {
+    "node_id": "SN-99",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.02753,
+    "lon": 30.49678,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 119490,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.98637,
+     44.05103
+    ]
+   },
+   "properties": {
+    "node_id": "SN-100",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05103,
+    "lon": 29.98637,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 97550,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.49731,
+     44.03652
+    ]
+   },
+   "properties": {
+    "node_id": "SN-101",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.03652,
+    "lon": 30.49731,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 118700,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.57205,
+     44.0342
+    ]
+   },
+   "properties": {
+    "node_id": "SN-102",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.0342,
+    "lon": 30.57205,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 122500,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.99929,
+     44.05969
+    ]
+   },
+   "properties": {
+    "node_id": "SN-103",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05969,
+    "lon": 29.99929,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 97140,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.49784,
+     44.0455
+    ]
+   },
+   "properties": {
+    "node_id": "SN-104",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.0455,
+    "lon": 30.49784,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 117910,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.92492,
+     44.07063
+    ]
+   },
+   "properties": {
+    "node_id": "SN-105",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.07063,
+    "lon": 29.92492,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 93430,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.01221,
+     44.06836
+    ]
+   },
+   "properties": {
+    "node_id": "SN-106",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06836,
+    "lon": 30.01221,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 96730,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.56067,
+     44.05256
+    ]
+   },
+   "properties": {
+    "node_id": "SN-107",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05256,
+    "lon": 30.56067,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 120330,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.01267,
+     44.07735
+    ]
+   },
+   "properties": {
+    "node_id": "SN-108",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.07735,
+    "lon": 30.01267,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 95850,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.52382,
+     44.06271
+    ]
+   },
+   "properties": {
+    "node_id": "SN-109",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06271,
+    "lon": 30.52382,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 117630,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.53629,
+     44.06233
+    ]
+   },
+   "properties": {
+    "node_id": "SN-110",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06233,
+    "lon": 30.53629,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 118270,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.93828,
+     44.08829
+    ]
+   },
+   "properties": {
+    "node_id": "SN-111",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.08829,
+    "lon": 29.93828,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 92140,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.00065,
+     44.08667
+    ]
+   },
+   "properties": {
+    "node_id": "SN-112",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.08667,
+    "lon": 30.00065,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 94490,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.93872,
+     44.09728
+    ]
+   },
+   "properties": {
+    "node_id": "SN-113",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09728,
+    "lon": 29.93872,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 91250,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.9512,
+     44.09696
+    ]
+   },
+   "properties": {
+    "node_id": "SN-114",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09696,
+    "lon": 29.9512,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 91730,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.97615,
+     44.09631
+    ]
+   },
+   "properties": {
+    "node_id": "SN-115",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09631,
+    "lon": 29.97615,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 92670,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.98863,
+     44.09599
+    ]
+   },
+   "properties": {
+    "node_id": "SN-116",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09599,
+    "lon": 29.98863,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 93140,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.81535,
+     44.12967
+    ]
+   },
+   "properties": {
+    "node_id": "SN-117",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.12967,
+    "lon": 28.81535,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 12820,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.62987,
+     44.45592
+    ]
+   },
+   "properties": {
+    "node_id": "SN-118",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.45592,
+    "lon": 29.62987,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 44600,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.65498,
+     44.45534
+    ]
+   },
+   "properties": {
+    "node_id": "SN-119",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.45534,
+    "lon": 29.65498,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 45550,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.68051,
+     44.46375
+    ]
+   },
+   "properties": {
+    "node_id": "SN-120",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.46375,
+    "lon": 29.68051,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 45610,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.68133,
+     44.48174
+    ]
+   },
+   "properties": {
+    "node_id": "SN-121",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.48174,
+    "lon": 29.68133,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 43840,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.68174,
+     44.49073
+    ]
+   },
+   "properties": {
+    "node_id": "SN-122",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.49073,
+    "lon": 29.68174,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 42960,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.34391,
+     44.53418
+    ]
+   },
+   "properties": {
+    "node_id": "SN-123",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.53418,
+    "lon": 29.34391,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 26710,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.32126,
+     44.59766
+    ]
+   },
+   "properties": {
+    "node_id": "SN-124",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.59766,
+    "lon": 29.32126,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 19590,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.34753,
+     44.62413
+    ]
+   },
+   "properties": {
+    "node_id": "SN-125",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.62413,
+    "lon": 29.34753,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 17890,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.53683,
+     44.62908
+    ]
+   },
+   "properties": {
+    "node_id": "SN-126",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.62908,
+    "lon": 29.53683,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 24080,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.55852,
+     44.01662
+    ]
+   },
+   "properties": {
+    "node_id": "SN-127",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.01662,
+    "lon": 30.55852,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 123390,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.57151,
+     44.02522
+    ]
+   },
+   "properties": {
+    "node_id": "SN-128",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.02522,
+    "lon": 30.57151,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 123260,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.9365,
+     44.05232
+    ]
+   },
+   "properties": {
+    "node_id": "SN-129",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05232,
+    "lon": 29.9365,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 95660,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.93694,
+     44.06132
+    ]
+   },
+   "properties": {
+    "node_id": "SN-130",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06132,
+    "lon": 29.93694,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 94780,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.57259,
+     44.04319
+    ]
+   },
+   "properties": {
+    "node_id": "SN-131",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04319,
+    "lon": 30.57259,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 121740,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.51083,
+     44.05411
+    ]
+   },
+   "properties": {
+    "node_id": "SN-132",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05411,
+    "lon": 30.51083,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 117760,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.54875,
+     44.06194
+    ]
+   },
+   "properties": {
+    "node_id": "SN-133",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06194,
+    "lon": 30.54875,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 118920,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.81508,
+     44.12067
+    ]
+   },
+   "properties": {
+    "node_id": "SN-134",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.12067,
+    "lon": 28.81508,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 12910,
+    "covered_sites": [
+     "S-030",
+     "S-031",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.44338,
+     44.50508
+    ]
+   },
+   "properties": {
+    "node_id": "SN-135",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.50508,
+    "lon": 29.44338,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 33130,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.66959,
+     44.50002
+    ]
+   },
+   "properties": {
+    "node_id": "SN-136",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.50002,
+    "lon": 29.66959,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 41610,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.77571,
+     44.05827
+    ]
+   },
+   "properties": {
+    "node_id": "SN-137",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05827,
+    "lon": 28.77571,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 10490,
+    "covered_sites": [
+     "S-030",
+     "S-031",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69401,
+     44.25758
+    ]
+   },
+   "properties": {
+    "node_id": "SN-138",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.25758,
+    "lon": 28.69401,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1060,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-090",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "Portul Constanța",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.65784,
+     44.51829
+    ]
+   },
+   "properties": {
+    "node_id": "SN-139",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.51829,
+    "lon": 29.65784,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 39370,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.32055,
+     44.57967
+    ]
+   },
+   "properties": {
+    "node_id": "SN-140",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.57967,
+    "lon": 29.32055,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 21360,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.36012,
+     44.62387
+    ]
+   },
+   "properties": {
+    "node_id": "SN-141",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.62387,
+    "lon": 29.36012,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 18360,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.72464,
+     45.13787
+    ]
+   },
+   "properties": {
+    "node_id": "SN-142",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.13787,
+    "lon": 29.72464,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 310,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.73778,
+     45.14655
+    ]
+   },
+   "properties": {
+    "node_id": "SN-143",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.14655,
+    "lon": 29.73778,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1020,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.72422,
+     45.12887
+    ]
+   },
+   "properties": {
+    "node_id": "SN-144",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.12887,
+    "lon": 29.72422,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 560,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.32198,
+     44.61565
+    ]
+   },
+   "properties": {
+    "node_id": "SN-145",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.61565,
+    "lon": 29.32198,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 17830,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.73864,
+     45.16454
+    ]
+   },
+   "properties": {
+    "node_id": "SN-146",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.16454,
+    "lon": 29.73864,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 680,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.91289,
+     44.07994
+    ]
+   },
+   "properties": {
+    "node_id": "SN-147",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.07994,
+    "lon": 29.91289,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 92080,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.64202,
+     44.44664
+    ]
+   },
+   "properties": {
+    "node_id": "SN-148",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.44664,
+    "lon": 29.64202,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 45960,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.71023,
+     45.1022
+    ]
+   },
+   "properties": {
+    "node_id": "SN-149",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.1022,
+    "lon": 29.71023,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 360,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.73907,
+     45.17353
+    ]
+   },
+   "properties": {
+    "node_id": "SN-150",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.17353,
+    "lon": 29.73907,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 710,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.7395,
+     45.18252
+    ]
+   },
+   "properties": {
+    "node_id": "SN-151",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.18252,
+    "lon": 29.7395,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 750,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.97661,
+     44.1053
+    ]
+   },
+   "properties": {
+    "node_id": "SN-152",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.1053,
+    "lon": 29.97661,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 91790,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.81563,
+     44.13867
+    ]
+   },
+   "properties": {
+    "node_id": "SN-153",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.13867,
+    "lon": 28.81563,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 12740,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.38495,
+     44.61435
+    ]
+   },
+   "properties": {
+    "node_id": "SN-154",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.61435,
+    "lon": 29.38495,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 20190,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.55798,
+     44.00763
+    ]
+   },
+   "properties": {
+    "node_id": "SN-155",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.00763,
+    "lon": 30.55798,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 124160,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.94807,
+     44.03402
+    ]
+   },
+   "properties": {
+    "node_id": "SN-156",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.03402,
+    "lon": 29.94807,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 97900,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.49837,
+     44.05449
+    ]
+   },
+   "properties": {
+    "node_id": "SN-157",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05449,
+    "lon": 30.49837,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 117130,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.7329,
+     44.30201
+    ]
+   },
+   "properties": {
+    "node_id": "SN-158",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.30201,
+    "lon": 28.7329,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3290,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.74207,
+     43.76167
+    ]
+   },
+   "properties": {
+    "node_id": "SN-159",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.76167,
+    "lon": 28.74207,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 12660,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70007,
+     44.03241
+    ]
+   },
+   "properties": {
+    "node_id": "SN-160",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.03241,
+    "lon": 28.70007,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 4760,
+    "covered_sites": [
+     "S-030",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.72336,
+     45.11089
+    ]
+   },
+   "properties": {
+    "node_id": "SN-161",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.11089,
+    "lon": 29.72336,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1070,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.82618,
+     44.07548
+    ]
+   },
+   "properties": {
+    "node_id": "SN-162",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.07548,
+    "lon": 28.82618,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 14320,
+    "covered_sites": [
+     "S-031",
+     "S-043",
+     "S-086",
+     "S-091",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța Sud - Agigea",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.01312,
+     44.08634
+    ]
+   },
+   "properties": {
+    "node_id": "SN-163",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.08634,
+    "lon": 30.01312,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 94960,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.77949,
+     44.18425
+    ]
+   },
+   "properties": {
+    "node_id": "SN-164",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.18425,
+    "lon": 28.77949,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 9150,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72221,
+     44.36519
+    ]
+   },
+   "properties": {
+    "node_id": "SN-165",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.36519,
+    "lon": 28.72221,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 470,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.69472,
+     44.49942
+    ]
+   },
+   "properties": {
+    "node_id": "SN-166",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.49942,
+    "lon": 29.69472,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 42550,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.74037,
+     45.2005
+    ]
+   },
+   "properties": {
+    "node_id": "SN-167",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.2005,
+    "lon": 29.74037,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 810,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.56013,
+     44.04358
+    ]
+   },
+   "properties": {
+    "node_id": "SN-168",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04358,
+    "lon": 30.56013,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 121090,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.45444,
+     44.46883
+    ]
+   },
+   "properties": {
+    "node_id": "SN-169",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.46883,
+    "lon": 29.45444,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 37120,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.39274,
+     44.49715
+    ]
+   },
+   "properties": {
+    "node_id": "SN-170",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.49715,
+    "lon": 29.39274,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 32120,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.6469,
+     44.55456
+    ]
+   },
+   "properties": {
+    "node_id": "SN-171",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.55456,
+    "lon": 29.6469,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 35370,
+    "covered_sites": [
+     "X-P1",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.69585,
+     45.06654
+    ]
+   },
+   "properties": {
+    "node_id": "SN-172",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.06654,
+    "lon": 29.69585,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 420,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64768,
+     43.94314
+    ]
+   },
+   "properties": {
+    "node_id": "SN-173",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.94314,
+    "lon": 28.64768,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2110,
+    "covered_sites": [
+     "S-086"
+    ],
+    "covered_site_names": [
+     "Marina Eforie"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.01176,
+     44.05937
+    ]
+   },
+   "properties": {
+    "node_id": "SN-174",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05937,
+    "lon": 30.01176,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 97610,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.45936,
+     44.58576
+    ]
+   },
+   "properties": {
+    "node_id": "SN-175",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.58576,
+    "lon": 29.45936,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 25660,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.76753,
+     44.20245
+    ]
+   },
+   "properties": {
+    "node_id": "SN-176",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.20245,
+    "lon": 28.76753,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 7870,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.5097,
+     44.58467
+    ]
+   },
+   "properties": {
+    "node_id": "SN-177",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.58467,
+    "lon": 29.5097,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 27540,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.63497,
+     43.93432
+    ]
+   },
+   "properties": {
+    "node_id": "SN-178",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.93432,
+    "lon": 28.63497,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1250,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-086"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Marina Eforie"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.57097,
+     44.01623
+    ]
+   },
+   "properties": {
+    "node_id": "SN-179",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.01623,
+    "lon": 30.57097,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 124030,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.22969,
+     44.50946
+    ]
+   },
+   "properties": {
+    "node_id": "SN-180",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.50946,
+    "lon": 29.22969,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 25110,
+    "covered_sites": [
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.33457,
+     44.61539
+    ]
+   },
+   "properties": {
+    "node_id": "SN-181",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.61539,
+    "lon": 29.33457,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 18300,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.70938,
+     45.08422
+    ]
+   },
+   "properties": {
+    "node_id": "SN-182",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.08422,
+    "lon": 29.70938,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 870,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.75048,
+     45.14625
+    ]
+   },
+   "properties": {
+    "node_id": "SN-183",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.14625,
+    "lon": 29.75048,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 1980,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.7408,
+     45.20949
+    ]
+   },
+   "properties": {
+    "node_id": "SN-184",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.20949,
+    "lon": 29.7408,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 850,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70431,
+     43.74423
+    ]
+   },
+   "properties": {
+    "node_id": "SN-185",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.74423,
+    "lon": 28.70431,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 9880,
+    "covered_sites": [
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.6191,
+     43.8085
+    ]
+   },
+   "properties": {
+    "node_id": "SN-186",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.8085,
+    "lon": 28.6191,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 2170,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.77437,
+     44.01327
+    ]
+   },
+   "properties": {
+    "node_id": "SN-187",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.01327,
+    "lon": 28.77437,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 10930,
+    "covered_sites": [
+     "S-043",
+     "S-086",
+     "S-091",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța Sud - Agigea",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.53575,
+     44.05334
+    ]
+   },
+   "properties": {
+    "node_id": "SN-188",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05334,
+    "lon": 30.53575,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 119030,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.96368,
+     44.09664
+    ]
+   },
+   "properties": {
+    "node_id": "SN-189",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09664,
+    "lon": 29.96368,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 92200,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.82812,
+     44.13847
+    ]
+   },
+   "properties": {
+    "node_id": "SN-190",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.13847,
+    "lon": 28.82812,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 13740,
+    "covered_sites": [
+     "S-030",
+     "S-031",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-041",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.50238,
+     44.41378
+    ]
+   },
+   "properties": {
+    "node_id": "SN-191",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.41378,
+    "lon": 29.50238,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 44300,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.66013,
+     43.94296
+    ]
+   },
+   "properties": {
+    "node_id": "SN-192",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.94296,
+    "lon": 28.66013,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3100,
+    "covered_sites": [
+     "S-086"
+    ],
+    "covered_site_names": [
+     "Marina Eforie"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.51956,
+     43.99082
+    ]
+   },
+   "properties": {
+    "node_id": "SN-193",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.99082,
+    "lon": 30.51956,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 123870,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.93605,
+     44.04333
+    ]
+   },
+   "properties": {
+    "node_id": "SN-194",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.04333,
+    "lon": 29.93605,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 96550,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.47187,
+     44.02829
+    ]
+   },
+   "properties": {
+    "node_id": "SN-195",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.02829,
+    "lon": 30.47187,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 118270,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.71436,
+     44.09522
+    ]
+   },
+   "properties": {
+    "node_id": "SN-196",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.09522,
+    "lon": 28.71436,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 5180,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-107",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.54821,
+     44.05295
+    ]
+   },
+   "properties": {
+    "node_id": "SN-197",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.05295,
+    "lon": 30.54821,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 119680,
+    "covered_sites": [
+     "X-NEP"
+    ],
+    "covered_site_names": [
+     "Neptun Deep production platform (approx., at the Pelican South field)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.68047,
+     44.22177
+    ]
+   },
+   "properties": {
+    "node_id": "SN-198",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.22177,
+    "lon": 28.68047,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 650,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-042",
+     "S-043",
+     "S-090",
+     "S-091",
+     "S-095",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Luminița",
+     "fuel storage near Sanatoriul Agigea",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Midia",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.7457,
+     44.31082
+    ]
+   },
+   "properties": {
+    "node_id": "SN-199",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.31082,
+    "lon": 28.7457,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 4140,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-107",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.60196,
+     44.39355
+    ]
+   },
+   "properties": {
+    "node_id": "SN-200",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.39355,
+    "lon": 29.60196,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 49840,
+    "covered_sites": [
+     "X-P3",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.43963,
+     44.41514
+    ]
+   },
+   "properties": {
+    "node_id": "SN-201",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.41514,
+    "lon": 29.43963,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 41950,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.69224,
+     44.44547
+    ]
+   },
+   "properties": {
+    "node_id": "SN-202",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.44547,
+    "lon": 29.69224,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 47840,
+    "covered_sites": [
+     "X-P3",
+     "X-P4",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.36049,
+     44.63286
+    ]
+   },
+   "properties": {
+    "node_id": "SN-203",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.63286,
+    "lon": 29.36049,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 17480,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.63153,
+     43.80832
+    ]
+   },
+   "properties": {
+    "node_id": "SN-204",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.80832,
+    "lon": 28.63153,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 3160,
+    "covered_sites": [
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.84947,
+     44.02109
+    ]
+   },
+   "properties": {
+    "node_id": "SN-205",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.02109,
+    "lon": 28.84947,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 16800,
+    "covered_sites": [
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.1082,
+     43.99376
+    ]
+   },
+   "properties": {
+    "node_id": "SN-206",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 43.99376,
+    "lon": 30.1082,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 107550,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.7873,
+     44.06507
+    ]
+   },
+   "properties": {
+    "node_id": "SN-207",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.06507,
+    "lon": 29.7873,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 89130,
+    "covered_sites": [
+     "X-ANA"
+    ],
+    "covered_site_names": [
+     "Ana platform, Midia Gas Development (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.80341,
+     44.14787
+    ]
+   },
+   "properties": {
+    "node_id": "SN-208",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.14787,
+    "lon": 28.80341,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 11660,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "X-ANC"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Constanța anchorage (approx.)"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.73529,
+     44.383
+    ]
+   },
+   "properties": {
+    "node_id": "SN-209",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.383,
+    "lon": 28.73529,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 620,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.6145,
+     44.39326
+    ]
+   },
+   "properties": {
+    "node_id": "SN-210",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.39326,
+    "lon": 29.6145,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 50310,
+    "covered_sites": [
+     "X-P3",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 3",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.37871,
+     44.46143
+    ]
+   },
+   "properties": {
+    "node_id": "SN-211",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.46143,
+    "lon": 29.37871,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 35180,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.39127,
+     44.46117
+    ]
+   },
+   "properties": {
+    "node_id": "SN-212",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.46117,
+    "lon": 29.39127,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 35650,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.45822,
+     44.55878
+    ]
+   },
+   "properties": {
+    "node_id": "SN-213",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.55878,
+    "lon": 29.45822,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 28300,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54628,
+     44.55685
+    ]
+   },
+   "properties": {
+    "node_id": "SN-214",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 44.55685,
+    "lon": 29.54628,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 31600,
+    "covered_sites": [
+     "X-P1",
+     "X-P2",
+     "X-P3",
+     "X-P4",
+     "X-P5",
+     "X-P6"
+    ],
+    "covered_site_names": [
+     "PGSU 6",
+     "PGSU 7",
+     "PGSU 3",
+     "PGSU-4",
+     "PFSS-8",
+     "PFSS-U Fixed satelite platform"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.68105,
+     45.02187
+    ]
+   },
+   "properties": {
+    "node_id": "SN-215",
+    "role": "sea_detect",
+    "mount": "moored_buoy",
+    "sensors": [
+     "air_mic"
+    ],
+    "lat": 45.02187,
+    "lon": 29.68105,
+    "alt_m": 0.65,
+    "acoustic_horizon_m": 1010.0,
+    "offshore_m": 730,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.717,
+     43.881
+    ]
+   },
+   "properties": {
+    "node_id": "SN-216",
+    "role": "underwater_watch",
+    "mount": "subsea_template",
+    "sensors": [
+     "hydrophone"
+    ],
+    "lat": 43.881,
+    "lon": 30.717,
+    "alt_m": null,
+    "acoustic_horizon_m": null,
+    "offshore_m": 143100,
+    "covered_sites": [
+     "X-DOM"
+    ],
+    "covered_site_names": [
+     "Domino subsea wells, Neptun Deep (approx.)"
+    ]
+   }
+  }
+ ]
+}

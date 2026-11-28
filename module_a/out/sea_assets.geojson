@@ -1,0 +1,263 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.533,
+     44.034
+    ]
+   },
+   "properties": {
+    "site_id": "X-NEP",
+    "name": "Neptun Deep production platform (approx., at the Pelican South field)",
+    "kind": "platform",
+    "source": "Global Energy Monitor / Ports Directory, Pelican South field point"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     30.717,
+     43.881
+    ]
+   },
+   "properties": {
+    "site_id": "X-DOM",
+    "name": "Domino subsea wells, Neptun Deep (approx.)",
+    "kind": "subsea",
+    "source": "Global Energy Monitor, Domino field point"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.9699,
+     44.0717
+    ]
+   },
+   "properties": {
+    "site_id": "X-ANA",
+    "name": "Ana platform, Midia Gas Development (approx.)",
+    "kind": "platform",
+    "source": "Global Energy Monitor, Ana field point"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.7794,
+     44.1393
+    ]
+   },
+   "properties": {
+    "site_id": "X-ANC",
+    "name": "Constanța anchorage (approx.)",
+    "kind": "anchorage",
+    "source": "MarineLink, CONSTANTA ANCH"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.46809,
+     44.5324
+    ]
+   },
+   "properties": {
+    "site_id": "X-P1",
+    "name": "PGSU 6",
+    "kind": "platform",
+    "source": "OSM way/354237576"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.44679,
+     44.54603
+    ]
+   },
+   "properties": {
+    "site_id": "X-P2",
+    "name": "PGSU 7",
+    "kind": "platform",
+    "source": "OSM way/354237769"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54868,
+     44.52725
+    ]
+   },
+   "properties": {
+    "site_id": "X-P3",
+    "name": "PGSU 3",
+    "kind": "platform",
+    "source": "OSM way/354237846"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.54705,
+     44.53398
+    ]
+   },
+   "properties": {
+    "site_id": "X-P4",
+    "name": "PGSU-4",
+    "kind": "platform",
+    "source": "OSM way/985361806"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.35952,
+     44.60002
+    ]
+   },
+   "properties": {
+    "site_id": "X-P5",
+    "name": "PFSS-8",
+    "kind": "platform",
+    "source": "OSM way/1071846201"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.64534,
+     44.48107
+    ]
+   },
+   "properties": {
+    "site_id": "X-P6",
+    "name": "PFSS-U Fixed satelite platform",
+    "kind": "platform",
+    "source": "OSM way/1071846628"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      30.7844268,
+      45.6222173
+     ],
+     [
+      30.7664565,
+      45.5305949
+     ],
+     [
+      30.7484861,
+      45.4388231
+     ],
+     [
+      30.7305158,
+      45.3469017
+     ],
+     [
+      30.7125455,
+      45.2548308
+     ],
+     [
+      30.6945751,
+      45.1626104
+     ],
+     [
+      30.6766048,
+      45.0702405
+     ],
+     [
+      30.6586344,
+      44.9777211
+     ],
+     [
+      30.6406641,
+      44.8850521
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "shipping_lane",
+    "name": "",
+    "source": "OSM way/1110599052"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      30.6760018,
+      44.8816146
+     ],
+     [
+      30.6938646,
+      44.9737349
+     ],
+     [
+      30.7117274,
+      45.0657074
+     ],
+     [
+      30.7295902,
+      45.1575323
+     ],
+     [
+      30.747453,
+      45.2492093
+     ],
+     [
+      30.7653157,
+      45.3407387
+     ],
+     [
+      30.7831785,
+      45.4321203
+     ],
+     [
+      30.8010413,
+      45.5233542
+     ],
+     [
+      30.8189041,
+      45.6144404
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "shipping_lane",
+    "name": "",
+    "source": "OSM way/1110599053"
+   }
+  }
+ ]
+}
