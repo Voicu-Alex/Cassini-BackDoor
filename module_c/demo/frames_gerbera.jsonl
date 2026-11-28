@@ -1,0 +1,15 @@
+{"hex": "30A6B0625203F8057AFF465933365963652D428A4F0255", "received_utc": "2026-11-28T03:10:07.250000Z", "truth": {"kind": "gerbera", "dist_m": 605, "snr_db": -7.1}}
+{"hex": "30AA98625203F80571FD4358352F565E592D38883F0255", "received_utc": "2026-11-28T03:10:08.250000Z", "truth": {"kind": "gerbera", "dist_m": 580, "snr_db": -2.3}}
+{"hex": "30AE80625203F80563FD49592D32575F582B3E183F0255", "received_utc": "2026-11-28T03:10:09.250000Z", "truth": {"kind": "gerbera", "dist_m": 557, "snr_db": -1.3}}
+{"hex": "30B268625203F80556FD435B32355660582F468E4F0255", "received_utc": "2026-11-28T03:10:10.250000Z", "truth": {"kind": "gerbera", "dist_m": 537, "snr_db": -2.2}}
+{"hex": "30B650625203F8054FFF485C393A5760582B449A3F0255", "received_utc": "2026-11-28T03:10:11.250000Z", "truth": {"kind": "gerbera", "dist_m": 519, "snr_db": -0.7}}
+{"hex": "30BA38625203F80544FE4A5A31375861582C4E114F0255", "received_utc": "2026-11-28T03:10:12.250000Z", "truth": {"kind": "gerbera", "dist_m": 505, "snr_db": -0.8}}
+{"hex": "30BE20625203F8053CFE485C38385661581C450F4F0255", "received_utc": "2026-11-28T03:10:13.250000Z", "truth": {"kind": "gerbera", "dist_m": 494, "snr_db": -0.4}}
+{"hex": "30C208625203F8052AFC495B3A3359635F2E421A4F0255", "received_utc": "2026-11-28T03:10:14.250000Z", "truth": {"kind": "gerbera", "dist_m": 486, "snr_db": -3.0}}
+{"hex": "30D590625203F804EFFB475A34345863622D5F184F0255", "received_utc": "2026-11-28T03:10:19.250000Z", "truth": {"kind": "gerbera", "dist_m": 496, "snr_db": -4.3}}
+{"hex": "30D978625203F804E3FF475C37355760591B4E984F0255", "received_utc": "2026-11-28T03:10:20.250000Z", "truth": {"kind": "gerbera", "dist_m": 507, "snr_db": -0.8}}
+{"hex": "30DD60625203F804DCFE445C31375F59581B5D9B4F0255", "received_utc": "2026-11-28T03:10:21.250000Z", "truth": {"kind": "gerbera", "dist_m": 520, "snr_db": -0.9}}
+{"hex": "30E148625203F804D1FE455936345F57582B67833F0255", "received_utc": "2026-11-28T03:10:22.250000Z", "truth": {"kind": "gerbera", "dist_m": 536, "snr_db": -1.2}}
+{"hex": "30E530625203F804CBFE455937365F576F2F5C184F0255", "received_utc": "2026-11-28T03:10:23.250000Z", "truth": {"kind": "gerbera", "dist_m": 554, "snr_db": -6.3}}
+{"hex": "30ED00625203F804C3FE455935365E57591F5E0A4F0255", "received_utc": "2026-11-28T03:10:25.250000Z", "truth": {"kind": "gerbera", "dist_m": 595, "snr_db": -2.5}}
+{"hex": "30F0E8625203F804BCFE435836315F5D622F5D904F0255", "received_utc": "2026-11-28T03:10:26.250000Z", "truth": {"kind": "gerbera", "dist_m": 618, "snr_db": -6.4}}
