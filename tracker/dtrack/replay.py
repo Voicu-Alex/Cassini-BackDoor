@@ -308,7 +308,7 @@ def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start
     n_track = sum(m["msg_type"] == "track" for m in messages)
     return {
         "meta": {
-            "format": "dobrogea-shield-replay/1",
+            "format": "project-icarus-replay/1",
             "synthetic": True,
             "scenario": scenario,
             "note": ("Simulated flights over the real sites.geojson. "

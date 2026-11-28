@@ -267,7 +267,7 @@ Proposed by Omar (decision 0040). Waiting for the owner of Module E (open point 
 Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (open point 16). One JSON object holding a recorded incursion, so that the dashboard can be built and shown without a running backend. It defines no new message: `messages` holds [`detection`](#detection-hop-4) and [`track`](#track-hop-6) messages exactly as written below, and a live feed would send the same messages one at a time.
 | Field | Type | Meaning |
 |---|---|---|
-| `meta.format` | str | `dobrogea-shield-replay/1` |
+| `meta.format` | str | `project-icarus-replay/1` |
 | `meta.scenario` | str | `border`: two drones over the Danube at the highest-scored site (`replay.json`). `sea`: a wave from the sea, an armed drone at Portul Constanța, a second at Portul Midia two minutes later and a decoy off Agigea (`replay_sea.json`, decisions 0063, 0073) |
 | `meta.synthetic` | bool | `true` when the flights and what the nodes hear are simulated. The dashboard must say so on screen |
 | `meta.node_source` | str | `nodes_plan.geojson + sea_nodes.geojson`, `nodes_plan.geojson` (written with `--sea-nodes none`), or `made up` when the file was written without a node plan |

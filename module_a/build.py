@@ -55,7 +55,7 @@ def overpass(query, path):
         return json.loads(path.read_text(encoding="utf-8"))["elements"]
     for attempt in range(6):
         url = OVERPASS[attempt % 2]
-        r = requests.post(url, data={"data": query}, headers={"User-Agent": "dobrogea-shield-module-a/0.1"}, timeout=300)
+        r = requests.post(url, data={"data": query}, headers={"User-Agent": "project-icarus-module-a/0.1"}, timeout=300)
         if r.ok and r.text.lstrip().startswith("{"):
             path.write_text(r.text, encoding="utf-8")
             return r.json()["elements"]
