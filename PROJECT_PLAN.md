@@ -653,6 +653,40 @@ Run several models at once — constant velocity, coordinated turn, loiter — a
 - Simulator + evaluation notebook with the metrics above.
 - Visual: track + cone + threatened site on Omar's map.
 
+### 12.7 As built (first pass, 28 November)
+
+The tracker is the package `dtrack` in `tracker/` (decision 0056). How to run it is in `tracker/README.md`; its messages are in `docs/CONTRACTS.md`. Where it differs from §12.3 to §12.6:
+
+- **Measurements (step 2).** There is no "position from TDOA". A detection gives a bearing and an elevation, and the tracker works from those alone, with the travel time of sound in the measurement model (decision 0057). The angle conventions are assumed (decision 0058).
+- **Filter (steps 1 to 4).** A particle filter in which each particle flies straight or turns. The constant-velocity EKF is kept as the baseline, `--filter ekf` (decision 0057).
+- **Association and track life (step 5).** A Hungarian assignment per node, on scipy; neither `filterpy` nor `stonesoup`. A track starts from two detections of one node. It is published once two nodes have each heard it three times and its speed is flyable (gate 5 of §10.4). Two tracks become one when one explains the other (decision 0059).
+- **Threat estimation (step 6).** As planned, plus a destination for each sample, dog-legs, and the course made good for drones that weave. `threatened_sites` is ordered by the share of samples that fly to each site (decision 0060).
+- **Step 7,** the ML layer, was not attempted.
+- **Data (§12.4).** The simulator is `dtrack.sim`. It has two sensors: the one assumed before Module C existed, and Module C as measured through its own synthesiser, node DSP and service (decision 0061). Public flight-path reconstructions were not used.
+- **Judge (§12.5).** `python -m dtrack.evaluate` prints the four metrics; there is no notebook (decision 0056). `python -m dtrack.redteam` judges Module A's node plan with the tracker (decision 0062).
+- **Deliverables (§12.6).** The tracker and the simulator are built. The visual is a replay file for the dashboard (decision 0055), not a layer on Omar's map.
+
+Numbers so far. All are from simulated flights, and from the flights the values were tuned on (seeds 0 to 191 of the made-up five-site world). The held-out run has not been repeated since the last changes.
+
+| | Assumed sensor, 192 flights | Module C as measured, no false alarms, 96 flights |
+|---|---|---|
+| Heard drones that get a confirmed track | 165 of 178 | 85 of 87 |
+| Confirmation after the first detection, median | 42 s | 43 s |
+| Position error while heard, RMSE (median) | 234 m (102 m) | 657 m (259 m) |
+| Forecast error at 60 / 300 / 600 s, RMSE | 955 / 4,565 / 8,925 m | 1,881 / 7,617 / 14,643 m |
+| The same for a straight line (the baseline) | 1,025 / 5,393 / 10,230 m | 1,923 / 8,134 / 15,902 m |
+| 90 % region holds the truth at 60 / 300 / 600 s | 95 / 88 / 89 % | 87 / 82 / 82 % |
+| True target first in `threatened_sites` (straight line) | 70 % (60 %) | 63 % (57 %) |
+
+Against §12.5: the straight line is beaten at every horizon, by 7 % to 15 % with the assumed sensor and by 2 % to 8 % with Module C's. The 90 % cone is close to 90 % with the assumed sensor and too narrow with Module C's.
+
+Not met or not done:
+- Small multirotors are not tracked: Module C hears them within about 300 m, never from two nodes for long enough.
+- With Module C's false-alarm rate, false tracks are confirmed: 4 in 28 simulated hours with 73 nodes (decision 0059).
+- A quiet drone that one node hears at a time is not confirmed: the decoy in `tracker/out/module_c/`.
+- On Module A's node plan a drone is first heard two to three minutes before it hits. First run, 72 attacks on two sites: 95.8 % tracked at least 60 s before impact, median warning 142 s (decision 0062). The run over all 24 focus sites is not done.
+- Target naming on the real 229-site map has only that first run behind it: attacked site first 62 %, a site within 3 km first 84 %.
+
 ---
 
 ## 13. Module E — Fusion, alerting and dashboard

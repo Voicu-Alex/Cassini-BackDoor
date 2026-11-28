@@ -15,7 +15,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` built (first pass, 199 nodes in three layers, decisions 0050, 0053) |
 | B Edge node and Kinéis uplink | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | planned |
 | C2/C3 Acoustic ML (`module_c/`) | Flavius | `detection` | 23-byte frame, velocity feedback | built (v0: trained on synthetic and public recordings, `module_c/README.md`) |
-| D Tracker | Voicu | `track`, velocity feedback | `detection`, `sites.geojson`, `sar_vessel_scan.csv` | planned |
+| D Tracker (`tracker/`) | Voicu | `track`, velocity feedback, `replay.json` (proposed) | `detection`, `sites.geojson`; `sar_vessel_scan.csv` (not read yet, open point 13); `nodes_plan.geojson` (simulator and red team only) | built (first pass: run on simulated detections and on Module C's recorded ones, `tracker/README.md`, decisions 0056 to 0062) |
 | E Fusion, alerts, dashboard | not assigned (plan §22.4; the plan suggests Omar for the map UI and Voicu for the server) | alerts, dashboard, damage report | `track`, `sites.geojson`, C1 files | planned |
 
 ## Hops
@@ -31,6 +31,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | 7 | E → operators, MApN, STS, ISU, insurers | live map (H3 forecast, dark vessels, sites, tracks), alert cards, interference map, damage report (PDF, GeoJSON) | FastAPI with a Leaflet or Streamlit UI | recorded video of the scripted replay (plan §17) |
 | 8 | A → E | [`spillover.geojson`](#spillovergeojson-hop-8) (proposed, open point 14) | file in the repo: `module_a/out/spillover.geojson` | the committed file |
 | 9 | A → E | [`zones_of_interest.geojson`](#zones_of_interestgeojson-hop-9) (proposed, open point 15) | file in the repo: `module_a/out/zones_of_interest.geojson` | the committed file |
+| 10 | D → E | [`replay.json`](#replayjson-hop-10) (proposed, open point 16) | file written by `python -m dtrack.replay` in `tracker/`: `tracker/out/replay/replay.json` | the same file is the fallback of hops 4 and 6 for the dashboard |
 
 ## Conventions
 - Times are UTC, ISO-8601.
@@ -50,7 +51,7 @@ Only C1 reads any. All are optional and come from `Machine Learning/.env` (templ
 | `GDELT_SOURCE_LANG`, `GDELT_DOC_REQUEST_BUDGET`, `SEALAGOM_COASTAL_IDS`, `SH_CATALOG_URL` | C1 | Optional tuning. Defaults in `Machine Learning/src/config.py` |
 
 ## Entry points
-Run from `Machine Learning/` (C1). Module C2/C3 runs from the repo root (table below the C1 one). Modules B, D and E have none yet. Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `zones_of_interest.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_map.json`, then redraws `out/map.html` (decisions 0049, 0054). `python module_a/build.py --map-only` redraws the map alone, without the Monte Carlo.
+Run from `Machine Learning/` (C1). Module C2/C3 runs from the repo root (table below the C1 one). Modules B and E have none yet. Module D runs from `tracker/` (table below Module C's). Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `zones_of_interest.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_map.json`, then redraws `out/map.html` (decisions 0049, 0054). `python module_a/build.py --map-only` redraws the map alone, without the Monte Carlo.
 | Command | Does |
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
@@ -71,6 +72,17 @@ Module C2/C3, from the repo root (setup in `module_c/README.md`):
 | `python -I module_c/demo.py` | Replays a Gerbera-class decoy and a Shahed-class pass over node AC-03 (`module_c/demo/`, `module_c/out/`) |
 | `python -I module_c/build.py` | Trains and evaluates heads 1 and 2 from the recordings in `module_c/raw/` (download steps in `module_c/README.md`); writes `module_c/models/` and `module_c/out/eval/` |
 | `python -I module_c/selftest.py` | Codec, physics, node DSP, time rule, TDOA and service checks |
+
+Module D, from `tracker/` (setup in `tracker/README.md`). Until open point 1 is settled it reads and writes JSON lines, as Module C's service does (decision 0056):
+| Command | Does |
+|---|---|
+| `python -m dtrack.run --detections <detections.jsonl> [--tracks <tracks.jsonl>] [--feedback <feedback.jsonl>]` | `detection` lines in (hop 4); one `track` line per confirmed track every `--period` seconds out (hop 6; default 2 s; stdout without `--tracks`). `--feedback` writes the velocity feedback (hop 5), the file `module_c/service.py --feedback` reads. Also `--sites` (default `module_a/out/sites.geojson`, `none` to track without sites), `--coast`, `--filter pf\|ekf`, `--seed` |
+| `<detection lines> \| python -m dtrack.run --stdin` | The same on a live stream: the clock runs on from the newest detection |
+| `python -m dtrack.evaluate --seeds 0:192 [--world synthetic\|dobrogea] [--sensor assumed\|module_c] [--false-alarms <x>] [--json <file>]` | Simulated flights through the tracker; prints the metrics of plan §12.5 |
+| `python -m dtrack.redteam [--sites S-090,S-083] [--kind shahed\|decoy] [--false-alarms <x>] [--json <file>]` | Module A's red-team attacks on `nodes_plan.geojson`, judged by the tracker (decision 0062) |
+| `python -m dtrack.replay --out out/replay/replay.json` | Writes `replay.json` (hop 10) |
+| `python -m dtrack.figure [--replay <replay.json>] [--at <seconds>]` | Draws one instant of a replay file as a PNG |
+| `python -m pytest` | Tests; one of them checks the code against the examples in this file |
 
 The plan names two Module B deliverables that are not in the repo yet: the firmware `Cassini_Drone_Node.ino` and an updated `ABCL Converter.json` (§10.8).
 
@@ -245,6 +257,25 @@ Proposed by Omar (decision 0040). Waiting for the owner of Module E (open point 
 | `last_incident_utc` | str | Date (`YYYY-MM-DD`) of the latest of them |
 | `nearest_km` | float | Distance from the site centroid to the nearest of them |
 
+### `replay.json` (hop 10)
+Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (open point 16). One JSON object holding a recorded incursion, so that the dashboard can be built and shown without a running backend. It defines no new message: `messages` holds [`detection`](#detection-hop-4) and [`track`](#track-hop-6) messages exactly as written below, and a live feed would send the same messages one at a time.
+| Field | Type | Meaning |
+|---|---|---|
+| `meta.format` | str | `dobrogea-shield-replay/1` |
+| `meta.synthetic` | bool | `true` when the flights and what the nodes hear are simulated. The dashboard must say so on screen |
+| `meta.node_source` | str | `nodes_plan.geojson`, or `made up` when the file was written without a node plan |
+| `meta.sensor_range_m` | `{shahed, decoy, multirotor}` | Hearing range the simulator used per kind of drone. `shahed` is the plan's `acoustic_horizon_m`; the other two are simulator assumptions |
+| `meta.note`, `meta.generated_by`, `meta.seed` | str, str, int | How the file was made |
+| `meta.t_start`, `meta.t_end` | ISO UTC | Span of the recording |
+| `meta.demo_site` | str | `site_id` the armed drone flies at |
+| `meta.sites_in_tracker` | int | Number of sites the tracker was given (those within 40 km of the demo site) |
+| `meta.track_period_s` | number | Seconds between `track` messages of one track |
+| `meta.jammed_nodes` | str[] | Nodes whose detections carry `gnss_status.health = suspected_jamming` |
+| `meta.counts` | `{detection, track, nodes}` | Message and node counts |
+| `nodes[]` | `{node_id, lat, lon, alt_m, role?}` | Every node of the recording, including those that hear nothing: all nodes of [`nodes_plan.geojson`](#nodes_plangeojson-hop-1), with its `role` |
+| `truth[]` | `{label, kind, armed, target_site, path[]}` | The simulated flights. `kind` is `shahed`, `decoy` or `multirotor`; `path[]` is `{t_utc, lat, lon, alt_m}` every 5 s. Present only in a simulated recording |
+| `messages[]` | `detection` \| `track` | Sorted by `t_utc` |
+
 ### 23-byte frame (hop 3)
 Planned (firmware). Module C decodes it with the placeholders of decision 0031, all in `module_c/frame.py: SPEC`. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes. A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
 | Byte | Field | Encoding | Range |
@@ -323,29 +354,41 @@ Built (v0, `module_c/service.py`). JSON, one message per classified frame, non-d
 ```
 
 ### Velocity feedback (hop 5)
-Planned. JSON with `track_id`, `lat`, `lon`, `speed_mps`, `heading_deg`. C uses it to remove the Doppler shift from later frames of the same drone. The plan has no example.
+Built (first pass, `python -m dtrack.run --feedback`). JSON, one message per confirmed track that was heard in the last 10 s, each time the tracks are published. C uses it to remove the Doppler shift from later frames of the same drone.
+| Field | Type | Meaning |
+|---|---|---|
+| `track_id` | str | |
+| `lat`, `lon` | float | Where the drone is at `t_utc` |
+| `speed_mps` | float | Ground speed |
+| `heading_deg` | float | Course over the ground, clockwise from true north (assumed, open point 3) |
+| `t_utc` | ISO UTC, milliseconds | The time the position and the velocity are valid for. Added as Flavius proposed (open point 9, decisions 0035 and 0061) |
+
+```json
+{"track_id": "TRK-0003", "lat": 44.138061, "lon": 28.657425, "speed_mps": 47.8, "heading_deg": 172.2, "t_utc": "2026-11-29T03:17:11.000Z"}
+```
 
 ### `track` (hop 6)
-Planned. JSON, one message per track update.
+Built (first pass, `python -m dtrack.run`). JSON. One message per **confirmed** track every 2 s (`--period`). A track is published as long as it lives, also when it is no longer heard: it then moves on prediction alone, for up to 900 s after `last_heard_utc` (decision 0059). A track that is not confirmed is never published.
 | Field | Type | Meaning |
 |---|---|---|
 | `msg_type` | `"track"` | |
 | `track_id` | str | |
-| `t_utc` | ISO UTC | Time of the state |
-| `state` | `{lat, lon, alt_m, speed_mps, heading_deg}` | |
-| `cov_m` | 2 × 2 array | Position covariance (open point 10) |
+| `t_utc` | ISO UTC, milliseconds | Time of the state |
+| `state` | `{lat, lon, alt_m, speed_mps, heading_deg}` | `alt_m` in the height system of `node_pos.alt_m`. `heading_deg`: course over the ground, clockwise from true north (assumed, open point 3) |
+| `cov_m` | 2 × 2 array | Covariance of the horizontal position. Module D writes m², rows and columns in the order east, north (decision 0058, open point 10) |
 | `class` | DroneClass | |
-| `p_real` | float 0–1 | Probability that the threat is real; the first term of the risk score |
+| `p_real` | float 0–1 | Probability that the threat is real; the first term of the risk score. As built: `1 − Π(1 − c)` over the nodes that heard the track, at most 0.99 (decision 0059) |
 | `payload_status`, `payload_conf` | PayloadStatus, float 0–1 | |
-| `confirmations` | str[] | Nodes that confirmed the track |
+| `confirmations` | str[] | Nodes that confirmed the track: every node with a detection in it, sorted by `node_id` |
 | `prediction[]` | `{dt_s, lat, lon, radius90_m}` | Predicted position `dt_s` seconds ahead and the radius of its 90 % region. Horizons: 60, 300 and 600 s |
-| `threatened_sites[]` | `{site_id, p_reach_10min, eta_s, tier}` | Probability that the drone enters the site's ring within 10 minutes; median time to ring entry |
+| `threatened_sites[]` | `{site_id, p_target, p_reach_10min, eta_s, tier}` | `p_reach_10min`: probability that the drone enters the site's ring within 10 minutes. `eta_s`: median time to ring entry (0 inside the ring). `p_target` (added by Module D, open point 17): share of the forecast's possible futures that fly to this site. The list is ordered by `p_target`, largest first, and the site that was first stays first while its `p_target` is at least 0.7 of the largest. A site is listed when `p_reach_10min` ≥ 0.01 or `p_target` ≥ 0.05 (decision 0060) |
+| `last_heard_utc` | ISO UTC, milliseconds | Time of the last detection the track used (added by Module D, open point 17). When it is more than a few seconds before `t_utc`, the track is coasting on prediction |
 
 ```json
 {
   "msg_type": "track",
   "track_id": "TRK-0042",
-  "t_utc": "2026-11-28T03:14:20Z",
+  "t_utc": "2026-11-28T03:14:20.000Z",
   "state": {"lat": 45.10, "lon": 28.50, "alt_m": 150, "speed_mps": 48, "heading_deg": 150},
   "cov_m": [[400, 0], [0, 400]],
   "class": "drone_fixed_wing",
@@ -355,11 +398,13 @@ Planned. JSON, one message per track update.
   "confirmations": ["AC-03", "AC-05", "AC-07"],
   "prediction": [
     {"dt_s": 60, "lat": 45.07, "lon": 28.54, "radius90_m": 600},
-    {"dt_s": 300, "lat": 44.95, "lon": 28.70, "radius90_m": 3500}
+    {"dt_s": 300, "lat": 44.95, "lon": 28.70, "radius90_m": 3500},
+    {"dt_s": 600, "lat": 44.80, "lon": 28.89, "radius90_m": 7400}
   ],
   "threatened_sites": [
-    {"site_id": "S-017", "p_reach_10min": 0.41, "eta_s": 420, "tier": 1}
-  ]
+    {"site_id": "S-017", "p_target": 0.37, "p_reach_10min": 0.41, "eta_s": 420, "tier": 1}
+  ],
+  "last_heard_utc": "2026-11-28T03:14:19.000Z"
 }
 ```
 
@@ -371,7 +416,8 @@ Planned. Each rule below is what one module does with the data above. That is me
 | Noise gates 1 to 4: what makes a node send a frame, and what C rejects afterwards | B (gates 1–2), C (gates 3–4) | plan §10.4 (decision 0013) |
 | Noise gate 5: speed between nodes, and the ADS-B veto for known civil aircraft | D, with E | plan §10.4 |
 | Measurement noise that grows with degraded GNSS and low confidence | D | plan §12.3 |
-| Prediction cone, threatened site, probability of reaching it and ETA | D | plan §12.3 |
+| When a track starts, when it is published (two nodes, the speed gate), when two tracks are one drone | D | plan §12.7 (decision 0059) |
+| Prediction cone, threatened site, probability of reaching it and ETA | D | plan §12.3 and §12.7 (decision 0060) |
 | Confirmation of a track by several nodes, and the combined confidence | E | plan §13.1 |
 | Payload-weighted risk score | E | plan §13.1 (decision 0014) |
 | Alert levels: Watch, Warning, Alert | E | plan §13.1 |
@@ -380,18 +426,21 @@ Planned. Each rule below is what one module does with the data above. That is me
 Not defined anywhere yet. Each needs an answer from the people named, written into this file. Point 11 is about a rule, so its answer goes into plan §13.1.
 | # | Contract | What is missing | Who settles it |
 |---|---|---|---|
-| 1 | Hops 4, 5, 6 | Transport. The plan says "WebSocket/HTTP" and "internal pub/sub" but gives no host, port, route or topic | Voicu, Flavius |
-| 2 | `detection` | No field carries a position, although hop 4 is labelled "bearing/TDOA" and plan §12.3 expects a "position from TDOA" when 3 or more nodes hear the sound. Either C sends a solved position with its uncertainty, or D works from bearings only. See WEAKNESSES W2 and W3. A least-squares TDOA solver with covariance exists in `module_c/tdoa.py`, not wired | Flavius, Ciobo, Voicu |
-| 3 | `bearing_deg`, `heading_deg`, `doa_az_el` | Zero direction and sense of the angles (true north, clockwise?), and whether a bearing points from the node to the source | Ciobo, Voicu |
+| 1 | Hops 4, 5, 6 | Transport. The plan says "WebSocket/HTTP" and "internal pub/sub" but gives no host, port, route or topic. Meanwhile Module C and Module D exchange JSON lines through files or a pipe (`module_c/service.py`, `python -m dtrack.run`; decision 0056) | Voicu, Flavius |
+| 2 | `detection` | No field carries a position, although hop 4 is labelled "bearing/TDOA" and plan §12.3 expects a "position from TDOA" when 3 or more nodes hear the sound. Either C sends a solved position with its uncertainty, or D works from bearings only. See WEAKNESSES W2 and W3. A least-squares TDOA solver with covariance exists in `module_c/tdoa.py`, not wired. Module D as built works from the bearing and the elevation only (decision 0057); a solved position can be added as a second kind of measurement | Flavius, Ciobo, Voicu |
+| 3 | `bearing_deg`, `heading_deg`, `doa_az_el` | Zero direction and sense of the angles (true north, clockwise?), and whether a bearing points from the node to the source. Module D assumes: clockwise from true north, from the node to the source, elevation above the horizontal, `heading_deg` the course over the ground (decision 0058). Module C's synthesiser and demo use the same; nothing confirms it for the array | Ciobo, Voicu |
 | 4 | Frame → `detection.t_utc` | The frame has only `toa_ms_offset`, which wraps after 65.535 s and has no stated reference instant. `t_utc` needs an absolute time, and the Kinéis delivery time cannot supply it: WEAKNESSES W1 puts the gaps between passes at 5 to 15+ minutes. Flavius's proposal (decision 0031, used by Module C meanwhile): the offset is UTC milliseconds modulo 65,536, and C takes the latest matching instant before reception, which works for deliveries under 65.5 s only. Waiting for Ciobo | Ciobo, Flavius |
 | 5 | `detection` | `node_pos`, `time_source`, `gnss_status.fix`, `.sbas_egnos` and `.galileo_sats` are not in the frame. They need a source, such as a node registry (`nodes_plan.geojson` goes only from A to B today), or must become optional. Module C reads a placeholder registry, `module_c/nodes.json` (decision 0031); a node missing from it gets `hpe_m` 1000 and null GNSS details (decision 0035) | Ciobo, Flavius, Omar |
 | 6 | 23-byte frame | Byte order of the three uint16 fields. Bit order inside bytes 0, 17, 18–19, 20 and 22. The 2-bit codes of `osnma_status`, `gnss_health` and FrameMode. Scale and unit of `band_energy`, `bw_and_crest`, `spl_and_sigma` and `imu_vibration`. Reference level of `harmonics_db`. Which harmonic `f0` is: Flavius proposes the lowest fundamental of the comb (decision 0035), so H1..H4 are the same engine orders on every frame. Module C's decoder assumes the values listed in decisions 0031 and 0035 until Ciobo answers | Ciobo |
 | 7 | `node_id`, `tdoa_ref` | A 4-bit and a 6-bit number in the frame, strings (`AC-03`, `evt-000123`) in `detection`. The mapping is not written. Module C maps n to `AC-nn` and `evt-nnnnnn` meanwhile (decision 0031). `nodes_plan.geojson` now has 199 nodes (decision 0053): 4 bits address 16, and 199 need at least 8 | Ciobo, Flavius |
 | 8 | Feature vector for C2/C3 | Plan §10.3 says 17 statistics, §11.3 says a 19-dimensional vector. Neither lists them or their order. Flavius's proposal (decision 0034): the 19 are the physical measurements in the frame, and C derives its own features from them, so the frame is the only thing to agree. Waiting for Ciobo | Flavius, Ciobo |
-| 9 | Velocity feedback | No timestamp, no altitude or vertical speed, and no link to the node or detection it should correct. Flavius's proposal (decision 0035): add `t_utc`; Module C already uses it when present (latest message per track at most 10 s before the detection) | Voicu, Flavius |
-| 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north | Voicu |
+| 9 | Velocity feedback | No altitude or vertical speed, and no link to the node or detection it should correct. `t_utc` is now sent by Module D, as Flavius proposed (decisions 0035, 0061); Module C uses the latest message per track at most 10 s before the detection | Voicu, Flavius |
+| 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north. Module D writes exactly that (decision 0058) | Voicu |
 | 11 | Risk and alert rules (plan §13.1) | The plan gives no value for `tier_weight(site)`, for `W(payload)` when the status is `unknown`, for the length of the confirmation window, or for the size of the GNSS penalty | owner of Module E |
 | 12 | `nodes_plan.geojson` | Settled: the geometry is `Point` (decision 0048). (The list of `category` values is settled too: `SiteCategory`, decision 0021) | Omar |
 | 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold three unmatched objects, all at the Constanța anchorage, which is a control area | Voicu, Flavius |
 | 14 | `spillover.geojson` (hop 8) | Proposed by Module A (decision 0024). Does Module E show it, does ISU get it as a separate layer or alert, and are these fields enough? | owner of Module E, Omar |
 | 15 | `zones_of_interest.geojson` (hop 9) | Proposed by Module A (decision 0040). Does Module E use the flag, for example to lower the confirmation bar at flagged sites? Are the 30-day window and 15 km radius right for it? | owner of Module E, Omar |
+| 16 | `replay.json` (hop 10) and the dashboard stack (hop 7) | Proposed by Module D (decision 0055): a React front end built with Lovable in its own repository, fed by `replay.json` or by a WebSocket that sends the same messages. Hop 7 says "FastAPI with a Leaflet or Streamlit UI". Is this the dashboard, who owns it, and are these fields enough? The WebSocket address stays under open point 1 | Omar, Voicu, owner of Module E |
+| 17 | `track.threatened_sites`, `track.last_heard_utc` | Added by Module D (decision 0060): `p_target`, the order of the list, and `last_heard_utc`. Does Module E alert on the first site of the list, on `p_reach_10min`, or on both? How does it show a track that is coasting, which Module D keeps publishing for up to 900 s? | the owner of Module E, Voicu |
+| 18 | `detection.t_utc` | Module C stamps the start of the one-second window, and the direction in the same message is that of the sound that arrived about 0.5 s later (decision 0061). Which instant is `t_utc`? Module D uses it as written; at 47 m/s the difference is about 25 m | Flavius, Voicu |

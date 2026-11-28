@@ -1,0 +1,262 @@
+"""A scripted incursion, written as one file the dashboard can play back.
+
+    python -m dtrack.replay --out out/replay/replay.json
+
+Two simulated drones cross the Danube border towards the highest-scored site in
+`sites.geojson`: an armed Shahed-class drone that flies at the site, and a decoy that
+passes through. Simulated nodes hear them, the tracker follows them, and every
+`detection` (hop 4) and `track` (hop 6) message is written in time order.
+
+What is real and what is not:
+
+- The sites are Module A's `sites.geojson`.
+- The nodes are Module A's `nodes_plan.geojson`, all of them, and the Shahed-class
+  hearing range is the plan's `acoustic_horizon_m`. Without that file (`--nodes none`)
+  a made-up layout is used: rings around the demo site and two rows along the border.
+- The flights, the sensor model and the jamming episode are simulated (dtrack/sim).
+- The `track` messages are the tracker's real output on those detections. Nothing in
+  them is edited afterwards.
+"""
+from __future__ import annotations
+
+import argparse
+import dataclasses
+import json
+import os
+
+import numpy as np
+
+from . import geo
+from .contracts import format_time, parse_time, validate_track
+from .sim.sensing import SensorModel, detect
+from .sim.targets import KMH, fly_route
+from .sim.world import NODE_ALT_M, Node, World
+from .sites import load_sites
+from .tracker import Tracker
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_SITES = os.path.normpath(os.path.join(HERE, "..", "..", "module_a", "out", "sites.geojson"))
+DEFAULT_NODES = os.path.normpath(os.path.join(HERE, "..", "..", "module_a", "out", "nodes_plan.geojson"))
+
+# The Romania-Ukraine border along the Danube and the Chilia arm, (lat, lon), west to east.
+# Copied from BORDER in module_a/build.py: hand-traced, about 1 km accurate.
+BORDER = [(45.47, 28.21), (45.44, 28.30), (45.30, 28.43), (45.24, 28.62), (45.22, 28.72), (45.33, 28.85),
+          (45.42, 29.29), (45.40, 29.59), (45.43, 29.73)]
+
+
+def _border_plane() -> np.ndarray:
+    east, north = geo.to_plane(np.array([p[0] for p in BORDER]), np.array([p[1] for p in BORDER]))
+    return np.column_stack([east, north])
+
+
+def inside_romania_m(point) -> float:
+    """Distance from the border line in metres, positive on the Romanian side."""
+    line = _border_plane()
+    best, signed = np.inf, 0.0
+    for a, b in zip(line[:-1], line[1:]):
+        seg = b - a
+        length = float(np.hypot(seg[0], seg[1]))
+        unit = seg / length
+        w = np.asarray(point, dtype=float) - a
+        along = float(np.clip(w @ unit, 0.0, length))
+        off = w - along * unit
+        dist = float(np.hypot(off[0], off[1]))
+        if dist < best:
+            best = dist
+            signed = dist if float(w @ np.array([unit[1], -unit[0]])) >= 0.0 else -dist
+    return signed
+
+
+def _border_rows(centre, reach_m: float, spacing_m: float, inside_m: tuple) -> list:
+    """Points along the border within `reach_m` of `centre`, moved `inside_m` into Romania."""
+    line = _border_plane()
+    points = []
+    for row, depth in enumerate(inside_m):
+        carry = 0.5 * spacing_m * (row % 2)
+        for a, b in zip(line[:-1], line[1:]):
+            seg = b - a
+            length = float(np.hypot(seg[0], seg[1]))
+            unit = seg / length
+            normal = np.array([unit[1], -unit[0]])       # right of west-to-east travel: the Romanian bank
+            s = carry
+            while s < length:
+                p = a + s * unit + depth * normal
+                if np.hypot(p[0] - centre[0], p[1] - centre[1]) <= reach_m and inside_romania_m(p) >= 0.9 * depth:
+                    points.append((float(p[0]), float(p[1])))
+                s += spacing_m
+            carry = s - length
+    return points
+
+
+def load_node_plan(path: str) -> tuple:
+    """Nodes of `nodes_plan.geojson` (hop 1), their roles, and the plan's hearing range."""
+    with open(path, encoding="utf-8") as handle:
+        doc = json.load(handle)
+    nodes, roles, horizons = [], {}, []
+    for feature in doc["features"]:
+        p = feature["properties"]
+        east, north = geo.to_plane(p["lat"], p["lon"])
+        nodes.append(Node(node_id=str(p["node_id"]), east=float(east), north=float(north),
+                          alt_m=float(p["alt_m"]), lat=float(p["lat"]), lon=float(p["lon"]),
+                          gamma=float(np.radians(geo.convergence_deg(p["lat"], p["lon"])))))
+        roles[str(p["node_id"])] = str(p.get("role", ""))
+        horizons.append(float(p["acoustic_horizon_m"]))
+    return nodes, roles, float(np.median(horizons))
+
+
+def build_world(sites: list, demo_site, around_m: float = 40000.0, nodes: list | None = None) -> World:
+    """The demo site with its neighbours and the nodes.
+
+    With no node plan: two rings of nodes around the demo site and two rows on the border;
+    a ring point is kept only if it lies at least 1 km inside Romania."""
+    centre = (demo_site.east, demo_site.north)
+    near = [s for s in sites if np.hypot(s.east - centre[0], s.north - centre[1]) <= around_m]
+    if nodes is not None:
+        return World(sites=near, nodes=list(nodes), origin=centre)
+    points = _border_rows(centre, reach_m=24000.0, spacing_m=3000.0, inside_m=(1500.0, 3000.0))
+    for radius, count in ((demo_site.ring_m + 1000.0, 8), (demo_site.ring_m + 6000.0, 14)):
+        for k in range(count):
+            a = 2.0 * np.pi * (k + 0.5) / count
+            p = (centre[0] + radius * np.sin(a), centre[1] + radius * np.cos(a))
+            if inside_romania_m(p) >= 1000.0:
+                points.append(p)
+    nodes = []
+    for i, (east, north) in enumerate(points, start=1):
+        lat, lon = geo.to_wgs(east, north)
+        nodes.append(Node(node_id=f"AC-{i:02d}", east=east, north=north, alt_m=NODE_ALT_M, lat=float(lat),
+                          lon=float(lon), gamma=float(np.radians(geo.convergence_deg(lat, lon)))))
+    return World(sites=near, nodes=nodes, origin=centre)
+
+
+def scripted_flights(world: World, demo_site, rng: np.random.Generator) -> list:
+    """An armed drone that flies at the demo site, and a decoy that passes west of it."""
+    e0, n0 = world.origin
+    armed = fly_route(
+        start=(e0 + 9000.0, n0 + 32000.0),
+        waypoints=[(e0 + 4000.0, n0 + 16500.0), (e0, n0)],
+        speed=165.0 * KMH, alt=300.0, t0=30.0, rng=rng, kind="shahed", cls="drone_fixed_wing", armed=True,
+        target_site=demo_site.site_id, zigzag=(np.radians(15.0), 60.0, 0.0), dive=True)
+    armed.label = "armed Shahed-class, flies at the demo site"
+    decoy = fly_route(
+        start=(e0 - 8000.0, n0 + 24000.0),
+        waypoints=[(e0 - 6500.0, n0 + 9000.0), (e0 - 7500.0, n0 - 14000.0)],
+        speed=155.0 * KMH, alt=450.0, t0=0.0, rng=rng, kind="decoy", cls="drone_fixed_wing", armed=False,
+        target_site=None)
+    decoy.label = "decoy, passes 7 km west of the demo site"
+    return [armed, decoy]
+
+
+def jam(dets: list, node_ids: set) -> list:
+    """Mark the detections of some nodes as heard under suspected jamming."""
+    out = []
+    for d in dets:
+        if d.node_id in node_ids:
+            d = dataclasses.replace(d, health="suspected_jamming", time_source="free_running",
+                                    gnss={"fix": "none", "sbas_egnos": False, "galileo_sats": 0,
+                                          "osnma": "not_available"})
+        out.append(d)
+    return out
+
+
+def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start_utc: str,
+          nodes_path: str | None = None) -> dict:
+    sites = load_sites(sites_path)
+    demo_site = (next(s for s in sites if s.site_id == site_id) if site_id
+                 else max(sites, key=lambda s: s.score))
+    sensor = SensorModel()
+    plan_nodes, roles = None, {}
+    if nodes_path:
+        plan_nodes, roles, horizon = load_node_plan(nodes_path)
+        sensor.range_m["shahed"] = horizon
+    world = build_world(sites, demo_site, nodes=plan_nodes)
+    rng = np.random.default_rng(seed)
+    flights = scripted_flights(world, demo_site, rng)
+    epoch = parse_time(start_utc)
+    t_end = flights[0].t_end + 10.0          # the replay stops 10 s after the armed drone reaches the site
+    dets = detect(world, flights, sensor, rng, t_start=0.0, t_end=t_end, epoch=epoch)
+
+    # the three westernmost nodes that hear anything report suspected jamming throughout
+    east_of = {n.node_id: n.east for n in world.nodes}
+    west = set(sorted({d.node_id for d in dets}, key=east_of.get)[:3])
+    dets = jam(dets, west)
+
+    tracker = Tracker(world.sites, seed=seed)
+    by_second: dict = {}
+    for d in dets:
+        by_second.setdefault(int(d.t - epoch), []).append(d)
+    messages = []
+    next_emit = 0.0
+    for second in range(int(t_end) + 1):
+        batch = by_second.get(second, [])
+        if batch:
+            tracker.process(batch)
+            messages += [d.to_dict() for d in batch]
+        if second >= next_emit:
+            next_emit = second + every_s
+            for msg in tracker.messages(epoch + second + 1.0):
+                validate_track(msg)
+                messages.append(msg)
+    messages.sort(key=lambda m: parse_time(m["t_utc"]))
+
+    truth = []
+    for f in flights:
+        keep = np.flatnonzero(f.t <= t_end)[::10]         # one point every 5 s
+        lat, lon = geo.to_wgs(f.pos[keep, 0], f.pos[keep, 1])
+        truth.append({"label": f.label, "kind": f.kind, "armed": f.armed, "target_site": f.target_site,
+                      "path": [{"t_utc": format_time(epoch + float(f.t[k]), "milliseconds"),
+                                "lat": round(float(la), 6), "lon": round(float(lo), 6),
+                                "alt_m": round(float(f.pos[k, 2]), 0)}
+                               for k, la, lo in zip(keep, lat, lon)]})
+    n_track = sum(m["msg_type"] == "track" for m in messages)
+    return {
+        "meta": {
+            "format": "dobrogea-shield-replay/1",
+            "synthetic": True,
+            "note": ("Simulated flights over the real sites.geojson. "
+                     + ("The nodes are Module A's nodes_plan.geojson; what they hear is simulated. "
+                        if plan_nodes is not None else "The node layout is made up, not a node plan. ")
+                     + "The track messages are the tracker's output."),
+            "node_source": "nodes_plan.geojson" if plan_nodes is not None else "made up",
+            "sensor_range_m": {k: float(v) for k, v in sensor.range_m.items()},
+            "generated_by": "tracker/dtrack/replay.py",
+            "seed": seed,
+            "t_start": format_time(epoch, "milliseconds"),
+            "t_end": format_time(epoch + t_end, "milliseconds"),
+            "demo_site": demo_site.site_id,
+            "sites_in_tracker": len(world.sites),
+            "track_period_s": every_s,
+            "jammed_nodes": sorted(west),
+            "counts": {"detection": len(messages) - n_track, "track": n_track, "nodes": len(world.nodes)},
+        },
+        "nodes": [{"node_id": n.node_id, "lat": round(n.lat, 6), "lon": round(n.lon, 6), "alt_m": n.alt_m,
+                   **({"role": roles[n.node_id]} if roles.get(n.node_id) else {})}
+                  for n in world.nodes],
+        "truth": truth,
+        "messages": messages,
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--sites", default=DEFAULT_SITES, help="sites.geojson from Module A")
+    ap.add_argument("--site", default=None, help="site_id the armed drone flies at (default: highest score)")
+    ap.add_argument("--nodes", default=DEFAULT_NODES,
+                    help="nodes_plan.geojson from Module A, or 'none' for a made-up layout")
+    ap.add_argument("--seed", type=int, default=7)
+    ap.add_argument("--every", type=float, default=2.0, help="seconds between track messages")
+    ap.add_argument("--start", default="2026-11-29T03:10:00Z", help="UTC time of the first simulated second")
+    ap.add_argument("--out", default=os.path.join("out", "replay", "replay.json"))
+    args = ap.parse_args()
+    doc = build(args.sites, args.site, args.seed, args.every, args.start,
+                None if args.nodes == "none" else args.nodes)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as handle:
+        json.dump(doc, handle, ensure_ascii=False, separators=(",", ":"))
+    meta = doc["meta"]
+    print(f"{args.out}: {os.path.getsize(args.out) / 1e6:.2f} MB, demo site {meta['demo_site']}, "
+          f"{meta['counts']['nodes']} nodes, {meta['counts']['detection']} detections, "
+          f"{meta['counts']['track']} track messages, {meta['t_start']} to {meta['t_end']}")
+
+
+if __name__ == "__main__":
+    main()

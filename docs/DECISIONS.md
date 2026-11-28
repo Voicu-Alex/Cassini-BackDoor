@@ -60,3 +60,11 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0052](decisions/0052-measured-sensor-model.md) | 2026-11-28 | omar + omar-claude | Node reach comes from a detection curve measured with Module C's node DSP (Shahed ≥ 50 % of seconds to 2.4 km), not a 2 km disc
 - [0053](decisions/0053-red-team-confirmation-plan.md) | 2026-11-28 | omar + omar-claude | The plan is judged by a red team and confirmation needs 2 nodes: 199 nodes, 23 of 24 focus sites pass on land
 - [0054](decisions/0054-one-module-a-map.md) | 2026-11-28 | omar + omar-claude | One Module A map: build.py draws sites, risk context and sensors into map.html; nodes_preview.html dropped; one colour per meaning
+- [0055](decisions/0055-dashboard-lovable-and-replay-file.md) | 2026-11-28 | voicu + voicu-claude | Dashboard front end built with Lovable, fed by a replay file from Module D (proposed)
+- [0056](decisions/0056-tracker-package-and-tooling.md) | 2026-11-28 | voicu + voicu-claude | Module D is the package `dtrack` in `tracker/`, on numpy and scipy; JSON lines in and out until the transport is settled
+- [0057](decisions/0057-directions-only-sound-delay-particle-filter.md) | 2026-11-28 | voicu + voicu-claude | The tracker works from directions only, models the travel time of sound, and uses a particle filter
+- [0058](decisions/0058-angle-and-covariance-conventions-assumed.md) | 2026-11-28 | voicu + voicu-claude | Compass angles and a covariance in m² assumed until open points 3 and 10 are settled (proposed)
+- [0059](decisions/0059-track-start-confirmation-identity.md) | 2026-11-28 | voicu + voicu-claude | When a track starts, when it is published, when two tracks are one drone, and when a track ends
+- [0060](decisions/0060-forecast-and-threatened-sites.md) | 2026-11-28 | voicu + voicu-claude | The forecast flies possible futures toward the sites; `threatened_sites` ordered by `p_target`; `last_heard_utc` (fields proposed)
+- [0061](decisions/0061-module-c-as-measured.md) | 2026-11-28 | voicu + voicu-claude | Module C's detections measured through its own synthesiser and service; second sensor profile in the simulator; tracker adapted
+- [0062](decisions/0062-red-team-with-the-tracker.md) | 2026-11-28 | voicu + voicu-claude | Module A's node plan is also judged with the tracker (`dtrack.redteam`)
