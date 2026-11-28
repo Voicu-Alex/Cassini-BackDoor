@@ -2,7 +2,7 @@
 
 - Date: 2026-11-28
 - Who: flavius
-- Status: accepted
+- Status: accepted, extended by 0029
 - Supersedes: —
 - Affects: CONTRACTS (`sar_vessel_scan.csv`, `sar_scan_tiles.csv`), Modules D and E
 - Source: `Machine Learning/src/cv/detect.py`, `docs/TECHNICAL.md` §3 and §4 (commits 44895a9 to 338d0fa)

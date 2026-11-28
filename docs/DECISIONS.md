@@ -33,3 +33,5 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0025](decisions/0025-module-a-tooling.md) | 2026-11-28 | omar + omar-claude | Module A tooling: one script, its own venv, no GDAL stack
 - [0026](decisions/0026-map-basemap-tiles.md) | 2026-11-28 | omar + omar-claude | The Module A map uses CARTO light and Esri imagery tiles, not OSM's tile servers
 - [0027](decisions/0027-map-basemap-esri-gray.md) | 2026-11-28 | omar + omar-claude | The light basemap is Esri World Light Gray, because CARTO needs an API key
+- [0028](decisions/0028-vessel-detector-retrained-per-pass.md) | 2026-11-28 | flavius + flavius-claude | The vessel detector is retrained on chips cut from the right Sentinel-1 pass, on one GPU
+- [0029](decisions/0029-scan-objects-and-score-threshold.md) | 2026-11-28 | flavius + flavius-claude | The dark-vessel scan links detections into objects across passes, flags objects that never move, and keeps scores of 0.35 and above

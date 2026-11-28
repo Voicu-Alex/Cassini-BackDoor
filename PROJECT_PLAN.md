@@ -163,8 +163,8 @@ Operators (subscription per site), the state (MApN / STS pilot), EU funds (Black
  ┌──────────────────────────────────────────────────────────────────────────────┐
  │ LAYER 1 — MACRO SPACE INTELLIGENCE (Copernicus + YOLO11 + H3 Forecaster)     │
  │ • Sentinel-1 SAR + Sentinel-2 SCL + GFW AIS → YOLO11s Dark-Vessel Detector   │
- │   (mAP50=0.88, 96.6% recall, 0% FP) + C-Band Radar RFI Blind-Spot Map        │
- │ • GDELT + GPSJam + NAVAREA → H3 LightGBM Next-Week Jamming & Threat Forecast │
+ │   (mAP50=0.94, 100% chip recall, 0% FP) + C-Band Radar RFI Blind-Spot Map    │
+ │ • GDELT + GPSJam + NAVAREA → H3 GBDT Next-Week Jamming & Threat Forecast     │
  └──────────────────────────────────────┬───────────────────────────────────────┘
                                         │ next_week_watchlist.csv, sar_vessel_scan.csv,
                                         │ Copernicus Sentinel-2/CLMS/DEM + OSM
@@ -489,7 +489,7 @@ Each pair gives a hyperbola; intersect them (least squares, e.g. Gauss–Newton 
 
 Combine **Macro Spaceborne Computer Vision & Forecasting (`Machine Learning/`)** with **Tactical Post-Satellite Acoustic ML** in one unified ML engine:
 1. **C1 — Spaceborne Ultralytics YOLO11s Sentinel-1 SAR Dark-Vessel Detector & H3 Forecaster (Already Implemented in [`Machine Learning/`](./Machine%20Learning)):**
-   - Detect ships in Copernicus Sentinel-1 radar imagery (`models/blacksea_vessel_yolo11s.onnx`), cross-check AIS to flag **AIS-dark vessels** (`mAP@50 = 0.88`, `96.6%` chip recall, `0%` empty-sea false alarms), map **C-band Radar RFI blind spots** (`sea_vv_median > -5 dB`), and forecast **next-week GNSS jamming spikes & incident hotspots** (`LightGBM` on 368 H3 hexagons, `41.9%` precision@20 — flagging **#2 Neptun Deep** and **#4 off Sfântu Gheorghe / Danube Delta**).
+   - Detect ships in Copernicus Sentinel-1 radar imagery (`models/blacksea_vessel_yolo11s.onnx`), cross-check AIS to flag **AIS-dark vessels** (`mAP@50 = 0.94`, `100%` chip recall, `0%` empty-sea false alarms; decision 0028), map **C-band Radar RFI blind spots** (`sea_vv_median > -5 dB`), and forecast **next-week GNSS jamming spikes & incident hotspots** (gradient boosting, scikit-learn HGB, on 368 H3 hexagons, `41.9%` precision@20 — flagging **#2 Neptun Deep** and **#4 off Sfântu Gheorghe / Danube Delta**).
    - Feeds `next_week_watchlist.csv` and `sar_vessel_scan.csv` directly into Omar's Module A (`Criterion C5` & sensor placement) and Voicu's Module D (offshore dark-ship launch priors).
 2. **C2 — Post-Satellite Acoustic ML: Drone Type Classifier:**
    - Unpack the 23-byte acoustic and environmental packet sent by Ciobo's hardware nodes via Kinéis satellites and classify: `drone_fixed_wing` (Shahed/Geran), `drone_multirotor` (FPV/quadcopter), `aircraft_helicopter`, `vehicle_road`, or `background_wind`.
@@ -499,7 +499,7 @@ Combine **Macro Spaceborne Computer Vision & Forecasting (`Machine Learning/`)**
 ### 11.2 How the Spaceborne YOLO11s Model Works (`Machine Learning/src/cv/`)
 
 - **Pseudo-RGB SAR Input (`_to_uint8` in `build_dataset.py`):** Maps Sentinel-1 IW GRD dual-polarization radar backscatter (10 m/px, 256×256 px chips upsampled to `imgsz=512`) into 3 channels: `R = VV dB [-25, 0]`, `G = VH dB [-32, -5]`, `B = VV - VH dB [0, 15]`, with land blanked out by a dilated (+30 m) **Sentinel-2 SCL water mask**.
-- **Training & ONNX Deployment (`kaggle_train_vessel_detector.ipynb` & `detect.py`):** Trained on 621 chips (825 GFW+CFAR-labeled vessels) with HSV augmentation disabled (`hsv_h=0, hsv_s=0` to preserve physical radar polarization ratios) and $180^\circ$ rotation/flips enabled. Runs via ONNX Runtime (`YoloOnnx`) over $1024 \times 1024\text{ px}$ ($10.24\text{ km}$) Sentinel-1 passes, matching detections against GFW 4Wings hourly AIS ($\pm 1\text{ h}$, $\pm 0.015^\circ$).
+- **Training & ONNX Deployment (`kaggle_train_vessel_detector.ipynb` & `detect.py`):** Trained on 672 chips (923 GFW+CFAR-labeled vessels, each chip cut from the Sentinel-1 pass that saw the vessel: decision 0028) with HSV augmentation disabled (`hsv_h=0, hsv_s=0` to preserve physical radar polarization ratios) and $180^\circ$ rotation/flips enabled. Runs via ONNX Runtime (`YoloOnnx`) over $1024 \times 1024\text{ px}$ ($10.24\text{ km}$) Sentinel-1 passes, matching detections against GFW 4Wings hourly AIS ($\pm 1\text{ h}$, $\pm 0.015^\circ$). Detections score $\ge 0.35$; detections of the same object on different passes share an `object_id`, and objects that never move (moored ships or piers/booms) are flagged `persistent` (decision 0029).
 - **Why Space YOLO11 + Kinéis Acoustic Nodes Need Each Other:** As proven in `Machine Learning/docs/TECHNICAL.md`, military transmitters blind Sentinel-1 C-band radar (`rfi_suspected`) and jam aircraft GPS (`GPSJam`), and 10 m radar pixels cannot see small flying drones. The Space YOLO11 + H3 Forecaster identifies **where dark vessels hide and where satellites are blinded**, which is **where we deploy Ciobo's Kinéis acoustic nodes**.
 
 ### 11.3 Physics & Fourier Features Used by Flavius's Acoustic Payload ML Model
@@ -544,14 +544,14 @@ Flavius's ML service unpacks the 23-byte Kinéis satellite frame into a **19-dim
 ### 11.6 Outside judge for Module C (Flavius)
 
 - **C1 — Spaceborne YOLO11 Sentinel-1 SAR & H3 Forecaster (`Machine Learning/`):**
-  - **YOLO11s Vessel Detector (Verified on 141 held-out test chips / 217 vessels):** `mAP@50 = 0.88`, `mAP@50-95 = 0.51`, **`96.6%` vessel chip recall** (`96.2%` on AIS-dark vessels), **`0%` false alarms on empty sea**.
-  - **LightGBM GNSS Jamming Spike Forecaster (Verified on 8 held-out test weeks):** **`41.9%` precision@20** (vs. `14%` chance and `33.1%` best simple rule).
+  - **YOLO11s Vessel Detector (Verified on 155 held-out test chips / 248 vessels):** `mAP@50 = 0.94`, `mAP@50-95 = 0.64`, box precision / recall `0.917 / 0.931` (local ONNX check), **`100%` vessel chip recall** (`100%` on AIS-dark vessels), **`0%` false alarms on empty sea** (decision 0028).
+  - **Gradient-Boosted GNSS Jamming Spike Forecaster (scikit-learn HGB; verified on 8 held-out test weeks):** **`41.9%` precision@20** (vs. `14%` chance and `33.1%` best simple rule).
 - **C2 — Acoustic ML Head 1 (Drone Type Classifier):** Precision, Recall, and $F_1$-score on held-out recordings never seen in training + **False alarms per hour** on $\ge 1\text{ hour}$ of coastal wind/traffic/wave background audio. Target: **Drone recall $\ge 0.90$, $< 1$ false alarm per node per day** projected.
 - **C3 — Acoustic ML Head 2 (Payload / Warhead & Decoy Classifier) & 23-Byte Compression Fidelity:** Accuracy, ROC-AUC, and confusion matrix separating **`armed_or_loaded` (explosive payload / Shahed-136)** from **`unloaded_or_decoy` (empty quadcopter / Gerbera decoy)** across varying SNR ($0\text{ to }20\text{ dB}$) and approach speeds (testing Doppler invariance), plus 23-byte Kinéis feature vector vs. uncompressed 16 kHz audio ablation (`< 3%` accuracy drop).
 
 ### 11.7 Deliverables (Flavius)
 
-- **Space Intelligence Package (`Machine Learning/`):** Trained `blacksea_vessel_yolo11s.onnx` detector, `sar_vessel_scan.csv` dark-ship detections, `s1_rfi_map.png` radar-jamming map, and `next_week_watchlist.csv` H3 forecast.
+- **Space Intelligence Package (`Machine Learning/`):** Trained `blacksea_vessel_yolo11s.onnx` detector, `sar_vessel_scan.csv` dark-ship detections, `docs/img/rfi_frequency_map.png` radar-jamming map, and `next_week_watchlist.csv` H3 forecast.
 - **Tactical Post-Satellite Acoustic ML Package:** Trained Dual-Head Acoustic ML model (Drone Type + Payload/Warhead Analyzer) consuming Ciobo's unpacked 23-byte Kinéis satellite data.
 - Live inference pipeline emitting `§14.1` Detection JSON messages (including `extra.payload_assessment`) to Voicu's tracker (Module D), plus evaluation charts.
 

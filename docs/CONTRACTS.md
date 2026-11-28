@@ -54,10 +54,11 @@ Run from `Machine Learning/` (C1). Modules B, D and E have none yet. Module A: `
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
 | `python run_pipeline.py --days 365 --end-date 2026-11-27 --skip-fetch` | Rebuilds every output from `data/raw` with no network calls |
-| `python -m src.cv.detect --top-hotspots 10 --days 14` | Scans recent Sentinel-1 passes and writes `sar_vessel_scan.csv` and `sar_scan_tiles.csv`. `--detector auto\|yolo\|cfar` |
+| `python -m src.cv.detect --top-hotspots 10 --days 14` | Scans recent Sentinel-1 passes and writes `sar_vessel_scan.csv` and `sar_scan_tiles.csv`. `--detector auto\|yolo\|cfar`, `--conf` (default 0.35) |
+| `python -m src.cv.evaluate --model models/blacksea_vessel_yolo11s.onnx` | Box and chip metrics of one or more ONNX detectors on the same test chips |
 | `python -m src.ingest.s1_rfi --days 365` | Builds the daily Sentinel-1 interference mosaics |
 | `python -m src.cv.build_dataset --positives 600 --negatives 400` | Builds the YOLO training set |
-| `python docs/make_figures.py --gallery` | Rebuilds the figures in `Machine Learning/docs/img/` |
+| `python docs/make_figures.py --gallery --cv` | Rebuilds the figures in `Machine Learning/docs/img/` (`--cv`: training labels and the Kaggle plots in `runs_plots/`) |
 
 Other `run_pipeline.py` flags: `--sources`, `--gdelt-events off|backfill|full`, `--no-catalog`, `--with-imagery`, `--max-pos-chips`, `--neg-ratio`, `--seed`, `--no-forecast`, `--log-level`.
 
@@ -130,7 +131,7 @@ In the committed file the `incident` and `drone` rows come from the `history` ru
 | `cdse_s1_scenes`, `cdse_s2_scenes_cc20` | int | Sentinel-1 scenes; Sentinel-2 scenes under 20 % cloud |
 | `last_incident_utc` | timestamp | |
 
-`sar_vessel_scan.csv`: one row per vessel detection per Sentinel-1 pass, 67 rows over 5 scanned areas. Read by D (offshore launch priors) and E.
+`sar_vessel_scan.csv`: one row per vessel detection per Sentinel-1 pass, 97 rows over the 5 scanned areas that had detections (6 were scanned). A ship seen on several passes has several rows: count objects with `object_id`, not rows (decision 0029). Read by D (offshore launch priors) and E.
 | Column | Type | Meaning |
 |---|---|---|
 | `target` | str | Name of the scanned area |
@@ -138,11 +139,13 @@ In the committed file the `incident` and `drone` rows come from the `history` ru
 | `lat`, `lon` | float | Detection centre |
 | `h3_res4`, `named_zone` | | |
 | `length_m_est` | int | Length estimated from the box, at 10 m per pixel |
-| `score` | float 0–1 | Detector confidence. The YOLO detector drops detections under 0.25 |
+| `score` | float 0–1 | Detector confidence. The scan keeps detections of 0.35 and above (`--conf`, decision 0029) |
 | `ais_checked` | bool | False when no `GFW_API_TOKEN` was set |
 | `ais_matched` | bool | An AIS position within ±1 hour and ±0.015° in both latitude and longitude (decision 0009) |
+| `object_id` | int | Same object across passes: detections less than 60 m apart within one `target` (decision 0029). Unique within a `target` only |
+| `persistent` | bool | The object sits at the same spot on at least half of the usable passes (at least 3) on at least 3 days: a ship moored all week or a fixed structure such as a pier or boom. Radar alone cannot tell them apart |
 
-A dark vessel is a row with `ais_checked` true and `ais_matched` false.
+A dark vessel is an object whose rows have `ais_checked` true and `ais_matched` false.
 
 `sar_scan_tiles.csv`: one row per pass per scanned area, 24 rows. Read it next to the detections.
 | Column | Type | Meaning |
@@ -163,9 +166,9 @@ Other C1 outputs, not read by another module yet:
 | `data/outputs/forecast_eval.csv` | Model against the simple rules, per target and split |
 | `data/outputs/summary_report.md`, `data/outputs/black_sea_hotspots.png` | Report and map |
 | `data/reference/black_sea_zones.geojson` | Polygons of the 8 zones (`zone`, `label`, `area_km2_in_mask`) |
-| `models/blacksea_vessel_yolo11s.onnx` | Vessel detector, one class. Input `(1, 3, 512, 512)` float in [0, 1]: R = VV dB scaled from [−25, 0], G = VH dB from [−32, −5], B = VV − VH dB from [0, 15]. Output `(1, 5, N)` = cx, cy, w, h, score |
+| `models/blacksea_vessel_yolo11s.onnx` | Vessel detector, one class, retrained on 28 Nov 2026 (decision 0028; test numbers in `models/metrics.json`). Input `(1, 3, 512, 512)` float in [0, 1]: R = VV dB scaled from [−25, 0], G = VH dB from [−32, −5], B = VV − VH dB from [0, 15]. Output `(1, 5, N)` = cx, cy, w, h, score |
 
-Named in the plan or in the ML docs but not in the repo: `s1_rfi_map.png` (on the diagram in `ARCHITECTURE_FLOW.md` §2), `data/processed/s1_rfi_cell_daily.parquet`, `data/processed/gfw_sar_detections.parquet`. The interference figure that is committed is `Machine Learning/docs/img/rfi_frequency_map.png`.
+Named in the ML docs but not in the repo (rebuilt locally, git-ignored): `data/outputs/s1_rfi_map.png`, `data/processed/s1_rfi_cell_daily.parquet`, `data/processed/gfw_sar_detections.parquet`. The interference figure that is committed is `Machine Learning/docs/img/rfi_frequency_map.png`.
 
 ### `nodes_plan.geojson` (hop 1)
 Planned. GeoJSON, one feature per proposed node, with `node_id`, `lat`, `lon`, `alt_m`, `acoustic_horizon_m`, `covered_sites[]`. The plan has no example.
@@ -350,5 +353,5 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 | 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north | Voicu |
 | 11 | Risk and alert rules (plan §13.1) | The plan gives no value for `tier_weight(site)`, for `W(payload)` when the status is `unknown`, for the length of the confirmation window, or for the size of the GNSS penalty | owner of Module E |
 | 12 | `nodes_plan.geojson` | The geometry type of the node file. (The list of `category` values is settled: `SiteCategory`, decision 0021) | Omar |
-| 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold one unmatched detection, at the Constanța anchorage, which is a control area | Voicu, Flavius |
+| 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold three unmatched objects, all at the Constanța anchorage, which is a control area | Voicu, Flavius |
 | 14 | `spillover.geojson` (hop 8) | Proposed by Module A (decision 0024). Does Module E show it, does ISU get it as a separate layer or alert, and are these fields enough? | owner of Module E, Omar |
