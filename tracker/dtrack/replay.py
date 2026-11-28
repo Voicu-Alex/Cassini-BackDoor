@@ -4,8 +4,9 @@
 
 Two simulated drones cross the Danube border towards the highest-scored site in
 `sites.geojson`: an armed Shahed-class drone that flies at the site, and a decoy that
-passes through. `--scenario sea` writes a second file, `replay_sea.json`: one armed drone
-that comes in over the sea at Portul Constanța, where no node can stand under its path.
+passes through. `--scenario sea` writes a second file, `replay_sea.json`: a wave from
+the sea, with an armed drone at Portul Constanța, a second one at Portul Midia two
+minutes later, and a decoy off Agigea (decision 0073).
 Simulated nodes hear them, the tracker follows them, and every `detection` (hop 4) and
 `track` (hop 6) message is written in time order.
 
@@ -15,6 +16,9 @@ What is real and what is not:
 - The nodes are Module A's `nodes_plan.geojson`, all of them, and the Shahed-class
   hearing range is the plan's `acoustic_horizon_m`. Without that file (`--nodes none`)
   a made-up layout is used: rings around the demo site and two rows along the border.
+- With the land plan come Module A's sea nodes, `sea_nodes.geojson` (hop 11, proposed):
+  every one that has a microphone in the air. Each hears as far as its own
+  `acoustic_horizon_m` says, which is less than on land. `--sea-nodes none` leaves them out.
 - The flights, the sensor model and the jamming episode are simulated (dtrack/sim).
 - The `track` messages are the tracker's real output on those detections. Nothing in
   them is edited afterwards.
@@ -39,6 +43,7 @@ from .tracker import Tracker
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_SITES = os.path.normpath(os.path.join(HERE, "..", "..", "module_a", "out", "sites.geojson"))
 DEFAULT_NODES = os.path.normpath(os.path.join(HERE, "..", "..", "module_a", "out", "nodes_plan.geojson"))
+DEFAULT_SEA_NODES = os.path.normpath(os.path.join(HERE, "..", "..", "module_a", "out", "sea_nodes.geojson"))
 
 # The Romania-Ukraine border along the Danube and the Chilia arm, (lat, lon), west to east.
 # Copied from BORDER in module_a/build.py: hand-traced, about 1 km accurate.
@@ -106,6 +111,29 @@ def load_node_plan(path: str) -> tuple:
     return nodes, roles, float(np.median(horizons))
 
 
+def load_sea_nodes(path: str, land_horizon_m: float) -> tuple:
+    """Nodes of `sea_nodes.geojson` (hop 11) that carry a microphone, their roles and mounts.
+
+    A sea node hears less far than a land one (wind and waves): its `range_factor` is its
+    own `acoustic_horizon_m` over the land plan's. The subsea template has no microphone
+    in the air and is left out."""
+    with open(path, encoding="utf-8") as handle:
+        doc = json.load(handle)
+    nodes, roles, mounts = [], {}, {}
+    for feature in doc["features"]:
+        p = feature["properties"]
+        if p.get("alt_m") is None or p.get("acoustic_horizon_m") is None or "air_mic" not in p.get("sensors", []):
+            continue
+        east, north = geo.to_plane(p["lat"], p["lon"])
+        nodes.append(Node(node_id=str(p["node_id"]), east=float(east), north=float(north),
+                          alt_m=float(p["alt_m"]), lat=float(p["lat"]), lon=float(p["lon"]),
+                          gamma=float(np.radians(geo.convergence_deg(p["lat"], p["lon"]))),
+                          range_factor=float(p["acoustic_horizon_m"]) / land_horizon_m))
+        roles[str(p["node_id"])] = str(p.get("role", ""))
+        mounts[str(p["node_id"])] = str(p.get("mount", ""))
+    return nodes, roles, mounts
+
+
 def build_world(sites: list, demo_site, around_m: float = 40000.0, nodes: list | None = None) -> World:
     """The demo site with its neighbours and the nodes.
 
@@ -133,16 +161,51 @@ def build_world(sites: list, demo_site, around_m: float = 40000.0, nodes: list |
 SEA_SITE_NAME = "Portul Constanța"        # default target of the sea scenario, looked up by name
 
 
+SEA_SECOND_SITE = "Portul Midia"          # the second armed drone of the sea scenario flies here
+SEA_DECOY_SITE = "Portul Constanța Sud - Agigea"   # the decoy heads for it, then turns away
+
+
+def _out_to_sea(site, bearing_deg: float, dist_m: float) -> tuple:
+    """The point `dist_m` from a site on a compass bearing."""
+    a = np.radians(bearing_deg)
+    return (site.east + dist_m * np.sin(a), site.north + dist_m * np.cos(a))
+
+
 def sea_flights(world: World, demo_site, rng: np.random.Generator) -> list:
-    """One armed drone that comes in low over the sea, from 20 km east of the demo site."""
-    e0, n0 = world.origin
+    """A wave from the sea, low over the water, each drone from 30 km out:
+
+    - an armed drone from just north of east (bearing 80) at the demo site,
+    - a second armed drone, two minutes later, from the east-north-east at Portul Midia,
+    - a decoy from the south-east that heads for Agigea and turns south 4 km off it.
+
+    The three routes stay kilometres apart, so the tracker is not asked to tell crossing
+    drones apart here. A second site that is not in the world is skipped."""
+    by_name = {s.name: s for s in world.sites}
+    flights = []
     armed = fly_route(
-        start=(e0 + 20000.0, n0 - 4000.0),
-        waypoints=[(e0 + 10000.0, n0 + 2000.0), (e0, n0)],
+        start=_out_to_sea(demo_site, 80.0, 30000.0), waypoints=[(demo_site.east, demo_site.north)],
         speed=165.0 * KMH, alt=150.0, t0=30.0, rng=rng, kind="shahed", cls="drone_fixed_wing", armed=True,
         target_site=demo_site.site_id, zigzag=(np.radians(15.0), 60.0, 0.0), dive=True)
     armed.label = "armed Shahed-class, comes in over the sea from the east"
-    return [armed]
+    flights.append(armed)
+    second = by_name.get(SEA_SECOND_SITE)
+    if second is not None and second.site_id != demo_site.site_id:
+        other = fly_route(
+            start=_out_to_sea(second, 65.0, 30000.0), waypoints=[(second.east, second.north)],
+            speed=165.0 * KMH, alt=150.0, t0=150.0, rng=rng, kind="shahed", cls="drone_fixed_wing", armed=True,
+            target_site=second.site_id, zigzag=(np.radians(15.0), 60.0, 1.0), dive=True)
+        other.label = f"armed Shahed-class, comes in over the sea at {second.name}"
+        flights.append(other)
+    lure = by_name.get(SEA_DECOY_SITE)
+    if lure is not None:
+        decoy = fly_route(
+            start=_out_to_sea(lure, 135.0, 30000.0),
+            waypoints=[_out_to_sea(lure, 120.0, 4000.0), _out_to_sea(lure, 170.0, 16000.0)],
+            speed=155.0 * KMH, alt=300.0, t0=0.0, rng=rng, kind="decoy", cls="drone_fixed_wing", armed=False,
+            target_site=None)
+        decoy.label = f"decoy, heads for {lure.name} and turns south 4 km off it"
+        flights.append(decoy)
+    return flights
 
 
 def scripted_flights(world: World, demo_site, rng: np.random.Generator, scenario: str = "border") -> list:
@@ -179,7 +242,7 @@ def jam(dets: list, node_ids: set) -> list:
 
 
 def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start_utc: str,
-          nodes_path: str | None = None, scenario: str = "border") -> dict:
+          nodes_path: str | None = None, scenario: str = "border", sea_nodes_path: str | None = None) -> dict:
     sites = load_sites(sites_path)
     if site_id:
         demo_site = next(s for s in sites if s.site_id == site_id)
@@ -188,15 +251,22 @@ def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start
     else:
         demo_site = max(sites, key=lambda s: s.score)
     sensor = SensorModel()
-    plan_nodes, roles = None, {}
+    plan_nodes, roles, mounts, sea_factor = None, {}, {}, None
     if nodes_path:
         plan_nodes, roles, horizon = load_node_plan(nodes_path)
         sensor.range_m["shahed"] = horizon
+        if sea_nodes_path:
+            # after the land nodes, so that adding them leaves the land nodes' numbering alone
+            sea, sea_roles, mounts = load_sea_nodes(sea_nodes_path, horizon)
+            plan_nodes = plan_nodes + sea
+            roles.update(sea_roles)
+            sea_factor = sea[0].range_factor if sea else None
     world = build_world(sites, demo_site, nodes=plan_nodes)
     rng = np.random.default_rng(seed)
     flights = scripted_flights(world, demo_site, rng, scenario)
     epoch = parse_time(start_utc)
-    t_end = flights[0].t_end + 10.0          # the replay stops 10 s after the armed drone reaches the site
+    # the replay stops 10 s after the last armed drone reaches its site
+    t_end = max(f.t_end for f in flights if f.armed) + 10.0
     dets = detect(world, flights, sensor, rng, t_start=0.0, t_end=t_end, epoch=epoch)
 
     # border scenario: the three westernmost nodes that hear anything report suspected
@@ -245,7 +315,9 @@ def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start
                      + ("The nodes are Module A's nodes_plan.geojson; what they hear is simulated. "
                         if plan_nodes is not None else "The node layout is made up, not a node plan. ")
                      + "The track messages are the tracker's output."),
-            "node_source": "nodes_plan.geojson" if plan_nodes is not None else "made up",
+            "node_source": ("made up" if plan_nodes is None
+                            else "nodes_plan.geojson + sea_nodes.geojson" if mounts else "nodes_plan.geojson"),
+            **({"sea_range_factor": round(sea_factor, 4)} if sea_factor is not None else {}),
             "sensor_range_m": {k: float(v) for k, v in sensor.range_m.items()},
             "generated_by": "tracker/dtrack/replay.py",
             "seed": seed,
@@ -258,7 +330,8 @@ def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start
             "counts": {"detection": len(messages) - n_track, "track": n_track, "nodes": len(world.nodes)},
         },
         "nodes": [{"node_id": n.node_id, "lat": round(n.lat, 6), "lon": round(n.lon, 6), "alt_m": n.alt_m,
-                   **({"role": roles[n.node_id]} if roles.get(n.node_id) else {})}
+                   **({"role": roles[n.node_id]} if roles.get(n.node_id) else {}),
+                   **({"mount": mounts[n.node_id]} if mounts.get(n.node_id) else {})}
                   for n in world.nodes],
         "truth": truth,
         "messages": messages,
@@ -271,9 +344,11 @@ def main() -> None:
     ap.add_argument("--site", default=None, help="site_id the armed drone flies at (default: highest score)")
     ap.add_argument("--nodes", default=DEFAULT_NODES,
                     help="nodes_plan.geojson from Module A, or 'none' for a made-up layout")
+    ap.add_argument("--sea-nodes", default=DEFAULT_SEA_NODES,
+                    help="sea_nodes.geojson from Module A, or 'none' for land nodes only")
     ap.add_argument("--scenario", default="border", choices=["border", "sea"],
                     help="border: over the Danube at the highest-scored site, with a decoy. "
-                         "sea: one drone over the sea at Portul Constanța")
+                         "sea: over the sea at Portul Constanța, with a decoy along the coast")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--every", type=float, default=2.0, help="seconds between track messages")
     ap.add_argument("--start", default="2026-11-29T03:10:00Z", help="UTC time of the first simulated second")
@@ -282,7 +357,8 @@ def main() -> None:
     if args.out is None:
         args.out = os.path.join("out", "replay", "replay.json" if args.scenario == "border" else "replay_sea.json")
     doc = build(args.sites, args.site, args.seed, args.every, args.start,
-                None if args.nodes == "none" else args.nodes, args.scenario)
+                None if args.nodes == "none" else args.nodes, args.scenario,
+                None if "none" in (args.nodes, args.sea_nodes) else args.sea_nodes)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as handle:
         json.dump(doc, handle, ensure_ascii=False, separators=(",", ":"))

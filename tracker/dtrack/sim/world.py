@@ -51,6 +51,7 @@ class Node:
     lat: float
     lon: float
     gamma: float            # grid convergence at the node, radians
+    range_factor: float = 1.0   # this node's hearing range / the sensor's nominal range ("assumed" profile)
 
     @property
     def pos(self) -> np.ndarray:

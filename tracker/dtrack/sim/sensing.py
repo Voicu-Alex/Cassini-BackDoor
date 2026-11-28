@@ -116,7 +116,7 @@ def detect(world: World, flights: list[Trajectory], sensor: SensorModel, rng: np
             continue
         s = node.pos
         for flight in flights:
-            nominal = sensor.range_m[flight.kind]
+            nominal = sensor.range_m[flight.kind] * node.range_factor
             if np.linalg.norm(flight.pos - s, axis=1).min() > 1.25 * nominal:
                 continue
             # time at which the sound heard at each frame left the drone

@@ -268,9 +268,10 @@ Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (o
 | Field | Type | Meaning |
 |---|---|---|
 | `meta.format` | str | `dobrogea-shield-replay/1` |
-| `meta.scenario` | str | `border`: two drones over the Danube at the highest-scored site (`replay.json`). `sea`: one drone in over the sea at Portul Constanța (`replay_sea.json`, decision 0063) |
+| `meta.scenario` | str | `border`: two drones over the Danube at the highest-scored site (`replay.json`). `sea`: a wave from the sea, an armed drone at Portul Constanța, a second at Portul Midia two minutes later and a decoy off Agigea (`replay_sea.json`, decisions 0063, 0073) |
 | `meta.synthetic` | bool | `true` when the flights and what the nodes hear are simulated. The dashboard must say so on screen |
-| `meta.node_source` | str | `nodes_plan.geojson`, or `made up` when the file was written without a node plan |
+| `meta.node_source` | str | `nodes_plan.geojson + sea_nodes.geojson`, `nodes_plan.geojson` (written with `--sea-nodes none`), or `made up` when the file was written without a node plan |
+| `meta.sea_range_factor` | number | Present with sea nodes: their hearing range as a share of `meta.sensor_range_m`, from the two files' `acoustic_horizon_m` (decision 0073) |
 | `meta.sensor_range_m` | `{shahed, decoy, multirotor}` | Hearing range the simulator used per kind of drone. `shahed` is the plan's `acoustic_horizon_m`; the other two are simulator assumptions |
 | `meta.note`, `meta.generated_by`, `meta.seed` | str, str, int | How the file was made |
 | `meta.t_start`, `meta.t_end` | ISO UTC | Span of the recording |
@@ -279,8 +280,8 @@ Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (o
 | `meta.track_period_s` | number | Seconds between `track` messages of one track |
 | `meta.jammed_nodes` | str[] | Nodes whose detections carry `gnss_status.health = suspected_jamming` |
 | `meta.counts` | `{detection, track, nodes}` | Message and node counts |
-| `nodes[]` | `{node_id, lat, lon, alt_m, role?}` | Every node of the recording, including those that hear nothing: all nodes of [`nodes_plan.geojson`](#nodes_plangeojson-hop-1), with its `role` |
-| `truth[]` | `{label, kind, armed, target_site, path[]}` | The simulated flights. `kind` is `shahed`, `decoy` or `multirotor`; `path[]` is `{t_utc, lat, lon, alt_m}` every 5 s. Present only in a simulated recording |
+| `nodes[]` | `{node_id, lat, lon, alt_m, role?, mount?}` | Every node of the recording, including those that hear nothing: all nodes of [`nodes_plan.geojson`](#nodes_plangeojson-hop-1), with its `role`, then the nodes of [`sea_nodes.geojson`](#sea_nodesgeojson-hop-11) that have an `air_mic`, with `role` and `mount` |
+| `truth[]` | `{label, kind, armed, target_site, path[]}` | The simulated flights; a recording can hold several armed ones. `kind` is `shahed`, `decoy` or `multirotor`; `path[]` is `{t_utc, lat, lon, alt_m}` every 5 s. Present only in a simulated recording |
 | `messages[]` | `detection` \| `track` | Sorted by `t_utc` |
 
 ### `sea_nodes.geojson` (hop 11)
