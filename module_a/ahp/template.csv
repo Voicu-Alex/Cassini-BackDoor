@@ -1,0 +1,5 @@
+,C1 population,C2 hazard,C3 economic value,C4 cascade
+C1 population,1,,,
+C2 hazard,,1,,
+C3 economic value,,,1,
+C4 cascade,,,,1
