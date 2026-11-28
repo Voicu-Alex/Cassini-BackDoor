@@ -296,34 +296,40 @@ This is what a risk analyst at a civil-protection agency does: a **weighted mult
 | C6 | **Existing protection** (inverse) | Military-protected = low need for our product | Public info only |
 | C7 | **Symbolic / strategic value** *(mentor's "ideology of the place")* | NATO-linked, energy-independence symbol (Neptun Deep), EU grain corridor | Manual, documented |
 
-**Score:**
+**Score: threat × consequence** (built in `module_a/build.py`; decision [0019](docs/decisions/0019-multiplicative-site-risk.md) replaces the earlier weighted sum, which is still computed as a baseline):
 
 ```
-S(site) = 100 × Σ w_i × C_i        with Σ w_i = 1
+S(site) = 100 × [ (1 − w7) · T · Cons · Need  +  w7 · C7 ]        w7 = 0.1
+T    = threat surface, stored as C5 (decision 0023): incident density (20 km kernel) + C1 watchlist and hotspot cells
+       + distance to the Danube border and the coast, with a floor of 0.2 so no site reaches 0
+Cons = AHP-weighted mean of C1, C2, C3, C4
+Need = 1 − 0.5 · C6
 ```
+An asset with nothing behind it scores low however many people live nearby, and so does a big asset nobody threatens. C7 is added on its own so that a target chosen to cause panic never scores 0. The values for each criterion are placeholders (decision [0022](docs/decisions/0022-criteria-placeholders-and-tiers.md)).
 
-**Weights with AHP (Analytic Hierarchy Process):**
-1. The team compares criteria in pairs on Saaty's 1–9 scale ("C1 is 5× more important than C3").
-2. Build the pairwise matrix, take the principal eigenvector → weights.
+**Weights with AHP (Analytic Hierarchy Process), team only** (decision [0020](docs/decisions/0020-team-ahp-no-mentor.md)):
+1. AHP weighs the four consequence criteria C1–C4. Each team member copies `module_a/ahp/template.csv` to `module_a/ahp/<name>.csv` and fills in the upper triangle on Saaty's 1–9 scale ("C1 is 5× more important than C3").
+2. The four matrices are combined with the element-wise geometric mean, then the principal eigenvector gives the weights.
 3. Check the **consistency ratio CR < 0.10**; if not, revisit the comparisons.
-4. Ideally, ask the mentor to fill the matrix too — an expert-elicited weight set is stronger than ours.
+4. There is no mentor input.
 
-**Starting weights (to replace with AHP output):**
-C1 0.25 · C2 0.20 · C3 0.15 · C4 0.15 · C5 0.15 · C6 0.05 · C7 0.05
+**Placeholder weights until the matrices are in:** C1 0.333 · C2 0.267 · C3 0.200 · C4 0.200 (the old starting weights 0.25 / 0.20 / 0.15 / 0.15, renormalised).
 
-**Tiers:**
-- **Tier 1** (S ≥ 70) — permanent sensor coverage, alert immediately, MApN cued.
-- **Tier 2** (40 ≤ S < 70) — sensor coverage on approach corridors, alert operator.
-- **Tier 3** (S < 40) — covered by regional nodes only, log and inform.
+**Tiers** (cut-offs by quantile of the base run, decision 0022; first run: S ≥ 26.2 and S ≥ 20.5):
+- **Tier 1** (top 15 %): permanent sensor coverage, alert immediately, MApN cued.
+- **Tier 2** (next 35 %): sensor coverage on approach corridors, alert operator.
+- **Tier 3** (the rest): covered by regional nodes only, log and inform.
 - **Override:** nuclear and anything with C2 ≥ 0.9 and C1 ≥ 0.7 is Tier 1 regardless.
+
+**Spillover exposure:** settlements near the Danube border, where drones aimed at Ukraine come down, are scored as population × T in a separate layer for ISU, not as sites (decision [0024](docs/decisions/0024-spillover-layer.md)).
 
 ### 9.5 Sensitivity analysis (Depth — don't skip)
 
 A ranking that flips when you nudge a weight is worthless. Run:
 
-1. **Monte Carlo on weights:** sample 10 000 weight vectors around the AHP weights (Dirichlet distribution), recompute ranks.
-2. Report for each site: **median rank, 5–95% rank interval, % of runs in Tier 1**.
-3. Sites that are Tier 1 in > 90% of runs = **robust Tier 1**. Show this on the map (solid vs. hatched).
+1. **Monte Carlo on weights and threat:** sample 10 000 weight vectors around the AHP weights (Dirichlet distribution, concentration 50). Draw the threat bandwidth from U(12, 30) km and the floor from U(0.1, 0.3) in the same runs, then recompute ranks.
+2. Report for each site: **5–95% rank interval and % of runs in Tier 1** (`rank_p05`, `rank_p95`, `p_tier1` in `sites.geojson`).
+3. Sites that are Tier 1 in > 90% of runs = **robust Tier 1**. On the map, robust sites are solid. Unstable ones have a dashed outline and a light fill, because folium has no hatch fill (decision 0025).
 
 ### 9.6 Sensor placement (handoff to Ciobo and Flavius)
 
@@ -336,21 +342,27 @@ From the tier map, compute where acoustic nodes should go:
 
 ### 9.7 How we know the tiers are right (outside judge)
 
-- **Back-test against 2026 incidents:** were the sites near real incidents (Tulcea, Neptun Deep, Constanța port, Sulina) ranked as high-exposure? Report the hit rate.
-- **Expert check:** ask the mentor (and any official judge) to rank 10 sites blind; compute **Spearman rank correlation** with our ranking. Target **ρ ≥ 0.7**.
-- **Sensitivity result** (§9.5).
+All four checks run in `module_a/build.py` and are written to `module_a/out/report.md`.
+- **Time-split back-test:** build T only from incidents before 2026-08-01, then measure the AUC of the score against incidents after it (within 15 km of the site). Compare with distance to the border alone and with the old additive score. **Pass = beats both.**
+  - **First run: FAIL.** New score 0.655, distance to the border alone 0.726, T alone 0.690, additive 0.528.
+  - The label only rewards location, and T mostly measures spillover from Izmail and Reni (decision 0023).
+- **Red-team check** (replaces the mentor's blind ranking, decision 0020): rank the sites the way an attack planner would (payoff from hazard, value and symbolic weight, against distance from the border or the sea). List every site two tiers away from ours. First run: 9 sites, mostly Tulcea and Isaccea substations that we put in Tier 1 because of T.
+- **Sensitivity result** (§9.5): ≥ 80 % of Tier 1 sites with `p_tier1` > 0.9. First run: 87 %, **pass**. The team AHP needs CR < 0.10, **pending** the matrices.
+- **Schema check** of `sites.geojson` against `docs/CONTRACTS.md`: **pass**.
 
 ### 9.8 Tools
 
-- Python: `geopandas`, `shapely`, `rasterio`, `osmnx` or `overpy`, `numpy`, `scipy` (eigenvectors for AHP), `folium` or `kepler.gl` for maps.
+- Python: `shapely`, `pyproj`, `numpy`, `scipy` (eigenvectors for AHP), `h3`, `tifffile` (GHSL), `folium` for maps, and Overpass via `requests`. The plan first listed geopandas, rasterio and osmnx; they were left out to avoid GDAL on Windows (decision [0025](docs/decisions/0025-module-a-tooling.md)).
 - QGIS for quick visual checks.
 - Copernicus Browser / openEO for Sentinel-2 snippets.
 
 ### 9.9 Deliverables
 
-- `sites.geojson` — id, name, category, geometry, C1–C7, score, tier, rank interval.
-- `nodes_plan.geojson` — proposed sensor locations.
-- Map (web) with tiers, rings, corridors, nodes.
+- `module_a/out/sites.geojson`: id, name, category, geometry, C1–C7, score, tier, rank interval. **Built** (177 sites from OSM, decision [0021](docs/decisions/0021-site-list-from-osm.md)).
+- `module_a/out/spillover.geojson`: settlements exposed to spillover near the Danube border. **Built; interface proposed** (CONTRACTS open point 14).
+- `nodes_plan.geojson`: proposed sensor locations. Planned, next pass.
+- `module_a/out/map.html`: web map with tiers, the threat surface, the spillover layer and protection rings. **Built.** Corridors and nodes come with the placement pass.
+- `module_a/out/report.md`: the outside-judge results.
 - 1-slide method summary (criteria, AHP, sensitivity, validation).
 
 ---
@@ -790,7 +802,7 @@ These are still unsettled — decide them as a team:
 2. **Number of real hardware nodes** you can build (1, 3, more?) and what is simulated.
 3. **Which GNSS receiver** — and does it actually expose OSNMA status? (Check before buying.)
 4. **Who owns Module E** (fusion + dashboard)?
-5. **Mentor involvement:** will they fill the AHP matrix and do the blind ranking?
+5. ~~**Mentor involvement:** will they fill the AHP matrix and do the blind ranking?~~ Closed: no mentor input. The team fills in the AHP matrix (decision [0020](docs/decisions/0020-team-ahp-no-mentor.md)).
 6. **Product name** and one-line tagline.
 7. **Pitch language:** English, Romanian, or both?
 8. **Do we keep a "crime" use case** (smuggling drones across the Danube/Prut) in the pitch to match the theme name?
