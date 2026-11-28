@@ -72,6 +72,9 @@ class TrackerConfig:
 
     # starting a particle filter: two detections of one node, this close in time, that can be one source
     init_pair_s: float = 5.0
+    # a node that has not fed a track for longer than this joins it only with two such detections:
+    # most false alarms are one frame long (inf: with any detection in the gate of the track)
+    join_pair_after_s: float = 5.0
     init_pair_rate: tuple = (0.35, 0.20)   # rad/s: how fast the azimuth and the elevation of a drone can change
     n_particles: int = 4000
     speed_prior: dict = field(default_factory=lambda: {       # mean, sigma in m/s, by class
@@ -91,6 +94,10 @@ class TrackerConfig:
 
     # confirmation and noise gate 5
     confirm_hits: int = 6
+    # a drone is heard for minutes, a false alarm for a few seconds: a track is published once
+    # it has been heard over this many seconds, or this many times
+    confirm_span_s: float = 25.0
+    confirm_hits_fast: int = 12
     confirm_nodes: int = 2                 # nodes that must have heard the drone ...
     confirm_node_hits: int = 3             # ... this many times each
     speed_gate: tuple = (10.0, 65.0)       # m/s, plan section 10.4
@@ -113,6 +120,7 @@ class TrackerConfig:
 
     # track life
     drop_tentative_s: float = 12.0
+    keep_ended: int = 200                  # confirmed tracks kept on record after they end
     drop_confirmed_s: float = 900.0
 
     forecast: ForecastConfig = field(default_factory=ForecastConfig)
@@ -131,6 +139,7 @@ class Track:
     strikes: int = 0
     node_hits: dict = field(default_factory=dict)
     node_conf: dict = field(default_factory=dict)       # sum of class_conf x GNSS factor
+    node_last: dict = field(default_factory=dict)       # node_id -> time of its last detection in this track
     class_weight: dict = field(default_factory=dict)
     p_armed_sum: float = 0.0               # payload evidence; old detections fade (TrackerConfig.payload_memory_s)
     p_armed_n: float = 0.0
@@ -179,6 +188,8 @@ class Track:
             self.node_hits[key] = self.node_hits.get(key, 0) + value
         for key, value in other.node_conf.items():
             self.node_conf[key] = self.node_conf.get(key, 0.0) + value
+        for key, value in other.node_last.items():
+            self.node_last[key] = max(self.node_last.get(key, value), value)
         for key, value in other.class_weight.items():
             self.class_weight[key] = self.class_weight.get(key, 0.0) + value
         # payload evidence: `other` is the older track, so its evidence has faded by now
@@ -227,11 +238,12 @@ class Tracker:
                  seed: int = 0):
         self.sites = list(sites or [])
         self.cfg = config or TrackerConfig()
-        self.tracks: list[Track] = []
+        self.tracks: list[Track] = []               # the live tracks
+        self.ended: list[Track] = []                # confirmed tracks that are over, newest last
         self.rng = np.random.default_rng(seed)
         self._next = 1
         self._pending: list[Measurement] = []       # Kalman only: unmatched, waiting for a second node
-        self._single: dict = {}                     # node_id -> its last detection that matched no track
+        self._heard: dict = {}                      # node_id -> [measurement, track that took it] of its last seconds
         self._nodes: dict = {}
         self.counts = {"detections": 0, "ignored_class": 0, "matched": 0, "unmatched": 0,
                        "initiated": 0, "confirmed": 0, "merged": 0, "dropped_speed_gate": 0,
@@ -275,15 +287,22 @@ class Tracker:
             if not meas:
                 continue
             pairs, free = self._assign(meas)
-            touched = []
-            for tr, m in pairs:
+            touched, taker = [], {}
+            for tr, m, earlier in pairs:
+                if earlier is not None and earlier[1] is None:  # it was waiting for this one
+                    earlier[1] = tr
+                    self._update(tr, earlier[0])
                 self._update(tr, m)
                 touched.append(tr)
+                taker[id(m)] = tr
             for m in free:
                 self.counts["unmatched"] += 1
                 started = self._initiate(m)
                 if started is not None:
                     touched.append(started)
+                    taker[id(m)] = started
+            for m in meas:
+                self._remember(m, taker.get(id(m)))
             self._heard_together(touched)
         self._maintain(dets[-1].t)
 
@@ -351,13 +370,16 @@ class Tracker:
         return max(known) if known else max(self.cfg.hear_range_m.values())
 
     def _assign(self, meas: list[Measurement]):
-        """Match one node's measurements to tracks. Returns (pairs, unmatched)."""
+        """Match one node's measurements to tracks. Returns (matches, unmatched). A
+        match is (track, measurement, earlier): `earlier` is the entry of `_heard` that
+        lets the node join the track (see `join_pair_after_s`), or None."""
         cfg = self.cfg
         tracks = self.live()
         if not tracks or not meas:
             return [], list(meas)
         big = 1e9
         cost = np.full((len(tracks), len(meas)), big)
+        earlier: dict = {}
         node = meas[0].node
         for i, tr in enumerate(tracks):
             # a track that is out of this node's hearing cannot be what the node hears. With
@@ -375,13 +397,21 @@ class Tracker:
                     if np.sqrt(max(np.linalg.eigvalsh(P[:2, :2])[-1], 0.0)) > cfg.stale_sigma_m:
                         continue
                 d2, logdet = tr.filt.score(m)
-                if d2 <= cfg.gate:
-                    cost[i, j] = d2 + logdet
+                if d2 > cfg.gate:
+                    continue
+                if self._joins(tr, m):
+                    # one detection alone is most often a false alarm: both it and one the
+                    # node sent just before must fit the track
+                    entry = self._partner(m, lambda w: tr.filt.score(w)[0] <= cfg.gate)
+                    if entry is None:
+                        continue
+                    earlier[i, j] = entry
+                cost[i, j] = d2 + logdet
         rows, cols = linear_sum_assignment(cost)
         pairs, taken = [], set()
         for i, j in zip(rows, cols):
             if cost[i, j] < big:
-                pairs.append((tracks[i], meas[j]))
+                pairs.append((tracks[i], meas[j], earlier.get((i, j))))
                 taken.add(j)
         return pairs, [m for j, m in enumerate(meas) if j not in taken]
 
@@ -408,6 +438,7 @@ class Tracker:
         d: Detection = m.det
         tr.hits += 1
         tr.t_last = max(tr.t_last, m.t)
+        tr.node_last[d.node_id] = max(tr.node_last.get(d.node_id, m.t), m.t)
         tr.recent.append(m.t)
         while tr.recent[0] < m.t - self.cfg.recent_window_s:
             tr.recent.pop(0)
@@ -431,6 +462,39 @@ class Tracker:
             tr.t_payload = max(tr.t_payload, d.t)
 
     # --- starting a track ------------------------------------------------------
+    def _joins(self, tr: Track, m: Measurement) -> bool:
+        """Is the node of m new to this track, or back after a silence?"""
+        return m.t - tr.node_last.get(m.det.node_id, -np.inf) > self.cfg.join_pair_after_s
+
+    def _partner(self, m: Measurement, fits=None, unused: bool = False):
+        """The entry [measurement, track that took it] of the detection the same node
+        sent a few seconds before m that can be the same source: the nearest in
+        direction, or None. fits: a further test on that detection. unused: only a
+        detection that no track took."""
+        cfg = self.cfg
+        best = None
+        for entry in self._heard.get(m.det.node_id, ()):
+            first, by = entry
+            dt = m.t - first.t
+            if not 0.0 < dt <= cfg.init_pair_s or (unused and by is not None):
+                continue
+            apart = 0.0
+            for k in (0, 1):
+                gap = abs(float(np.arctan2(np.sin(m.z[k] - first.z[k]), np.cos(m.z[k] - first.z[k]))))
+                sigma = float(np.sqrt(first.R[k, k] + m.R[k, k]))
+                if gap > 3.0 * sigma + cfg.init_pair_rate[k] * dt:
+                    break
+                apart += (gap / sigma) ** 2
+            else:
+                if (best is None or apart < best[0]) and (fits is None or fits(first)):
+                    best = (apart, entry)
+        return None if best is None else best[1]
+
+    def _remember(self, m: Measurement, by) -> None:
+        """Keep a detection, and the track that took it, for the next ones of its node."""
+        kept = [e for e in self._heard.get(m.det.node_id, ()) if m.t - e[0].t <= self.cfg.init_pair_s]
+        self._heard[m.det.node_id] = kept[-15:] + [[m, by]]
+
     def _initiate(self, m: Measurement):
         """Start a track from a measurement no track explains. Returns the new track,
         or None if the measurement only waits for a second one (Kalman filter)."""
@@ -441,16 +505,10 @@ class Tracker:
             # often a false alarm (Module C: 49 of 61 false events are one frame long). A
             # track starts when the same node reports a second direction soon after that
             # can be the same source.
-            first = self._single.get(m.det.node_id)
-            self._single[m.det.node_id] = m
-            if first is None or not 0.0 < m.t - first.t <= cfg.init_pair_s:
+            entry = self._partner(m, unused=True)
+            if entry is None:
                 return None
-            dt = m.t - first.t
-            for k in (0, 1):
-                apart = abs(float(np.arctan2(np.sin(m.z[k] - first.z[k]), np.cos(m.z[k] - first.z[k]))))
-                if apart > 3.0 * np.sqrt(first.R[k, k] + m.R[k, k]) + cfg.init_pair_rate[k] * dt:
-                    return None
-            del self._single[m.det.node_id]
+            first = entry[0]
             mean, sigma = cfg.speed_prior.get(first.det.cls, (45.0, 10.0))
             filt = ParticleFilter.from_direction(
                 first, self.rng, cfg.n_particles, speed_mean=mean, speed_sigma=sigma,
@@ -461,6 +519,7 @@ class Tracker:
             self._next += 1
             self.tracks.append(tr)
             self.counts["initiated"] += 1
+            entry[1] = tr
             self._count(tr, first)
             self._update(tr, m)
             return tr
@@ -557,7 +616,8 @@ class Tracker:
                     self.counts["dropped_speed_gate"] += 1
                 continue
             tr.strikes = 0
-            if tr.status == "tentative" and tr.hits >= cfg.confirm_hits and p_flyable >= cfg.speed_gate_accept:
+            if (tr.status == "tentative" and tr.hits >= cfg.confirm_hits and p_flyable >= cfg.speed_gate_accept
+                    and (tr.t_last - tr.t_start >= cfg.confirm_span_s or tr.hits >= cfg.confirm_hits_fast)):
                 tr.status = "confirmed"
                 tr.t_confirmed = t
                 self.counts["confirmed"] += 1
@@ -638,8 +698,17 @@ class Tracker:
                 self._merge(*twin)
 
     def _drop(self, tr: Track, reason: str) -> None:
+        """End a track. One that was never published is forgotten; one that was stays on
+        record in `ended`. A service that runs for weeks starts thousands of tracks
+        from false alarms, each with its particles."""
+        if tr.status == "dropped":
+            return
         tr.status = "dropped"
         tr.reason = reason
+        self.tracks = [other for other in self.tracks if other is not tr]
+        if tr.t_confirmed is not None:
+            self.ended.append(tr)
+            del self.ended[:-self.cfg.keep_ended]
 
     # --- output ------------------------------------------------------------------
     def made_good(self, tr: Track, fcfg: ForecastConfig | None = None):

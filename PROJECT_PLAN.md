@@ -679,7 +679,7 @@ The tracker is the package `dtrack` in `tracker/` (decision 0056). How to run it
 
 - **Measurements (step 2).** There is no "position from TDOA". A detection gives a bearing and an elevation, and the tracker works from those alone, with the travel time of sound in the measurement model (decision 0057). The angle conventions are assumed (decision 0058).
 - **Filter (steps 1 to 4).** A particle filter in which each particle flies straight or turns. The constant-velocity EKF is kept as the baseline, `--filter ekf` (decision 0057).
-- **Association and track life (step 5).** A Hungarian assignment per node, on scipy; neither `filterpy` nor `stonesoup`. A track starts from two detections of one node. It is published once two nodes have each heard it three times and its speed is flyable (gate 5 of §10.4). Two tracks become one when one explains the other (decision 0059).
+- **Association and track life (step 5).** A Hungarian assignment per node, on scipy; neither `filterpy` nor `stonesoup`. A track starts from two detections of one node, and a node joins a track the same way. It is published once two nodes have each heard it three times, its speed is flyable (gate 5 of §10.4), and it has been heard over 25 s or 12 times (decision 0071). Two tracks become one when one explains the other (decision 0059).
 - **Threat estimation (step 6).** As planned, plus a destination for each sample, dog-legs, and the course made good for drones that weave. `threatened_sites` is ordered by the share of samples that fly to each site (decision 0060).
 - **Step 7,** the ML layer, was not attempted.
 - **Data (§12.4).** The simulator is `dtrack.sim`. It has two sensors: the one assumed before Module C existed, and Module C as measured through its own synthesiser, node DSP and service (decision 0061). Public flight-path reconstructions were not used.
@@ -691,21 +691,23 @@ Numbers so far. All are from simulated flights, and from the flights the values 
 | | Assumed sensor, 192 flights | Module C as measured, no false alarms, 96 flights |
 |---|---|---|
 | Heard drones that get a confirmed track | 165 of 178 | 85 of 87 |
-| Confirmation after the first detection, median | 42 s | 43 s |
-| Position error while heard, RMSE (median) | 234 m (102 m) | 657 m (259 m) |
-| Forecast error at 60 / 300 / 600 s, RMSE | 955 / 4,565 / 8,925 m | 1,881 / 7,617 / 14,643 m |
-| The same for a straight line (the baseline) | 1,025 / 5,393 / 10,230 m | 1,923 / 8,134 / 15,902 m |
-| 90 % region holds the truth at 60 / 300 / 600 s | 95 / 88 / 89 % | 87 / 82 / 82 % |
-| True target first in `threatened_sites` (straight line) | 70 % (60 %) | 63 % (57 %) |
+| Confirmation after the first detection, median | 44 s | 45 s |
+| Position error while heard, RMSE (median) | 193 m (97 m) | 665 m (247 m) |
+| Forecast error at 60 / 300 / 600 s, RMSE | 887 / 4,490 / 8,580 m | 1,889 / 7,500 / 14,355 m |
+| The same for a straight line (the baseline) | 985 / 5,446 / 9,928 m | 1,930 / 8,032 / 15,500 m |
+| 90 % region holds the truth at 60 / 300 / 600 s | 95 / 89 / 89 % | 87 / 84 / 84 % |
+| True target first in `threatened_sites` (straight line) | 69 % (57 %) | 61 % (57 %) |
 
-Against §12.5: the straight line is beaten at every horizon, by 7 % to 15 % with the assumed sensor and by 2 % to 8 % with Module C's. The 90 % cone is close to 90 % with the assumed sensor and too narrow with Module C's.
+Against §12.5: the straight line is beaten at every horizon, by 10 % to 18 % with the assumed sensor and by 2 % to 7 % with Module C's. The 90 % cone is close to 90 % with the assumed sensor and too narrow with Module C's.
 
 Not met or not done:
 - Small multirotors are not tracked: Module C hears them within about 300 m, never from two nodes for long enough.
-- With Module C's false-alarm rate, false tracks are confirmed: 4 in 28 simulated hours with 73 nodes (decision 0059).
+- With Module C's full false-alarm rate and no drone, the tracker publishes 2.4 false tracks a day on Module A's 199-node plan. It was 46 a day before decision 0071.
+- A sound source that stands still and that Module C calls a drone, such as a chainsaw heard by several nodes, gets a track (decision 0071).
+- Several drones at once with Module C's sensor: the right number of tracks in 94 of 132 runs. Two drones abreast within a few kilometres are often one track.
 - A quiet drone that one node hears at a time is not confirmed: the decoy in `tracker/out/module_c/`.
-- On Module A's node plan a drone is first heard two to three minutes before it hits. First run, 72 attacks on two sites: 95.8 % tracked at least 60 s before impact, median warning 142 s (decision 0062). The run over all 24 focus sites is not done.
-- Target naming on the real 229-site map has only that first run behind it: attacked site first 62 %, a site within 3 km first 84 %.
+- On Module A's node plan a drone is first heard two to three minutes before it hits. All 24 focus sites, 2,592 attacks, with the tracker as it was before decision 0071: 95.8 % tracked at least 60 s before impact, median warning 166 s. Module A's two-node rule on the same detections: 96.7 %, 175 s. Weakest sites: S-091 67.6 %, S-110 75.9 %, S-031 81.5 %. With decision 0071 only 72 attacks were flown: 94.4 % against 95.8 %.
+- Target naming on the real 229-site map, 60 s before impact, in the same 2,592 attacks: attacked site first 58 %, a site within 3 km of it first 82 %.
 
 ---
 

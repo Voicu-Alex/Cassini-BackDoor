@@ -180,7 +180,7 @@ def run_flight(seed: int, world: World, cfg: EvalConfig, forecasts: dict) -> dic
     out["n_false_alarms"] = sum(is_false_alarm(d) for d in dets)
     out["started"] = tracker.counts["initiated"]
     # confirmed tracks that never were the track nearest to the drone: duplicates and tracks made of false alarms
-    out["stray_confirmed"] = sum(1 for tr in tracker.tracks if tr.t_confirmed is not None and tr.uid not in followed
+    out["stray_confirmed"] = sum(1 for tr in tracker.tracks + tracker.ended if tr.t_confirmed is not None and tr.uid not in followed
                                  and "same drone" not in tr.reason)
     return out
 

@@ -15,7 +15,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` built (first pass, 199 nodes in three layers, decisions 0050, 0053) |
 | B Edge node and Kinéis uplink (`module_b/`) | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | built (firmware `Cassini_Drone_Node.ino`, `ABCL Converter.json`, `selftest.py`, `build.py`; `module_b/README.md`, decisions 0064 to 0067) |
 | C2/C3 Acoustic ML (`module_c/`) | Flavius | `detection` | 23-byte frame, velocity feedback | built (v0: trained on synthetic and public recordings, `module_c/README.md`) |
-| D Tracker (`tracker/`) | Voicu | `track`, velocity feedback, `replay.json` (proposed) | `detection`, `sites.geojson`; `sar_vessel_scan.csv` (not read yet, open point 13); `nodes_plan.geojson` (simulator and red team only) | built (first pass: run on simulated detections and on Module C's recorded ones, `tracker/README.md`, decisions 0056 to 0062) |
+| D Tracker (`tracker/`) | Voicu | `track`, velocity feedback, `replay.json` (proposed) | `detection`, `sites.geojson`; `sar_vessel_scan.csv` (not read yet, open point 13); `nodes_plan.geojson` (simulator and red team only) | built (first pass: run on simulated detections and on Module C's recorded ones, `tracker/README.md`, decisions 0056 to 0062 and 0071) |
 | E Fusion, alerts, dashboard | not assigned (plan §22.4; the plan suggests Omar for the map UI and Voicu for the server) | alerts, dashboard, damage report | `track`, `sites.geojson`, C1 files | planned |
 
 ## Hops
@@ -383,7 +383,7 @@ Built (first pass, `python -m dtrack.run --feedback`). JSON, one message per con
 | `track_id` | str | |
 | `lat`, `lon` | float | Where the drone is at `t_utc` |
 | `speed_mps` | float | Ground speed |
-| `heading_deg` | float | Course over the ground, clockwise from true north (assumed, open point 3) |
+| `heading_deg` | float | Course over the ground, clockwise from true north (open point 3, settled by decision 0067) |
 | `t_utc` | ISO UTC, milliseconds | The time the position and the velocity are valid for. Added as Flavius proposed (open point 9, decisions 0035 and 0061) |
 
 ```json
@@ -391,13 +391,13 @@ Built (first pass, `python -m dtrack.run --feedback`). JSON, one message per con
 ```
 
 ### `track` (hop 6)
-Built (first pass, `python -m dtrack.run`). JSON. One message per **confirmed** track every 2 s (`--period`). A track is published as long as it lives, also when it is no longer heard: it then moves on prediction alone, for up to 900 s after `last_heard_utc` (decision 0059). A track that is not confirmed is never published.
+Built (first pass, `python -m dtrack.run`). JSON. One message per **confirmed** track every 2 s (`--period`). A track is published as long as it lives, also when it is no longer heard: it then moves on prediction alone, for up to 900 s after `last_heard_utc` (decision 0059). A track that is not confirmed is never published. A track is confirmed once two nodes have each heard it three times, its speed is flyable, and it has been heard over 25 s or 12 times (decisions 0059 and 0071).
 | Field | Type | Meaning |
 |---|---|---|
 | `msg_type` | `"track"` | |
 | `track_id` | str | |
 | `t_utc` | ISO UTC, milliseconds | Time of the state |
-| `state` | `{lat, lon, alt_m, speed_mps, heading_deg}` | `alt_m` in the height system of `node_pos.alt_m`. `heading_deg`: course over the ground, clockwise from true north (assumed, open point 3) |
+| `state` | `{lat, lon, alt_m, speed_mps, heading_deg}` | `alt_m` in the height system of `node_pos.alt_m`. `heading_deg`: course over the ground, clockwise from true north (open point 3, settled by decision 0067) |
 | `cov_m` | 2 × 2 array | Covariance of the horizontal position. Module D writes m², rows and columns in the order east, north (decision 0058, open point 10) |
 | `class` | DroneClass | |
 | `p_real` | float 0–1 | Probability that the threat is real; the first term of the risk score. As built: `1 − Π(1 − c)` over the nodes that heard the track, at most 0.99 (decision 0059) |
@@ -439,7 +439,7 @@ Planned. Each rule below is what one module does with the data above. That is me
 | Noise gates 1 to 4: what makes a node send a frame, and what C rejects afterwards | B (gates 1–2), C (gates 3–4) | plan §10.4 (decision 0013) |
 | Noise gate 5: speed between nodes, and the ADS-B veto for known civil aircraft | D, with E | plan §10.4 |
 | Measurement noise that grows with degraded GNSS and low confidence | D | plan §12.3 |
-| When a track starts, when it is published (two nodes, the speed gate), when two tracks are one drone | D | plan §12.7 (decision 0059) |
+| When a track starts, which detections it takes, when it is published (two nodes, the speed gate, heard over 25 s or 12 times), when two tracks are one drone | D | plan §12.7 (decisions 0059 and 0071) |
 | Prediction cone, threatened site, probability of reaching it and ETA | D | plan §12.3 and §12.7 (decision 0060) |
 | Confirmation of a track by several nodes, and the combined confidence | E | plan §13.1 |
 | Payload-weighted risk score | E | plan §13.1 (decision 0014) |
