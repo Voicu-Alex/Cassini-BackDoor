@@ -526,34 +526,46 @@ Flavius's ML service unpacks the 23-byte Kinéis satellite frame into a **19-dim
 
 ### 11.4 Model Architecture (Flavius)
 
-- **Two-Stage / Dual-Head Classifier & Regressor:**
-  - **Mode A (Cloud Satellite Feature Classifier — Primary):** `LightGBM` / `RandomForest` / residual `MLP` trained on the exact **19-D feature vector** unpacked from Ciobo's 23-byte Kinéis packets (so training matches satellite inference 1:1).
-    - **Head 1 (5-Class Acoustic Target Classifier):** `drone_fixed_wing`, `drone_multirotor`, `aircraft_helicopter`, `vehicle_road`, `background_wind` (+ automatic false-alarm rejection if `imu_vibration` indicates pole shake).
-    - **Head 2 (Payload / Warhead Classifier & Confidence):** `armed_or_loaded` vs. `unloaded_or_decoy`, outputting `payload_conf` (`0.0–1.0`) and `est_rpm`.
-  - **Mode B (High-Res Spectrogram Teacher Model):** Lightweight 2D CNN / fine-tuned YAMNet on full 16 kHz log-mel + STFT spectrograms used both to benchmark information loss of the 23-byte quantization and for direct local audio evaluation.
+As built in `module_c/` (decisions 0030-0034; method in one screen in `module_c/README.md`):
+- **Node reference (`edge.py`).** A Python version of the node DSP of §10.4 turns audio into the exact 23-byte frames the cloud receives, so the heads train on what nodes send. Gates 1-2 are calibrated on training recordings (decision 0032).
+- **Features (`features.py`).** The 19 physical measurements of the frame are unpacked; the heads read 16 derived features that depend neither on loudness nor on geometry (harmonic ratios, THD, harmonic slope, band shape, tonality, peak width, crest, f0 and df0/dt). Doppler: invariant ratios, a straight-flight pass-by fit once the closest approach is past, or velocity feedback from Module D.
+- **Head 1 (DroneClass)** and **Head 2 (PayloadStatus)**: scikit-learn `HistGradientBoostingClassifier` (the GBDT family of LightGBM, without its OpenMP dependency), balanced class weights. Head 2 runs on drone classes only and says `unknown` below 0.60 confidence.
+- **Gates 3-4 (`gates.py`)** after head 1: RPM jitter (3a), stationary source for fixed-wing only (3b), ISO 9613-1 compensation when the distance is known (4a), elevation below 5° for nodes with direction finding (4b). The OSM road mask of 4b needs Module A's map and is not built.
+- **Mode B (full-audio check).** The same GBDT on 128 log-mel statistics of the full 1-s audio measures what the 23-byte frame loses; no CNN or YAMNet was trained.
 
 ### 11.5 Data (supervised learning & physics-based augmentation)
 
 | Dataset / Source | Content | Use |
 |---|---|---|
-| **Al-Emadi Drone Audio Dataset & DREGON** | Multirotor drone recordings at varying operating states | Baseline drone class & BPF tracking |
-| **ESC-50 & UrbanSound8K** | Wind, sea waves, rain, road vehicles, helicopters, aircraft, birds | Hard negatives for false-alarm testing |
-| **2-Stroke Piston Engine & Incident Audio** | 4-cylinder boxer (MD-550 / L550E class) vs. 2-cylinder hobby engine (DLE-60 class) & public incident clips | Fixed-wing Shahed vs. Gerbera decoy separation |
-| **Physics-Based Harmonic & Doppler Synthesizer** | Applies exact thrust-to-RPM scaling ($\sqrt{1 + M_p/M_0}$), dipole harmonic loading ($A_2/A_1, \text{THD}$), and moving-source Doppler trajectories $v_r(t)$ | Controlled training & benchmark evaluation for Loaded vs. Unloaded payload classification |
+| **Svanström et al. drone-detection audio (CC0)** | 90 outdoor 10-s clips: drone, helicopter, background | The only real drone recordings: train 001-020, test 021-030 |
+| **ESC-50 (CC BY-NC 3.0)** | 2,000 five-second clips in 50 classes: aircraft, engines, chainsaws, wind, waves, rain, bells, animals | Hard negatives; folds 1-4 train, fold 5 tests; 5-fold false-alarm rate |
+| **Physics synthesiser (`module_c/synth.py`)** | Shahed-class 4-cyl and Gerbera-class 2-cyl 2-stroke fixed-wing, loaded and empty multirotors ($\sqrt{1 + M_p/M_0}$), helicopter, light piston aircraft, ground engines; real pass-by Doppler, ISO 9613-1 absorption, coastal background | Fixed-wing and every payload label (no public recordings exist) |
+
+**Not used:** the Al-Emadi Drone Audio Dataset. Its licence forbids any security, surveillance or defence-related use, and its "unknown" class is ESC-50 cut into pieces (decision 0033). DREGON (microphones on the drone) and UrbanSound8K were not needed.
 
 ### 11.6 Outside judge for Module C (Flavius)
 
 - **C1 — Spaceborne YOLO11 Sentinel-1 SAR & H3 Forecaster (`Machine Learning/`):**
   - **YOLO11s Vessel Detector (Verified on 155 held-out test chips / 248 vessels):** `mAP@50 = 0.94`, `mAP@50-95 = 0.64`, box precision / recall `0.917 / 0.931` (local ONNX check), **`100%` vessel chip recall** (`100%` on AIS-dark vessels), **`0%` false alarms on empty sea** (decision 0028).
   - **Gradient-Boosted GNSS Jamming Spike Forecaster (scikit-learn HGB; verified on 8 held-out test weeks):** **`41.9%` precision@20** (vs. `14%` chance and `33.1%` best simple rule).
-- **C2 — Acoustic ML Head 1 (Drone Type Classifier):** Precision, Recall, and $F_1$-score on held-out recordings never seen in training + **False alarms per hour** on $\ge 1\text{ hour}$ of coastal wind/traffic/wave background audio. Target: **Drone recall $\ge 0.90$, $< 1$ false alarm per node per day** projected.
-- **C3 — Acoustic ML Head 2 (Payload / Warhead & Decoy Classifier) & 23-Byte Compression Fidelity:** Accuracy, ROC-AUC, and confusion matrix separating **`armed_or_loaded` (explosive payload / Shahed-136)** from **`unloaded_or_decoy` (empty quadcopter / Gerbera decoy)** across varying SNR ($0\text{ to }20\text{ dB}$) and approach speeds (testing Doppler invariance), plus 23-byte Kinéis feature vector vs. uncompressed 16 kHz audio ablation (`< 3%` accuracy drop).
+- **C2/C3 — measured by `python -I module_c/build.py` (`module_c/out/eval/report.md`), against the targets of §15:**
+
+| Check | Result | Target |
+|---|---|---|
+| Drone recall, real recordings never seen in training (34 frames) | 0.53 | ≥ 0.90: **missed** |
+| Drone recall, synthetic test passes | 0.95 | ≥ 0.90 |
+| False drone frames on real non-drone audio (ESC-50, 5-fold, 2.8 h) | 33 per hour; 2.5 per hour when 3 frames of one clip must agree | < 1 per node per day: **missed**; needs Module E's multi-node rule |
+| Armed or loaded vs decoy or empty (synthetic only) | 0.942 (fixed-wing 0.960, multirotor 0.905) | ≥ 0.85 (on synthetic data) |
+| 23-byte frame vs full 1-s audio, head 1 macro-F1 | real 0.59 vs 0.59; synthetic 0.95 vs 0.99 | < 3 % drop: met on real, **missed on synthetic** (3.9 points) |
+
+The payload numbers test the model against the physics that generated its data; no recording of a real Shahed, Gerbera or loaded drone was available to test against.
 
 ### 11.7 Deliverables (Flavius)
 
 - **Space Intelligence Package (`Machine Learning/`):** Trained `blacksea_vessel_yolo11s.onnx` detector, `sar_vessel_scan.csv` dark-ship detections, `docs/img/rfi_frequency_map.png` radar-jamming map, and `next_week_watchlist.csv` H3 forecast.
-- **Tactical Post-Satellite Acoustic ML Package:** Trained Dual-Head Acoustic ML model (Drone Type + Payload/Warhead Analyzer) consuming Ciobo's unpacked 23-byte Kinéis satellite data.
-- Live inference pipeline emitting `§14.1` Detection JSON messages (including `extra.payload_assessment`) to Voicu's tracker (Module D), plus evaluation charts.
+- **Tactical Post-Satellite Acoustic ML Package (`module_c/`):** trained heads (`models/head1.joblib`, `models/head2.joblib`), the reference node DSP and synthesiser that produced their data, and the evaluation (`out/eval/report.md`, charts).
+- **Live inference:** `module_c/service.py` turns 23-byte frames (replay file or `AT+TX` lines from the USB serial bridge) into `detection` JSON lines for Module D; `module_c/demo.py` replays a Gerbera-class decoy and a Shahed-class armed pass over node AC-03 for the demo (§17 step 5).
+- **TDOA solver** (`module_c/tdoa.py`, with Ciobo): least squares with covariance; not wired into `detection` until open point 2 is settled.
 
 ---
 
