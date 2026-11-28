@@ -25,13 +25,14 @@
   "drone_multirotor",
   "vehicle_road"
  ],
+ "real_sample_weight": 3.0,
  "payload_min_conf": 0.6,
  "sklearn": "1.9.1",
- "trained_utc": "2026-11-28T14:39:50Z",
+ "trained_utc": "2026-11-28T14:53:46Z",
  "training_frames": {
-  "synthetic": 11472,
+  "synthetic": 11425,
   "real": 1201,
-  "head2_synthetic_drones": 3780
+  "head2_synthetic_drones": 3733
  },
  "synthetic_events_per_kind": {
   "train": 60,

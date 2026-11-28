@@ -4,8 +4,8 @@ Two synthetic passes over node AC-03 (Port of Constanța), 9 °C, 82 % humidity.
 
 | Pass | Frames sent | Class (majority) | Payload (majority) | Mean payload confidence | f0 observed -> source | Rule of decision 0014 |
 |---|---|---|---|---|---|---|
-| gerbera (7800 rpm, truth) | 15 | drone_fixed_wing (15/15) | unloaded_or_decoy (15/15) | 1.00 | 140.2 Hz -> 130.7 Hz (est. 7844 rpm) | Warning (yellow): decoy or empty drone |
-| shahed (5800 rpm, truth) | 30 | drone_fixed_wing (30/30) | armed_or_loaded (30/30) | 1.00 | 217.1 Hz -> 193.8 Hz (est. 5814 rpm) | Alert (red): armed or loaded drone |
+| gerbera (7800 rpm, truth) | 15 | drone_fixed_wing (14/15) | unloaded_or_decoy (14/14) | 1.00 | 140.2 Hz -> 130.7 Hz (est. 7844 rpm) | Warning (yellow): decoy or empty drone |
+| shahed (5800 rpm, truth) | 30 | drone_fixed_wing (30/30) | armed_or_loaded (30/30) | 1.00 | 108.6 Hz -> 96.9 Hz (est. 5815 rpm) | Alert (red): armed or loaded drone |
 
 The alert level is Module E's decision (plan §13.1); the last column only applies the rule written in decision 0014 to Module C's output.
 
@@ -32,22 +32,22 @@ Example `detection` (first frame of the Shahed pass):
   "health": "ok"
  },
  "class": "drone_fixed_wing",
- "class_conf": 0.984,
+ "class_conf": 0.999,
  "bearing_deg": 92.0,
  "bearing_sigma_deg": 13.0,
  "elevation_deg": 14.0,
  "tdoa_ref": "evt-000042",
  "extra": {
-  "f0_obs_hz": 217.1,
-  "f0_dedoppler_hz": 217.1,
-  "est_rpm": 6513,
+  "f0_obs_hz": 108.6,
+  "f0_dedoppler_hz": 108.6,
+  "est_rpm": 6516,
   "c_sound_mps": 336.8,
-  "thd_ratio": 0.978,
+  "thd_ratio": 2.901,
   "payload_assessment": {
    "status": "armed_or_loaded",
-   "confidence": 0.999,
+   "confidence": 1.0,
    "est_load_category": "heavy_warhead_40_50kg",
-   "decoy_probability": 0.001
+   "decoy_probability": 0.0
   }
  }
 }
