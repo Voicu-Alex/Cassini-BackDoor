@@ -1,5 +1,5 @@
 """Module A: critical-site risk map for Dobrogea. Run from the repo root: python module_a/build.py
-Method: module_a/README.md. Decisions: docs/decisions/0019-0024."""
+Method: module_a/README.md. Decisions: docs/decisions/0019-0027 and 0036-0040."""
 import csv, glob, json, math, sys, time, zipfile
 from pathlib import Path
 
@@ -14,8 +14,11 @@ A = Path(__file__).resolve().parent
 ROOT, RAW, OUT = A.parent, A / "raw", A / "out"
 ML = ROOT / "Machine Learning" / "data"
 RNG = np.random.default_rng(42)
+RNG_B = np.random.default_rng(7)  # bootstrap CIs, kept apart so the Monte Carlo draws don't change
 N_MC = 10_000
 CUTOFF = "2026-08-01"
+DATA_END = "2026-11-27"  # end of the C1 run; ages and the zone window count back from here
+HALF_LIFE, ZONE_DAYS, ZONE_KM = 60, 30, 15  # decision 0040, placeholders
 
 TO_UTM = Transformer.from_crs(4326, 32635, always_xy=True).transform  # CONTRACTS: metric work in UTM 35N
 TO_MOLL = Transformer.from_crs(32635, "ESRI:54009", always_xy=True).transform  # GHSL grid
@@ -33,8 +36,15 @@ Q_SITES = f"""[out:json][timeout:240];{AREA}(
  nwr["name"~"^Portul"](area.d); nwr["military"="airfield"](area.d);
  nwr["amenity"="hospital"](area.d); nwr["barrier"="border_control"](area.d);
  way["bridge"="yes"]["highway"~"motorway|trunk|primary"](area.d); way["bridge"="yes"]["railway"="rail"](area.d);
-);out tags geom;"""
+);out body geom;"""
 Q_PLACES = f'[out:json][timeout:120];{AREA}node["place"~"city|town|village"](area.d);out body;'
+NEPTUN_IDS = (1551365072, 1551365079)  # decision 0038: unconfirmed Neptun Deep onshore near Tuzla
+Q_EXTRA = (f'[out:json][timeout:180];{AREA}(nwr["landuse"="harbour"](area.d);nwr["industrial"="shipyard"](area.d);'
+           f'way(id:{",".join(map(str, NEPTUN_IDS))}););out body geom;')
+UA_BBOX = "(45.15,28.15,45.55,29.80)"  # Ukrainian Danube bank: Reni, Izmail, Kiliia, Vylkove, Ust-Dunaisk (judge 5)
+Q_UA = Q_SITES.replace(AREA, "").replace(
+    ");out body geom;", ' nwr["landuse"="harbour"](area.d); nwr["industrial"="shipyard"](area.d);\n);out body geom;'
+).replace("(area.d)", UA_BBOX)
 GHSL = ("https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/GHSL/GHS_POP_GLOBE_R2023A/GHS_POP_E2025_GLOBE_R2023A_54009_100/"
         "V1-0/tiles/GHS_POP_E2025_GLOBE_R2023A_54009_100_V1_0_R4_C21.zip")
 
@@ -108,6 +118,8 @@ def category(t):
         return {"nuclear": "nuclear_plant", "solar": "solar_farm", "gas": "thermal_plant", "oil": "thermal_plant",
                 "coal": "thermal_plant"}.get(src)
     ind, mm = t.get("industrial", ""), t.get("man_made", "")
+    if t.get("landuse") == "harbour" or ind == "shipyard":
+        return "port"  # decision 0038
     if ind == "refinery" or (ind == "oil" and "rafin" in name):
         return "refinery"
     if ind in ("oil", "fuel"):
@@ -180,6 +192,7 @@ def parts(g):
 KEEP = {  # minimum size after merge (shortcut: drops minor assets, see decision 0021)
     "solar_farm": lambda g: g.area >= 10e4, "wastewater_plant": lambda g: g.area >= 1e4,
     "water_treatment": lambda g: g.area >= 0.5e4, "gas_facility": lambda g: g.area >= 1e4,
+    "thermal_plant": lambda g: g.area >= 1e4,  # drops district-heating substations ("punct termic"), decision 0039
     "bridge": lambda g: g.length / 2 >= 300,
 }
 
@@ -248,16 +261,22 @@ def criteria(s, grid, military):
     return crit
 
 
-# ---------------------------------------------------------------- threat surface (decision 0023)
+
+
+# ---------------------------------------------------------------- threat surface (decisions 0023, 0037)
 BORDER = [(45.47, 28.21), (45.44, 28.30), (45.30, 28.43), (45.24, 28.62), (45.22, 28.72), (45.33, 28.85),
           (45.42, 29.29), (45.40, 29.59), (45.43, 29.73)]  # shortcut: hand-traced Danube/Chilia border, ~1 km accuracy
 COAST = [(45.43, 29.73), (45.16, 29.73), (44.90, 29.62), (44.68, 29.00), (44.50, 28.80), (44.34, 28.70),
          (44.17, 28.66), (44.03, 28.64), (43.80, 28.59), (43.74, 28.58)]  # shortcut: hand-traced coast
 BORDER_L = transform(TO_UTM, LineString([(lon, lat) for lat, lon in BORDER]))
 COAST_L = transform(TO_UTM, LineString([(lon, lat) for lat, lon in COAST]))
+UA_SIDE = Polygon([(lon, lat) for lat, lon in BORDER if lon >= 28.24] + [(29.9, 46.0), (28.24, 46.0)])  # north of the
+# border line and east of the Prut mouth, so Giurgiulești (Moldova) is left out
 GENERIC = ("Danube River, Romania (general)", "Danube, Romania (general)", "Danube Delta, Romania (general)", "(unresolved)")
 CONF_W = {"high": 1.0, "medium": 0.6, "low": 0.3}
 H_KM, FLOOR = 20.0, 0.2  # GDELT places county-level news at the town centre, so the kernel is wide
+REACH_W = (0.4, 0.2, 0.2, 0.2)  # border/coast, C1 watchlist, C1 hotspots, dark vessels (decision 0037, placeholder)
+MIX = 0.8  # T mixes 0.8 Reach + 0.2 Spillover (decision 0037, placeholder)
 
 
 def load_incidents():
@@ -272,41 +291,51 @@ def load_incidents():
 
 
 def load_cells():
-    """C1 forecast and hotspot cells as (x, y, weight 0-1)."""
-    watch = [(*TO_UTM(float(r["centroid_lon"]), float(r["centroid_lat"])), float(r["expected_hit_rate"] or 0))
-             for r in csv.DictReader(open(ML / "outputs" / "next_week_watchlist.csv", encoding="utf-8"))
+    """C1 watchlist cells, hotspot cells and dark vessels as arrays of (x, y, weight 0-1)."""
+    rd = lambda f: csv.DictReader(open(ML / "outputs" / f, encoding="utf-8"))
+    xy = lambda r, la="centroid_lat", lo="centroid_lon": TO_UTM(float(r[lo]), float(r[la]))
+    watch = [(*xy(r), float(r["expected_hit_rate"] or 0)) for r in rd("next_week_watchlist.csv")
              if r["target"] in ("incident", "drone")]
-    hot = [(*TO_UTM(float(r["centroid_lon"]), float(r["centroid_lat"])), float(r["hotspot_score"] or 0) / 100)
-           for r in csv.DictReader(open(ML / "outputs" / "h3_hotspots.csv", encoding="utf-8"))]
-    return np.array(watch), np.array(hot)
+    hot = [(*xy(r), float(r["hotspot_score"] or 0) / 100) for r in rd("h3_hotspots.csv")]
+    dark = [(*xy(r, "lat", "lon"), 1.0) for r in rd("sar_vessel_scan.csv")
+            if r["ais_checked"] == "True" and r["ais_matched"] == "False" and "(control)" not in r["target"]]
+    return [np.array(c, dtype=float).reshape(-1, 3) for c in (watch, hot, dark)]
 
 
 def d2_km(xy, pts):
     return ((xy[:, None, 0] - pts[None, :, 0]) ** 2 + (xy[:, None, 1] - pts[None, :, 1]) ** 2) / 1e6
 
 
-class Threat:
-    """T at a set of points; recomputed cheaply for any bandwidth and floor."""
+def norm(v):
+    return v / v.max() if v.max() > 0 else v
 
-    def __init__(self, xy, incidents, watch, hot, use_cells=True):
-        inc = np.array([(x, y, w) for x, y, w, _ in incidents]) if incidents else np.zeros((0, 3))
+
+class Threat:
+    """Reach, Spillover and their mix T at a set of points; cheap to recompute for any bandwidth and floor."""
+
+    def __init__(self, xy, incidents, cells, ref=DATA_END):
+        from datetime import date
+        age = lambda d: (date.fromisoformat(ref) - date.fromisoformat(d)).days
+        inc = np.array([(x, y, w * 0.5 ** (age(d) / HALF_LIFE)) for x, y, w, d in incidents]).reshape(-1, 3)
         self.di, self.wi = d2_km(xy, inc[:, :2]), inc[:, 2]
-        self.dw, self.ww = d2_km(xy, watch[:, :2]), watch[:, 2]
-        self.dh, self.wh = d2_km(xy, hot[:, :2]), hot[:, 2]
+        self.cells = [(d2_km(xy, c[:, :2]), c[:, 2]) for c in cells]
         pts = [Point(p) for p in xy]
         self.db = np.array([BORDER_L.distance(p) for p in pts]) / 1e3
         self.dc = np.array([COAST_L.distance(p) for p in pts]) / 1e3
-        self.use_cells = use_cells
 
-    def __call__(self, h=H_KM, floor=FLOOR):
-        k = lambda d2: np.exp(-d2 / (2 * h * h))
-        kde = k(self.di) @ self.wi
-        raw = 0.5 * kde / max(kde.max(), 1e-9)
-        if self.use_cells:  # back-test drops the cells: they were built from the whole year (leakage)
-            kc = lambda d2: np.exp(-d2 / (2 * max(h, 30.0) ** 2))  # an H3 res-4 cell is ~22 km across
-            raw = raw + 0.15 * (kc(self.dw) * self.ww).max(1) + 0.15 * (kc(self.dh) * self.wh).max(1)
-        raw = raw + 0.2 * np.maximum(np.exp(-self.db / 30), 0.6 * np.exp(-self.dc / 30))
-        return floor + (1 - floor) * raw / raw.max()
+    def spill(self, h=H_KM):
+        return norm(np.exp(-self.di / (2 * h * h)) @ self.wi)
+
+    def reach(self, h=H_KM):
+        hc = max(h, 30.0)  # an H3 res-4 cell is ~22 km across
+        parts = [np.maximum(np.exp(-self.db / 30), 0.6 * np.exp(-self.dc / 30))]
+        parts += [(np.exp(-d2 / (2 * hc * hc)) * w).max(1) if w.size else np.zeros(len(self.db)) for d2, w in self.cells]
+        return norm(sum(k * p for k, p in zip(REACH_W, parts)))
+
+    def __call__(self, h=H_KM, floor=FLOOR, reach=None, spill=None):
+        r = self.reach(h) if reach is None else reach
+        s = self.spill(h) if spill is None else spill
+        return floor + (1 - floor) * norm(MIX * r + (1 - MIX) * s)
 
 
 # ---------------------------------------------------------------- weights (decision 0020)
@@ -339,19 +368,53 @@ def ahp():
 
 # ---------------------------------------------------------------- score
 W7 = 0.1
+NAMES = {"Reach": "reach", "Spillover": "spillover", "C1": "population", "C2": "hazard", "C3": "value",
+         "C4": "cascade", "C6": "protection", "C7": "symbolic"}
 
 
-def score(C1, C2, C3, C4, C6, C7, T, w):
-    cons = w[0] * C1 + w[1] * C2 + w[2] * C3 + w[3] * C4
-    return 100 * ((1 - W7) * T * cons * (1 - 0.5 * C6) + W7 * C7)
+def cons_need(C, w):
+    return (w[0] * C["C1"] + w[1] * C["C2"] + w[2] * C["C3"] + w[3] * C["C4"]) * (1 - 0.5 * C["C6"])
 
 
-def score_additive(C1, C2, C3, C4, C6, C7, T):
-    return 100 * (0.25 * C1 + 0.20 * C2 + 0.15 * C3 + 0.15 * C4 + 0.15 * T + 0.05 * (1 - C6) + 0.05 * C7)
+def score(C, T, w, w7=W7):
+    return 100 * ((1 - w7) * T * cons_need(C, w) + w7 * C["C7"])
+
+
+def score_additive(C, T):
+    return 100 * (0.25 * C["C1"] + 0.20 * C["C2"] + 0.15 * C["C3"] + 0.15 * C["C4"] + 0.15 * T
+                  + 0.05 * (1 - C["C6"]) + 0.05 * C["C7"])
+
+
+def variant(term, C, R, Sp, threat, w, how="drop"):
+    """Score with one term dropped (ablation) or set to its median (counterfactual for the 'why' line)."""
+    C, R, Sp, w, w7 = dict(C), R, Sp, np.array(w, float), W7
+    if how == "median":
+        if term == "Reach":
+            R = np.full_like(R, np.median(R))
+        elif term == "Spillover":
+            Sp = np.full_like(Sp, np.median(Sp))
+        else:
+            C[term] = np.full_like(C[term], np.median(C[term]))
+    elif term == "Reach":
+        R = np.zeros_like(R)
+    elif term == "Spillover":
+        Sp = np.zeros_like(Sp)
+    elif term in ("C1", "C2", "C3", "C4"):
+        w[int(term[1]) - 1] = 0
+        w = w / w.sum()
+    elif term == "C6":
+        C["C6"] = np.zeros_like(C["C6"])
+    elif term == "C7":
+        w7 = 0.0
+    return score(C, threat(reach=R, spill=Sp), w, w7)
 
 
 def tiers(S, t1, t2, override):
     return np.where(override | (S >= t1), 1, np.where(S >= t2, 2, 3))
+
+
+def qtiers(S, override):
+    return tiers(S, np.percentile(S, 85), np.percentile(S, 50), override)
 
 
 def auc(score_, label):
@@ -364,11 +427,47 @@ def auc(score_, label):
     return float((r[pos].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
 
 
+def boot(scores, label, n=2000):
+    """95% bootstrap CIs (resampling sites) for each AUC, and for AUC(first) - AUC(k), paired."""
+    idx = RNG_B.integers(0, len(label), (n, len(label)))
+    a = np.array([[auc(s[i], label[i]) for s in scores] for i in idx])
+    a = a[~np.isnan(a).any(1)]
+    ci = lambda v: (float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5)))
+    return [ci(a[:, k]) for k in range(len(scores))], [ci(a[:, 0] - a[:, k]) for k in range(len(scores))]
+
+
+def redteam(C, dl, tier):
+    attack = (0.4 * C["C2"] + 0.3 * C["C3"] + 0.3 * C["C7"]) * np.exp(-dl / 40)
+    at = qtiers(attack, np.zeros(len(attack), bool))
+    return at, [i for i in range(len(tier)) if abs(int(at[i]) - int(tier[i])) >= 2]
+
+
+def criteria_arrays(sites):
+    col = lambda k: np.array([s[k] for s in sites], dtype=float)
+    pop, area, n = col("pop"), np.array([s["geom"].area for s in sites]), len(sites)
+    C = {k: col(k) for k in ("C2", "C4", "C6", "C7")}
+    C["C1"] = np.log1p(pop) / np.log1p(max(pop.max(), 1))
+    C["C3"] = 0.5 * col("C3") + 0.5 * (np.argsort(np.argsort(area)) / max(n - 1, 1))  # category value + size percentile
+    return C
+
+
+def extra_elements():
+    """Harbours, shipyards and the unconfirmed Tuzla site (decision 0038); the two Tuzla ways become one site."""
+    els = overpass(Q_EXTRA, RAW / "osm_extra.json")
+    tuzla = [e for e in els if e["id"] in NEPTUN_IDS]
+    els = [e for e in els if e["id"] not in NEPTUN_IDS]
+    if tuzla:
+        els.append({"type": "relation", "id": 0, "members": [{"type": "way", "role": "outer", "geometry": e["geometry"]}
+                                                             for e in tuzla],
+                    "tags": {"industrial": "gas", "name": "industrial site near Tuzla (unconfirmed Neptun Deep onshore)"}})
+    return els
+
+
 # ---------------------------------------------------------------- main
 def main():
     RAW.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
-    elements = overpass(Q_SITES, RAW / "osm.json")
+    elements = overpass(Q_SITES, RAW / "osm.json") + extra_elements()
     places = [e for e in overpass(Q_PLACES, RAW / "places.json") if "name" in e.get("tags", {})]
     grid = population_grid()
     sites, military = sites_from_osm(elements)
@@ -380,21 +479,16 @@ def main():
         s.update(criteria(s, grid, military))
     sites.sort(key=lambda s: (s["category"], s["name"]))
     n = len(sites)
-    col = lambda k: np.array([s[k] for s in sites], dtype=float)
-    pop = col("pop")
-    C1 = np.log1p(pop) / np.log1p(pop.max())
-    C2, C3b, C4, C6, C7 = col("C2"), col("C3"), col("C4"), col("C6"), col("C7")
-    area = np.array([s["geom"].area for s in sites])
-    C3 = 0.5 * C3b + 0.5 * (np.argsort(np.argsort(area)) / max(n - 1, 1))  # category value + size percentile
-    override = (col("C2") >= 1.0) | ((C2 >= 0.9) & (C1 >= 0.7))  # nuclear, and plan §9.4 override
+    C = criteria_arrays(sites)
+    override = (C["C2"] >= 1.0) | ((C["C2"] >= 0.9) & (C["C1"] >= 0.7))  # nuclear, and plan §9.4 override
 
     xy = np.array([s["geom"].centroid.coords[0] for s in sites])
-    incidents = load_incidents()
-    watch, hot = load_cells()
-    threat = Threat(xy, incidents, watch, hot)
-    T = threat()
+    incidents, cells = load_incidents(), load_cells()
+    threat = Threat(xy, incidents, cells)
+    R, Sp = threat.reach(), threat.spill()
+    T = threat(reach=R, spill=Sp)
     w, cr, n_ahp = ahp()
-    S = score(C1, C2, C3, C4, C6, C7, T, w)
+    S = score(C, T, w)
     t1, t2 = np.percentile(S, 85), np.percentile(S, 50)  # decision 0022: tiers by quantile of the base run
     tier = tiers(S, t1, t2, override)
 
@@ -404,11 +498,17 @@ def main():
     W = RNG.dirichlet(w * 50, N_MC)
     H, F = RNG.uniform(12, 30, N_MC), RNG.uniform(0.1, 0.3, N_MC)
     for i in range(N_MC):
-        Si = score(C1, C2, C3, C4, C6, C7, threat(H[i], F[i]), W[i])
+        Si = score(C, threat(H[i], F[i]), W[i])
         ranks[i] = np.argsort(np.argsort(-Si)) + 1
         in_t1 += tiers(Si, t1, t2, override) == 1
     p_t1 = in_t1 / N_MC
     r05, r95 = np.percentile(ranks, 5, axis=0).astype(int), np.percentile(ranks, 95, axis=0).astype(int)
+
+    # "why" line: the two terms whose change to the regional median would cut the score the most
+    delta = np.stack([S - variant(t, C, R, Sp, threat, w, "median") for t in NAMES], axis=1)
+    val = {"Reach": R, "Spillover": Sp, **C}
+    keys = list(NAMES)
+    why = [", ".join(f"{NAMES[keys[k]]} {val[keys[k]][i]:.2f}" for k in np.argsort(-delta[i])[:2]) for i in range(n)]
 
     # sites.geojson, exactly the contract (docs/CONTRACTS.md, hop 2)
     feats = []
@@ -416,21 +516,25 @@ def main():
         geom = transform(UTM_TO_LL, s["geom"]).simplify(0.00005)
         feats.append({"type": "Feature", "geometry": mapping(geom), "properties": {
             "site_id": f"S-{i + 1:03d}", "name": s["name"], "category": s["category"],
-            "C": {"C1": round(C1[i], 3), "C2": C2[i], "C3": round(C3[i], 3), "C4": C4[i], "C5": round(T[i], 3),
-                  "C6": C6[i], "C7": C7[i]},
+            "C": {"C1": round(C["C1"][i], 3), "C2": C["C2"][i], "C3": round(C["C3"][i], 3), "C4": C["C4"][i],
+                  "C5": round(T[i], 3), "C6": C["C6"][i], "C7": C["C7"][i]},
             "score": round(float(S[i]), 2), "tier": int(tier[i]), "rank_p05": int(r05[i]), "rank_p95": int(r95[i]),
             "p_tier1": round(float(p_t1[i]), 3), "ring_m": {1: 5000, 2: 3000, 3: 1000}[int(tier[i])]}})
     fc = {"type": "FeatureCollection", "features": feats}
     validate(fc)
     (OUT / "sites.geojson").write_text(json.dumps(fc, ensure_ascii=False), encoding="utf-8")
 
-    spill = spillover(places, grid, incidents, watch, hot)
+    spill = spillover(places, grid, incidents, cells)
     (OUT / "spillover.geojson").write_text(json.dumps(spill, ensure_ascii=False), encoding="utf-8")
+    zones = zones_of_interest(sites, xy, tier, incidents)
+    (OUT / "zones_of_interest.geojson").write_text(json.dumps(zones, ensure_ascii=False), encoding="utf-8")
 
-    report = judges(sites, xy, C1, C2, C3, C4, C6, C7, S, tier, p_t1, threat, incidents, watch, hot, w, cr, n_ahp,
-                    t1, t2, override, r05, r95)
+    ctx = dict(sites=sites, xy=xy, C=C, R=R, Sp=Sp, T=T, S=S, tier=tier, p_t1=p_t1, r05=r05, r95=r95, threat=threat,
+               incidents=incidents, cells=cells, w=w, cr=cr, n_ahp=n_ahp, t1=t1, t2=t2, override=override, why=why,
+               grid=grid)
+    report = judges(ctx)
     (OUT / "report.md").write_text(report, encoding="utf-8")
-    make_map(fc, military, spill, watch, hot, incidents)
+    make_map(fc, military, spill, cells, incidents, why, zones)
     print(report)
 
 
@@ -452,14 +556,14 @@ def validate(fc):
         assert 27 < lon < 30.5 and 43.5 < lat < 45.8
 
 
-def spillover(places, grid, incidents, watch, hot):
-    """Settlements near the Danube border scored by population x T (decision 0024)."""
+def spillover(places, grid, incidents, cells):
+    """Settlements near the Danube border scored by population x Spillover (decisions 0024, 0037)."""
     pts = [(p, Point(TO_UTM(p["lon"], p["lat"]))) for p in places]
     pts = [(p, q) for p, q in pts if BORDER_L.distance(q) <= 20_000 and p["tags"].get("place") in ("village", "town", "city")]
     if not pts:
         return {"type": "FeatureCollection", "features": []}
     xy = np.array([q.coords[0] for _, q in pts])
-    T = Threat(xy, incidents, watch, hot)()
+    T = Threat(xy, incidents, cells).spill()
     pop = np.array([pop_within(q.buffer(1000), grid) for _, q in pts])
     sc = 100 * T * np.log1p(pop) / np.log1p(max(pop.max(), 1))
     feats = [{"type": "Feature", "geometry": {"type": "Point", "coordinates": [p["lon"], p["lat"]]},
@@ -471,60 +575,152 @@ def spillover(places, grid, incidents, watch, hot):
     return {"type": "FeatureCollection", "features": feats}
 
 
-def judges(sites, xy, C1, C2, C3, C4, C6, C7, S, tier, p_t1, threat, incidents, watch, hot, w, cr, n_ahp, t1, t2, override,
-           r05, r95):
-    Tfull = threat()
-    L = [f"# Module A run report\n\nSites: {len(sites)}. Tier thresholds (85th / 50th percentile of the base score): "
-         f"{t1:.1f} / {t2:.1f}. Tiers: " + ", ".join(f"T{k}={int((tier == k).sum())}" for k in (1, 2, 3)) + ".\n"]
-    # Judge 1: time-split back-test
-    pre = [r for r in incidents if r[3] < CUTOFF]
-    post = np.array([(x, y) for x, y, _, d in incidents if d >= CUTOFF])
-    Tp = Threat(xy, pre, watch, hot, use_cells=False)()
+def zones_of_interest(sites, xy, tier, incidents):
+    """Sites with a filtered incident within ZONE_KM in the last ZONE_DAYS (decision 0040). Not part of the score."""
+    from datetime import date, timedelta
+    start = (date.fromisoformat(DATA_END) - timedelta(days=ZONE_DAYS)).isoformat()
+    recent = [(x, y, d) for x, y, _, d in incidents if start <= d <= DATA_END]
+    feats = []
+    if recent:
+        dist = np.sqrt(d2_km(xy, np.array([(x, y) for x, y, _ in recent])))
+        for i in np.where(dist.min(1) <= ZONE_KM)[0]:
+            near = dist[i] <= ZONE_KM
+            lon, lat = UTM_TO_LL(*xy[i])
+            feats.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(lon, 5), round(lat, 5)]},
+                          "properties": {"site_id": f"S-{i + 1:03d}", "name": sites[i]["name"], "tier": int(tier[i]),
+                                         "incidents_window": int(near.sum()),
+                                         "last_incident_utc": max(d for (_, _, d), k in zip(recent, near) if k),
+                                         "nearest_km": round(float(dist[i].min()), 1)}})
+    return {"type": "FeatureCollection", "window_start_utc": start, "window_end_utc": DATA_END, "features": feats}
+
+
+def strike_check(w, grid):
+    """Judge 5 data: Ukrainian-bank assets scored by Cons x Need, labelled struck if a sourced strike lies within 200 m."""
+    ref = A / "ref" / "ukraine_danube_strikes.csv"
+    if not ref.exists():
+        return None
+    rows = list(csv.DictReader(open(ref, encoding="utf-8")))
+    assets, _ = sites_from_osm(overpass(Q_UA, RAW / "osm_ua.json"))
+    assets = [a for a in assets if UA_SIDE.contains(transform(UTM_TO_LL, a["geom"].centroid))]
+    for a in assets:
+        a.update(criteria(a, grid, []))
+    pts = [Point(TO_UTM(float(r["lon"]), float(r["lat"]))) for r in rows]
+    label = np.array([any(a["geom"].distance(p) <= 200 for p in pts) for a in assets], int)
+    located = sum(any(a["geom"].distance(p) <= 200 for a in assets) for p in pts)
+    return dict(assets=assets, C=criteria_arrays(assets), label=label, n_rows=len(rows), located=located)
+
+
+def fmt(v, ci):
+    return f"{v:.3f} [{ci[0]:.3f}, {ci[1]:.3f}]"
+
+
+def judges(c):
+    sites, xy, C, S, tier, threat, w = c["sites"], c["xy"], c["C"], c["S"], c["tier"], c["threat"], c["w"]
+    L = [f"# Module A run report\n\nPass bars pre-registered in decision 0036. AUCs carry 95% bootstrap CIs "
+         f"(2,000 resamples of sites).\n\nSites: {len(sites)}. Tier thresholds (85th / 50th percentile of the base score): "
+         f"{c['t1']:.1f} / {c['t2']:.1f}. Tiers: " + ", ".join(f"T{k}={int((tier == k).sum())}" for k in (1, 2, 3)) + ".\n"]
+    verdict = {}
+
+    # Judge 1: Spillover term only, time split
+    pre = [r for r in c["incidents"] if r[3] < CUTOFF]
+    post = np.array([(x, y) for x, y, _, d in c["incidents"] if d >= CUTOFF]).reshape(-1, 2)
+    sp_pre = Threat(xy, pre, c["cells"], ref=CUTOFF).spill()
     label = (np.sqrt(d2_km(xy, post)).min(1) <= 15).astype(int) if len(post) else np.zeros(len(xy), int)
-    new, add = score(C1, C2, C3, C4, C6, C7, Tp, w), score_additive(C1, C2, C3, C4, C6, C7, Tp)
-    a = {"new score (T x Cons)": auc(new, label), "additive §9.4 score": auc(add, label),
-         "distance to border only": auc(-threat.db, label), "T alone (pre-cutoff)": auc(Tp, label)}
-    L.append(f"## Judge 1: time-split back-test\n\nT built from {len(pre)} incidents before {CUTOFF}; label = a filtered "
-             f"incident after the cutoff within 15 km ({len(post)} incidents, {label.sum()} of {len(label)} sites positive). "
-             "C1 watchlist and hotspot cells are left out of T here, because they were built from the whole year.\n\n"
-             "| Ranking | AUC |\n|---|---|\n" + "".join(f"| {k} | {v:.3f} |\n" for k, v in a.items()))
-    passed = a["new score (T x Cons)"] > max(a["additive §9.4 score"], a["distance to border only"])
-    L.append(f"\n**{'PASS' if passed else 'FAIL'}**: the new score {'beats' if passed else 'does not beat'} both baselines. "
-             "The label measures where incidents happen, not what they would damage; the consequence term is not "
-             "meant to predict location, so a gap between 'T alone' and the new score is expected.\n")
+    rows = {"Spillover (pre-cutoff incidents)": sp_pre, "distance to border only": -threat.db,
+            "full site score (info; Reach uses whole-year C1 cells)": S}
+    a = {k: auc(v, label) for k, v in rows.items()}
+    ci, dci = boot(list(rows.values()), label)
+    verdict[1] = a["Spillover (pre-cutoff incidents)"] > a["distance to border only"]
+    L.append(f"\n## Judge 1: Spillover back-test\n\nSpillover built from {len(pre)} incidents before {CUTOFF}; label = a "
+             f"filtered incident after the cutoff within 15 km ({len(post)} incidents, {label.sum()} of {len(label)} sites "
+             "positive).\n\n| Ranking | AUC [95% CI] | Spillover minus this [95% CI] |\n|---|---|---|\n"
+             + "".join(f"| {k} | {fmt(a[k], ci[j])} | {'' if j == 0 else f'{dci[j][0]:+.3f} to {dci[j][1]:+.3f}'} |\n"
+                       for j, k in enumerate(rows))
+             + f"\n**{'PASS' if verdict[1] else 'FAIL'}** (bar: Spillover AUC above distance-to-border). "
+             + ("The paired CI of the difference includes 0, so the edge is not significant.\n" if dci[1][0] <= 0 <= dci[1][1]
+                else "\n"))
+
     # Judge 2
     t1m = tier == 1
-    robust = float((p_t1[t1m] > 0.9).mean()) if t1m.any() else float("nan")
-    L.append(f"## Judge 2: stability and consistency\n\nTier 1 sites with p_tier1 > 0.9: {robust:.0%} "
-             f"({'PASS' if robust >= 0.8 else 'FAIL'}, target 80%).\n\n"
-             + (f"AHP from {n_ahp} team matrices: CR = {cr:.3f} ({'PASS' if cr < 0.10 else 'FAIL'}).\n" if n_ahp else
-                "AHP: no team matrix filled in yet (module_a/ahp/). PENDING; placeholder weights from plan §9.4 are used.\n")
+    robust = float((c["p_t1"][t1m] > 0.9).mean()) if t1m.any() else float("nan")
+    verdict[2] = robust >= 0.8
+    L.append(f"\n## Judge 2: stability and consistency\n\nTier 1 sites with p_tier1 > 0.9: {robust:.0%} "
+             f"(**{'PASS' if verdict[2] else 'FAIL'}**, bar 80%).\n\n"
+             + (f"AHP from {c['n_ahp']} team matrices: CR = {c['cr']:.3f} ({'PASS' if c['cr'] < 0.10 else 'FAIL'}).\n"
+                if c["n_ahp"] else "AHP: no team matrix filled in yet (module_a/ahp/). **PENDING**; placeholder weights.\n")
              + "Weights C1-C4: " + ", ".join(f"{x:.3f}" for x in w) + "\n")
+
     # Judge 3: red team
     dl = np.minimum(threat.db, threat.dc)
-    attack = (0.4 * C2 + 0.3 * C3 + 0.3 * C7) * np.exp(-dl / 40)
-    at = tiers(attack, np.percentile(attack, 85), np.percentile(attack, 50), np.zeros(len(attack), bool))
-    dis = [i for i in range(len(sites)) if abs(int(at[i]) - int(tier[i])) >= 2]
-    L.append(f"## Judge 3: red team\n\nAttacker ranking = payoff (0.4 hazard + 0.3 value + 0.3 symbolic) x exp(-distance "
-             f"to the border or coast / 40 km). Sites two tiers apart: {len(dis)}.\n\n"
-             "| Site | Category | Our tier | Attacker tier | Why |\n|---|---|---|---|---|\n")
+    at, dis = redteam(C, dl, tier)
+    verdict[3] = len(dis) <= 5
+    L.append(f"\n## Judge 3: red team\n\nAttacker ranking = payoff (0.4 hazard + 0.3 value + 0.3 symbolic) x exp(-distance "
+             f"to the border or coast / 40 km). Sites two tiers apart: {len(dis)} (**{'PASS' if verdict[3] else 'FAIL'}**, "
+             "bar 5).\n\n| Site | Category | Our tier | Attacker tier | Why |\n|---|---|---|---|---|\n")
     for i in dis:
-        pay = 0.4 * C2[i] + 0.3 * C3[i] + 0.3 * C7[i]
-        why = (f"we rank it higher: T={Tfull[i]:.2f}, population C1={C1[i]:.2f}, cascade C4={C4[i]:.2f}; attacker payoff "
-               f"only {pay:.2f} at {dl[i]:.0f} km from launch areas" if at[i] > tier[i] else
-               f"attacker ranks it higher: payoff {pay:.2f} at {dl[i]:.0f} km; our T={Tfull[i]:.2f}, C1={C1[i]:.2f}")
-        if override[i]:
-            why = "override (nuclear or hazard+population)"
+        pay = 0.4 * C["C2"][i] + 0.3 * C["C3"][i] + 0.3 * C["C7"][i]
+        why = ("override (nuclear or hazard+population)" if c["override"][i] else
+               f"we rank it higher ({c['why'][i]}); attacker payoff only {pay:.2f}" if at[i] > tier[i] else
+               f"attacker ranks it higher: payoff {pay:.2f} at {dl[i]:.0f} km; ours: {c['why'][i]}")
         L.append(f"| S-{i + 1:03d} {sites[i]['name']} | {sites[i]['category']} | {tier[i]} | {at[i]} | {why} |\n")
-    L.append("\n## Judge 4: schema\n\nsites.geojson passed the contract check in build.py `validate()`.\n")
-    L.append("\n## Top 15\n\n| Rank | Site | Category | Score | Tier | p_tier1 | Rank 5-95% |\n|---|---|---|---|---|---|---|\n")
-    for r, i in enumerate(np.argsort(-S)[:15], 1):
+
+    L.append("\n## Judge 4: schema\n\nsites.geojson passed the contract check in build.py `validate()` (**PASS**).\n")
+    verdict[4] = True
+
+    # Judge 5: strike targets on the Ukrainian Danube bank
+    sk = strike_check(w, c["grid"])
+    if sk is None:
+        L.append("\n## Judge 5: strike targets\n\n**NOT RUN**: module_a/ref/ukraine_danube_strikes.csv is missing.\n")
+        verdict[5] = None
+    else:
+        cn = cons_need(sk["C"], w)
+        a5 = auc(cn, sk["label"])
+        ci5, _ = boot([cn], sk["label"])
+        powered = sk["located"] >= 10
+        verdict[5] = (a5 >= 0.75 and ci5[0][0] > 0.5) if powered else None
+        L.append(f"\n## Judge 5: strike targets (Ukrainian Danube bank)\n\n{sk['n_rows']} sourced strikes in "
+                 f"module_a/ref/ukraine_danube_strikes.csv, {sk['located']} within 200 m of one of {len(sk['assets'])} "
+                 f"OSM assets ({sk['label'].sum()} assets struck). Score = Cons x Need only; Reach is treated as uniform "
+                 f"at this scale and C7 is Romania-specific.\n\nAUC {fmt(a5, ci5[0])}: **"
+                 + ("UNDERPOWERED** (fewer than 10 located strikes; bar not tested)" if not powered else
+                    f"{'PASS' if verdict[5] else 'FAIL'}** (bar: AUC >= 0.75 and CI lower bound > 0.5)") + ".\n")
+
+    # Judge 6: "why" lines (the screenshot half is checked by eye, see report footer)
+    missing = [i for i in range(len(sites)) if tier[i] == 1 and not c["why"][i]]
+    verdict[6] = not missing
+    L.append(f"\n## Judge 6: readability\n\nTier 1 sites without a 'why' line: {len(missing)} "
+             f"(**{'PASS' if verdict[6] else 'FAIL'}** for the data half). The map half is checked on a screenshot of map.html.\n")
+
+    # Ablation
+    L.append("\n## Ablation: what drives the ranking\n\nEach row drops one term and re-tiers by the same quantile rule.\n\n"
+             "| Dropped | Sites changing tier | Red-team disagreements | Full-score AUC vs post-cutoff incidents"
+             + (" | Strike AUC |" if sk else " |") + "\n|---|---|---|---" + ("|---|" if sk else "|") + "\n")
+    for t in NAMES:
+        Sa = variant(t, C, c["R"], c["Sp"], threat, w)
+        ta = qtiers(Sa, c["override"])
+        row = f"| {NAMES[t]} | {int((ta != tier).sum())} | {len(redteam(C, dl, ta)[1])} | {auc(Sa, label):.3f}"
+        if sk:
+            wa = np.array(w, float)
+            Ca = dict(sk["C"])
+            if t in ("C1", "C2", "C3", "C4"):
+                wa[int(t[1]) - 1] = 0
+                wa /= wa.sum()
+            elif t == "C6":
+                Ca["C6"] = np.zeros_like(Ca["C6"])
+            row += f" | {auc(cons_need(Ca, wa), sk['label']):.3f}" if t not in ("Reach", "Spillover", "C7") else " | n/a"
+        L.append(row + " |\n")
+
+    L.append("\n## Top 20\n\n| Rank | Site | Category | Score | Tier | p_tier1 | Rank 5-95% | Why |\n|---|---|---|---|---|---|---|---|\n")
+    for r, i in enumerate(np.argsort(-S)[:20], 1):
         f = sites[i]
-        L.append(f"| {r} | S-{i + 1:03d} {f['name']} | {f['category']} | {S[i]:.1f} | {tier[i]} | {p_t1[i]:.2f} | {r05[i]}-{r95[i]} |\n")
+        L.append(f"| {r} | S-{i + 1:03d} {f['name']} | {f['category']} | {S[i]:.1f} | {tier[i]} | {c['p_t1'][i]:.2f} | "
+                 f"{c['r05'][i]}-{c['r95'][i]} | {c['why'][i]} |\n")
+    summary = " · ".join(f"{k}: {'PASS' if v else 'PENDING/UNDERPOWERED' if v is None else 'FAIL'}" for k, v in verdict.items())
+    L.insert(1, f"\n**Checks:** {summary}\n")
     return "".join(L)
 
 
-def make_map(fc, military, spill, watch, hot, incidents):
+def make_map(fc, military, spill, cells, incidents, why, zones):
     import folium
     import h3
     # OSM refuses file:// pages and CARTO now needs a key, so Esri light gray + imagery (decisions 0026, 0027)
@@ -534,28 +730,28 @@ def make_map(fc, military, spill, watch, hot, incidents):
                      attr="Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors").add_to(m)
     folium.TileLayer(esri.format("Canvas/World_Light_Gray_Reference"), name="Place names", overlay=True, max_zoom=16,
                      attr="Esri").add_to(m)
-    folium.TileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-                     name="Satellite (Esri)", attr="Tiles &copy; Esri, Maxar, Earthstar Geographics").add_to(m)
+    folium.TileLayer(esri.format("World_Imagery"), name="Satellite (Esri)", show=False,
+                     attr="Tiles &copy; Esri, Maxar, Earthstar Geographics").add_to(m)
     poly = h3.LatLngPoly([(43.65, 27.2), (45.6, 27.2), (45.6, 29.9), (43.65, 29.9)])
-    cells = list(h3.polygon_to_cells(poly, 6))
-    cxy = np.array([TO_UTM(*h3.cell_to_latlng(c)[::-1]) for c in cells])
-    T = Threat(cxy, incidents, watch, hot)()
-    surf = folium.FeatureGroup("Threat surface T", show=True)
-    for c, t in zip(cells, T):
-        folium.Polygon([list(p) for p in h3.cell_to_boundary(c)], weight=0, fill=True, fill_color="#d7301f",
-                       fill_opacity=float(0.45 * (t - T.min()) / (T.max() - T.min() + 1e-9))).add_to(surf)
+    hexes = list(h3.polygon_to_cells(poly, 6))
+    T = Threat(np.array([TO_UTM(*h3.cell_to_latlng(c)[::-1]) for c in hexes]), incidents, cells)()
+    surf = folium.FeatureGroup("Threat surface (T)", show=True)
+    for c, t in zip(hexes, T):
+        folium.Polygon([list(p) for p in h3.cell_to_boundary(c)], weight=0, fill=True, fill_color="#555555",
+                       fill_opacity=float(0.5 * (t - T.min()) / (T.max() - T.min() + 1e-9))).add_to(surf)
     surf.add_to(m)
-    colors = {1: "#b10026", 2: "#fd8d3c", 3: "#4575b4"}
+    colors = {1: "#7F2704", 2: "#F16913", 3: "#0072B2"}  # tiers differ in lightness too, so colour-blind readers can tell them apart
     layer, rings = folium.FeatureGroup("Sites by tier"), folium.FeatureGroup("Protection rings (Tier 1-2)")
-    for f in fc["features"]:
+    for i, f in enumerate(fc["features"]):
         p = f["properties"]
         robust = p["p_tier1"] > 0.9 or p["p_tier1"] < 0.1
         # plan asks for hatching; folium has no hatch fill, so unstable sites get a dashed outline instead
         folium.GeoJson(f, style_function=lambda _, p=p, robust=robust: {
-            "color": colors[p["tier"]], "weight": 2, "fillOpacity": 0.6 if robust else 0.2,
-            "dashArray": None if robust else "6 4"},
-            tooltip=f"{p['site_id']} {p['name']}<br>{p['category']} | score {p['score']} | tier {p['tier']}"
-                    f"<br>p_tier1 {p['p_tier1']} | rank {p['rank_p05']}-{p['rank_p95']}<br>C5 (T) {p['C']['C5']}").add_to(layer)
+            "color": colors[p["tier"]], "fillColor": colors[p["tier"]], "weight": 3 if p["tier"] == 1 else 2,
+            "fillOpacity": 0.7 if robust else 0.25, "dashArray": None if robust else "6 4"},
+            tooltip=f"<b>{p['name']}</b> ({p['site_id']})<br>{p['category'].replace('_', ' ')} · <b>Tier {p['tier']}</b>"
+                    f" · score {p['score']}<br>Why: {why[i] or '-'}<br>Tier 1 in {p['p_tier1']:.0%} of runs · "
+                    f"rank {p['rank_p05']}-{p['rank_p95']}").add_to(layer)
         if p["tier"] < 3:
             lon, lat = shape(f["geometry"]).centroid.coords[0]
             folium.Circle([lat, lon], radius=p["ring_m"], color=colors[p["tier"]], weight=1, fill=False).add_to(rings)
@@ -570,11 +766,37 @@ def make_map(fc, military, spill, watch, hot, incidents):
     for f in spill["features"]:
         p = f["properties"]
         lon, lat = f["geometry"]["coordinates"]
-        folium.CircleMarker([lat, lon], radius=3 + p["spillover_score"] / 12, color="#6a3d9a", fill=True,
+        folium.CircleMarker([lat, lon], radius=3 + p["spillover_score"] / 12, color="#CC79A7", fill=True,
                             tooltip=f"{p['name']} | pop {p['pop_1km']} | spillover {p['spillover_score']}").add_to(sp)
     sp.add_to(m)
+    zl = folium.FeatureGroup(f"Zones of interest (incident in last {ZONE_DAYS} days)")
+    for f in zones["features"]:
+        p = f["properties"]
+        lon, lat = f["geometry"]["coordinates"]
+        folium.CircleMarker([lat, lon], radius=11, color="#000", weight=2, fill=False, dash_array="3 3",
+                            tooltip=f"Zone of interest: {p['name']} · {p['incidents_window']} incident(s) within "
+                                    f"{ZONE_KM} km, last {p['last_incident_utc']}").add_to(zl)
+    zl.add_to(m)
     folium.PolyLine([list(p) for p in BORDER], color="#000", weight=2, dash_array="4 4", tooltip="RO-UA border (approx.)").add_to(m)
-    folium.LayerControl().add_to(m)
+    folium.LayerControl(collapsed=False).add_to(m)
+    osm_date = json.loads((RAW / "osm.json").read_text(encoding="utf-8"))["osm3s"]["timestamp_osm_base"][:10]
+    sw = lambda col, dash="": (f'<span style="display:inline-block;width:14px;height:10px;background:{col};'
+                               f'opacity:.8;border:2px {dash or "solid"} {col};margin-right:6px"></span>')
+    m.get_root().html.add_child(folium.Element(f"""
+<div style="position:fixed;top:10px;left:50px;z-index:9999;background:#fff;padding:8px 12px;border-radius:6px;
+ box-shadow:0 1px 4px rgba(0,0,0,.3);font:600 16px sans-serif">Dobrogea Shield · critical-site risk (Module A)</div>
+<div style="position:fixed;bottom:44px;left:10px;z-index:9999;background:#fff;padding:10px 12px;border-radius:6px;
+ box-shadow:0 1px 4px rgba(0,0,0,.3);font:13px/1.6 sans-serif">
+ <b>Site tier</b><br>{sw(colors[1])}Tier 1 · top 15%<br>{sw(colors[2])}Tier 2 · next 35%<br>{sw(colors[3])}Tier 3
+ <br>{sw('#999', 'dashed')}dashed = tier not stable<br>
+ <b>Threat surface</b><br><span style="display:inline-block;width:90px;height:10px;
+ background:linear-gradient(90deg,rgba(85,85,85,0),rgba(85,85,85,.5))"></span> low → high
+ <br><span style="color:#CC79A7">●</span> spillover exposure (villages)
+ <br><span style="display:inline-block;width:12px;height:12px;border:2px dashed #000;border-radius:50%"></span>
+ zone of interest (incident in last {ZONE_DAYS} days)</div>
+<div style="position:fixed;bottom:20px;left:10px;z-index:9999;font:11px sans-serif;color:#444;background:rgba(255,255,255,.8);
+ padding:2px 6px">Sites: OSM {osm_date} (© OpenStreetMap contributors, ODbL) · Population: GHSL 2025 (JRC) ·
+ Threat: C1 run to 2026-11-27 · Placeholder weights (decisions 0019-0027, 0036-0040)</div>"""))
     m.save(OUT / "map.html")
 
 

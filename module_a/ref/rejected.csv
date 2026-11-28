@@ -1,0 +1,11 @@
+date,place,target,reason,urls
+2023-07-24,Reni,grain hangars/warehouses at the port,"second source not loadable (HTTP 403); only search snippets",https://autos.yahoo.com/russian-drones-damage-grain-hangars-120057243.html
+2023-09-03,Reni,fuel storage in the port (Russian MoD claim),"sources not loadable (HTTP 403)",https://www.globalsecurity.org/wmd/library/news/ukraine/2023/09/ukraine-230903-rferl01.htm
+2023-09-13,Izmail,port,"source not loadable (HTTP 403)",https://www.malaymail.com/news/world/2023/09/13/russian-drones-strike-izmail-port-in-southern-ukraine/90634
+2026-08-13,Izmail,port infrastructure (fire),"source not loadable (HTTP 403); no second source",https://english.alarabiya.net/News/world/2026/08/13/russian-attack-sets-ablaze-ukraine-s-izmail-port-infrastructure-regional-authorities-say
+2026-11-16,Izmail,"freight rail track, grain warehouses, transformer","one loaded source only (USM citing Bessarabia INFORM); page does not say port",https://en.usm.media/in-izmail-a-freight-railway-track-was-destroyed-and-grain-warehouses-were-damaged-due-to-a-russian-attack/
+2026-09-27,Kiliia,port and civilian infrastructure,"one loaded source only (Ukrinform); NV and Mezha HTTP 403",https://www.ukrinform.net/rubric-ato/4168433-russians-attack-port-infrastructure-in-kiliia-odesa-region.html
+2025-06-25,Vylkove,"reed warehouse; water supply, sewage, land reclamation","one loaded source only (Ukrinform)",https://www.ukrinform.net/rubric-ato/4008172-russian-strike-on-vylkove-drones-damage-water-supply-sewage-facilities.html
+2024-09-08,Vylkove,hotel and restaurant complex,"one loaded source only (RBC-Ukraine); not an asset category we model",https://newsukraine.rbc.ua/news/russians-attacked-odesa-region-with-drones-1725786688.html
+2024-10,Vylkove,none specific,"feature article, no dated strike or target",https://www.thestar.com.my/news/world/2024/10/12/ukraine039s-venice-in-danube-delta-faces-relentless-russian-drone-attacks
+,Ust-Dunaisk,,"no report found in searches",
