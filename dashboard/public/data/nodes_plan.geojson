@@ -1,0 +1,7995 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.6363,
+     44.1927
+    ]
+   },
+   "properties": {
+    "node_id": "AC-01",
+    "role": "detect",
+    "lat": 44.1927,
+    "lon": 28.6363,
+    "alt_m": 23.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.59228,
+     44.18432
+    ]
+   },
+   "properties": {
+    "node_id": "AC-02",
+    "role": "detect",
+    "lat": 44.18432,
+    "lon": 28.59228,
+    "alt_m": 62.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-048",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.74172,
+     45.21291
+    ]
+   },
+   "properties": {
+    "node_id": "AC-03",
+    "role": "detect",
+    "lat": 45.21291,
+    "lon": 28.74172,
+    "alt_m": 5.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64144,
+     44.15212
+    ]
+   },
+   "properties": {
+    "node_id": "AC-04",
+    "role": "detect",
+    "lat": 44.15212,
+    "lon": 28.64144,
+    "alt_m": 5.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-033",
+     "S-034",
+     "S-040",
+     "S-043",
+     "S-044",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-053",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Clinica Medstar 2000",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.63419,
+     44.11621
+    ]
+   },
+   "properties": {
+    "node_id": "AC-05",
+    "role": "detect",
+    "lat": 44.11621,
+    "lon": 28.63419,
+    "alt_m": 35.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-044",
+     "S-051",
+     "S-066",
+     "S-081",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-141",
+     "S-147",
+     "S-148",
+     "S-182"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Sanatoriul Agigea",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "hospital near Constanța",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "CET Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62466,
+     44.22438
+    ]
+   },
+   "properties": {
+    "node_id": "AC-06",
+    "role": "detect",
+    "lat": 44.22438,
+    "lon": 28.62466,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-029",
+     "S-039",
+     "S-048",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-071",
+     "S-079",
+     "S-097",
+     "S-098",
+     "S-138",
+     "S-140",
+     "S-143",
+     "S-149",
+     "S-192",
+     "S-193",
+     "S-195",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "Armonia Hospital",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Sursa Apă Caragea Dermen",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.80973,
+     45.14884
+    ]
+   },
+   "properties": {
+    "node_id": "AC-07",
+    "role": "detect",
+    "lat": 45.14884,
+    "lon": 28.80973,
+    "alt_m": 45.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.59119,
+     44.14382
+    ]
+   },
+   "properties": {
+    "node_id": "AC-08",
+    "role": "detect",
+    "lat": 44.14382,
+    "lon": 28.59119,
+    "alt_m": 64.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-051",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-070",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-141",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64881,
+     44.19252
+    ]
+   },
+   "properties": {
+    "node_id": "AC-09",
+    "role": "detect",
+    "lat": 44.19252,
+    "lon": 28.64881,
+    "alt_m": 33.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-041",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72817,
+     45.18611
+    ]
+   },
+   "properties": {
+    "node_id": "AC-10",
+    "role": "detect",
+    "lat": 45.18611,
+    "lon": 28.72817,
+    "alt_m": 5.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.79928,
+     45.22102
+    ]
+   },
+   "properties": {
+    "node_id": "AC-11",
+    "role": "detect",
+    "lat": 45.22102,
+    "lon": 28.79928,
+    "alt_m": 5.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.57682,
+     43.83791
+    ]
+   },
+   "properties": {
+    "node_id": "AC-12",
+    "role": "detect",
+    "lat": 43.83791,
+    "lon": 28.57682,
+    "alt_m": 6.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.66653,
+     44.37683
+    ]
+   },
+   "properties": {
+    "node_id": "AC-13",
+    "role": "detect",
+    "lat": 44.37683,
+    "lon": 28.66653,
+    "alt_m": 15.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.60687,
+     44.26064
+    ]
+   },
+   "properties": {
+    "node_id": "AC-14",
+    "role": "detect",
+    "lat": 44.26064,
+    "lon": 28.60687,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-079",
+     "S-100",
+     "S-107",
+     "S-108",
+     "S-192",
+     "S-195",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portului",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Captare și complex pompare Constanța Nord",
+     "Sursa Apă Caragea Dermen",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.49513,
+     45.27942
+    ]
+   },
+   "properties": {
+    "node_id": "AC-15",
+    "role": "detect",
+    "lat": 45.27942,
+    "lon": 28.49513,
+    "alt_m": 9.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.06373,
+     44.36153
+    ]
+   },
+   "properties": {
+    "node_id": "AC-16",
+    "role": "detect",
+    "lat": 44.36153,
+    "lon": 28.06373,
+    "alt_m": 9.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.59023,
+     44.10782
+    ]
+   },
+   "properties": {
+    "node_id": "AC-17",
+    "role": "detect",
+    "lat": 44.10782,
+    "lon": 28.59023,
+    "alt_m": 37.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-044",
+     "S-066",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-141"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Stația de transformare 110/20/6kV Petrol Sud"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58675,
+     44.21141
+    ]
+   },
+   "properties": {
+    "node_id": "AC-18",
+    "role": "detect",
+    "lat": 44.21141,
+    "lon": 28.58675,
+    "alt_m": 46.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-029",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-039",
+     "S-052",
+     "S-057",
+     "S-071",
+     "S-079",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-140",
+     "S-143",
+     "S-149",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-195",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Euromaterna",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Caragea Dermen",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.8486,
+     45.17072
+    ]
+   },
+   "properties": {
+    "node_id": "AC-19",
+    "role": "detect",
+    "lat": 45.17072,
+    "lon": 28.8486,
+    "alt_m": 6.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.50031,
+     45.23434
+    ]
+   },
+   "properties": {
+    "node_id": "AC-20",
+    "role": "detect",
+    "lat": 45.23434,
+    "lon": 28.50031,
+    "alt_m": 12.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-093",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Portul Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.76509,
+     45.14504
+    ]
+   },
+   "properties": {
+    "node_id": "AC-21",
+    "role": "detect",
+    "lat": 45.14504,
+    "lon": 28.76509,
+    "alt_m": 48.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.82259,
+     45.15314
+    ]
+   },
+   "properties": {
+    "node_id": "AC-22",
+    "role": "detect",
+    "lat": 45.15314,
+    "lon": 28.82259,
+    "alt_m": 46.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.78018,
+     45.22132
+    ]
+   },
+   "properties": {
+    "node_id": "AC-23",
+    "role": "detect",
+    "lat": 45.22132,
+    "lon": 28.78018,
+    "alt_m": 6.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.74615,
+     45.14983
+    ]
+   },
+   "properties": {
+    "node_id": "AC-24",
+    "role": "detect",
+    "lat": 45.14983,
+    "lon": 28.74615,
+    "alt_m": 60.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72776,
+     45.17262
+    ]
+   },
+   "properties": {
+    "node_id": "AC-25",
+    "role": "detect",
+    "lat": 45.17262,
+    "lon": 28.72776,
+    "alt_m": 6.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.83024,
+     45.19352
+    ]
+   },
+   "properties": {
+    "node_id": "AC-26",
+    "role": "detect",
+    "lat": 45.19352,
+    "lon": 28.83024,
+    "alt_m": 6.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-111",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "port near Tudor Vladimirescu",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.84355,
+     45.21131
+    ]
+   },
+   "properties": {
+    "node_id": "AC-27",
+    "role": "detect",
+    "lat": 45.21131,
+    "lon": 28.84355,
+    "alt_m": 10.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.43663,
+     45.23516
+    ]
+   },
+   "properties": {
+    "node_id": "AC-28",
+    "role": "detect",
+    "lat": 45.23516,
+    "lon": 28.43663,
+    "alt_m": 63.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.42412,
+     45.24432
+    ]
+   },
+   "properties": {
+    "node_id": "AC-29",
+    "role": "detect",
+    "lat": 45.24432,
+    "lon": 28.42412,
+    "alt_m": 83.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.73508,
+     45.20401
+    ]
+   },
+   "properties": {
+    "node_id": "AC-30",
+    "role": "detect",
+    "lat": 45.20401,
+    "lon": 28.73508,
+    "alt_m": 5.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.514,
+     45.27017
+    ]
+   },
+   "properties": {
+    "node_id": "AC-31",
+    "role": "detect",
+    "lat": 45.27017,
+    "lon": 28.514,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.60479,
+     44.18415
+    ]
+   },
+   "properties": {
+    "node_id": "AC-32",
+    "role": "detect",
+    "lat": 44.18415,
+    "lon": 28.60479,
+    "alt_m": 61.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.3992,
+     45.26713
+    ]
+   },
+   "properties": {
+    "node_id": "AC-33",
+    "role": "detect",
+    "lat": 45.26713,
+    "lon": 28.3992,
+    "alt_m": 57.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-060",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Leprozeria Tichilești",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.46813,
+     45.22126
+    ]
+   },
+   "properties": {
+    "node_id": "AC-34",
+    "role": "detect",
+    "lat": 45.22126,
+    "lon": 28.46813,
+    "alt_m": 40.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.41854,
+     45.27589
+    ]
+   },
+   "properties": {
+    "node_id": "AC-35",
+    "role": "detect",
+    "lat": 45.27589,
+    "lon": 28.41854,
+    "alt_m": 4.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-060",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Leprozeria Tichilești",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.51942,
+     45.23409
+    ]
+   },
+   "properties": {
+    "node_id": "AC-36",
+    "role": "detect",
+    "lat": 45.23409,
+    "lon": 28.51942,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.44437,
+     45.28907
+    ]
+   },
+   "properties": {
+    "node_id": "AC-37",
+    "role": "detect",
+    "lat": 45.28907,
+    "lon": 28.44437,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62145,
+     44.10739
+    ]
+   },
+   "properties": {
+    "node_id": "AC-38",
+    "role": "detect",
+    "lat": 44.10739,
+    "lon": 28.62145,
+    "alt_m": 21.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-041",
+     "S-044",
+     "S-051",
+     "S-066",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-141",
+     "S-147"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6kV Port II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.78995,
+     45.12665
+    ]
+   },
+   "properties": {
+    "node_id": "AC-39",
+    "role": "detect",
+    "lat": 45.12665,
+    "lon": 28.78995,
+    "alt_m": 199.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64919,
+     44.20602
+    ]
+   },
+   "properties": {
+    "node_id": "AC-40",
+    "role": "detect",
+    "lat": 44.20602,
+    "lon": 28.64919,
+    "alt_m": 22.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-048",
+     "S-049",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-079",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-140",
+     "S-143",
+     "S-148",
+     "S-149",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.83125,
+     45.22501
+    ]
+   },
+   "properties": {
+    "node_id": "AC-41",
+    "role": "detect",
+    "lat": 45.22501,
+    "lon": 28.83125,
+    "alt_m": 5.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58506,
+     44.14841
+    ]
+   },
+   "properties": {
+    "node_id": "AC-42",
+    "role": "detect",
+    "lat": 44.14841,
+    "lon": 28.58506,
+    "alt_m": 65.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-051",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-070",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-141",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-193",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.67908,
+     44.37664
+    ]
+   },
+   "properties": {
+    "node_id": "AC-43",
+    "role": "detect",
+    "lat": 44.37664,
+    "lon": 28.67908,
+    "alt_m": 30.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.87404,
+     45.17031
+    ]
+   },
+   "properties": {
+    "node_id": "AC-44",
+    "role": "detect",
+    "lat": 45.17031,
+    "lon": 28.87404,
+    "alt_m": 3.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-160"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "Tulcea Est"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.57658,
+     43.82891
+    ]
+   },
+   "properties": {
+    "node_id": "AC-45",
+    "role": "detect",
+    "lat": 43.82891,
+    "lon": 28.57658,
+    "alt_m": 18.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64119,
+     44.14312
+    ]
+   },
+   "properties": {
+    "node_id": "AC-46",
+    "role": "detect",
+    "lat": 44.14312,
+    "lon": 28.64119,
+    "alt_m": 6.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-016",
+     "S-023",
+     "S-028",
+     "S-029",
+     "S-033",
+     "S-034",
+     "S-039",
+     "S-043",
+     "S-044",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-053",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-146",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "800",
+     "Bulevardul Aurel Vlaicu",
+     "bridge near Sanatoriul Agigea",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Sanatoriul Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Clinica Medstar 2000",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70801,
+     45.15041
+    ]
+   },
+   "properties": {
+    "node_id": "AC-47",
+    "role": "detect",
+    "lat": 45.15041,
+    "lon": 28.70801,
+    "alt_m": 85.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.5455,
+     45.25624
+    ]
+   },
+   "properties": {
+    "node_id": "AC-48",
+    "role": "detect",
+    "lat": 45.25624,
+    "lon": 28.5455,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.45712,
+     45.28891
+    ]
+   },
+   "properties": {
+    "node_id": "AC-49",
+    "role": "detect",
+    "lat": 45.28891,
+    "lon": 28.45712,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.4488,
+     45.2125
+    ]
+   },
+   "properties": {
+    "node_id": "AC-50",
+    "role": "detect",
+    "lat": 45.2125,
+    "lon": 28.4488,
+    "alt_m": 57.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.40635,
+     45.29855
+    ]
+   },
+   "properties": {
+    "node_id": "AC-51",
+    "role": "detect",
+    "lat": 45.29855,
+    "lon": 28.40635,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.40657,
+     45.30755
+    ]
+   },
+   "properties": {
+    "node_id": "AC-52",
+    "role": "detect",
+    "lat": 45.30755,
+    "lon": 28.40657,
+    "alt_m": 7.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64844,
+     44.17902
+    ]
+   },
+   "properties": {
+    "node_id": "AC-53",
+    "role": "detect",
+    "lat": 44.17902,
+    "lon": 28.64844,
+    "alt_m": 44.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-040",
+     "S-041",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.60699,
+     44.26514
+    ]
+   },
+   "properties": {
+    "node_id": "AC-54",
+    "role": "detect",
+    "lat": 44.26514,
+    "lon": 28.60699,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-079",
+     "S-100",
+     "S-107",
+     "S-108",
+     "S-195"
+    ],
+    "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portului",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Sursa Apă Caragea Dermen"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.10672,
+     44.3116
+    ]
+   },
+   "properties": {
+    "node_id": "AC-55",
+    "role": "detect",
+    "lat": 44.3116,
+    "lon": 28.10672,
+    "alt_m": 82.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-119",
+     "S-205"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "Cernavodă",
+     "Cernavodă Wind Farm"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.11298,
+     44.31154
+    ]
+   },
+   "properties": {
+    "node_id": "AC-56",
+    "role": "detect",
+    "lat": 44.31154,
+    "lon": 28.11298,
+    "alt_m": 90.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-119",
+     "S-205"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "Cernavodă",
+     "Cernavodă Wind Farm"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.08858,
+     44.34779
+    ]
+   },
+   "properties": {
+    "node_id": "AC-57",
+    "role": "detect",
+    "lat": 44.34779,
+    "lon": 28.08858,
+    "alt_m": 9.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.77892,
+     45.18083
+    ]
+   },
+   "properties": {
+    "node_id": "AC-58",
+    "role": "detect",
+    "lat": 45.18083,
+    "lon": 28.77892,
+    "alt_m": 21.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-089",
+     "S-160",
+     "S-161"
+    ],
+    "covered_site_names": [
+     "Port Tulcea Aval",
+     "Tulcea Est",
+     "Tulcea Vest"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.86856,
+     45.1974
+    ]
+   },
+   "properties": {
+    "node_id": "AC-59",
+    "role": "detect",
+    "lat": 45.1974,
+    "lon": 28.86856,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.53864,
+     45.23833
+    ]
+   },
+   "properties": {
+    "node_id": "AC-60",
+    "role": "detect",
+    "lat": 45.23833,
+    "lon": 28.53864,
+    "alt_m": 5.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62876,
+     44.37287
+    ]
+   },
+   "properties": {
+    "node_id": "AC-61",
+    "role": "detect",
+    "lat": 44.37287,
+    "lon": 28.62876,
+    "alt_m": 25.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "806",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.04483,
+     44.3572
+    ]
+   },
+   "properties": {
+    "node_id": "AC-62",
+    "role": "detect",
+    "lat": 44.3572,
+    "lon": 28.04483,
+    "alt_m": 85.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69764,
+     44.36737
+    ]
+   },
+   "properties": {
+    "node_id": "AC-63",
+    "role": "detect",
+    "lat": 44.36737,
+    "lon": 28.69764,
+    "alt_m": 19.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.76109,
+     45.22162
+    ]
+   },
+   "properties": {
+    "node_id": "AC-64",
+    "role": "detect",
+    "lat": 45.22162,
+    "lon": 28.76109,
+    "alt_m": 5.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.55453,
+     44.17584
+    ]
+   },
+   "properties": {
+    "node_id": "AC-65",
+    "role": "detect",
+    "lat": 44.17584,
+    "lon": 28.55453,
+    "alt_m": 60.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-029",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-146",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-193",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64932,
+     44.21052
+    ]
+   },
+   "properties": {
+    "node_id": "AC-66",
+    "role": "detect",
+    "lat": 44.21052,
+    "lon": 28.64932,
+    "alt_m": 21.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-048",
+     "S-049",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-079",
+     "S-097",
+     "S-098",
+     "S-108",
+     "S-140",
+     "S-143",
+     "S-149",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62665,
+     44.29638
+    ]
+   },
+   "properties": {
+    "node_id": "AC-67",
+    "role": "detect",
+    "lat": 44.29638,
+    "lon": 28.62665,
+    "alt_m": 3.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-042",
+     "S-095",
+     "S-108",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "806",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.08841,
+     44.33879
+    ]
+   },
+   "properties": {
+    "node_id": "AC-68",
+    "role": "detect",
+    "lat": 44.33879,
+    "lon": 28.08841,
+    "alt_m": 80.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119",
+     "S-205"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă",
+     "Cernavodă Wind Farm"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.60957,
+     44.35964
+    ]
+   },
+   "properties": {
+    "node_id": "AC-69",
+    "role": "detect",
+    "lat": 44.35964,
+    "lon": 28.60957,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "806",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.78318,
+     45.11325
+    ]
+   },
+   "properties": {
+    "node_id": "AC-70",
+    "role": "detect",
+    "lat": 45.11325,
+    "lon": 28.78318,
+    "alt_m": 152.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-161",
+     "S-178"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "Tulcea Vest",
+     "substation near Tulcea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70112,
+     45.13251
+    ]
+   },
+   "properties": {
+    "node_id": "AC-71",
+    "role": "detect",
+    "lat": 45.13251,
+    "lon": 28.70112,
+    "alt_m": 93.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-161",
+     "S-176"
+    ],
+    "covered_site_names": [
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.79829,
+     45.18953
+    ]
+   },
+   "properties": {
+    "node_id": "AC-72",
+    "role": "detect",
+    "lat": 45.18953,
+    "lon": 28.79829,
+    "alt_m": 5.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-161",
+     "S-176"
+    ],
+    "covered_site_names": [
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.54527,
+     43.82033
+    ]
+   },
+   "properties": {
+    "node_id": "AC-73",
+    "role": "detect",
+    "lat": 43.82033,
+    "lon": 28.54527,
+    "alt_m": 43.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.53295,
+     43.825
+    ]
+   },
+   "properties": {
+    "node_id": "AC-74",
+    "role": "detect",
+    "lat": 43.825,
+    "lon": 28.53295,
+    "alt_m": 37.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.6201,
+     44.05789
+    ]
+   },
+   "properties": {
+    "node_id": "AC-75",
+    "role": "detect",
+    "lat": 44.05789,
+    "lon": 28.6201,
+    "alt_m": 4.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-043",
+     "S-066",
+     "S-091"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Portul Constanța Sud - Agigea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61398,
+     44.06248
+    ]
+   },
+   "properties": {
+    "node_id": "AC-76",
+    "role": "detect",
+    "lat": 44.06248,
+    "lon": 28.61398,
+    "alt_m": 24.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-043",
+     "S-066",
+     "S-091"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Portul Constanța Sud - Agigea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.03713,
+     44.27624
+    ]
+   },
+   "properties": {
+    "node_id": "AC-77",
+    "role": "detect",
+    "lat": 44.27624,
+    "lon": 28.03713,
+    "alt_m": 101.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.04966,
+     44.27613
+    ]
+   },
+   "properties": {
+    "node_id": "AC-78",
+    "role": "detect",
+    "lat": 44.27613,
+    "lon": 28.04966,
+    "alt_m": 92.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.0,
+     44.30358
+    ]
+   },
+   "properties": {
+    "node_id": "AC-79",
+    "role": "detect",
+    "lat": 44.30358,
+    "lon": 28.0,
+    "alt_m": 22.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62677,
+     44.30088
+    ]
+   },
+   "properties": {
+    "node_id": "AC-80",
+    "role": "detect",
+    "lat": 44.30088,
+    "lon": 28.62677,
+    "alt_m": 4.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-042",
+     "S-095",
+     "S-108",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "806",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "port near Mamaia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.00016,
+     44.31258
+    ]
+   },
+   "properties": {
+    "node_id": "AC-81",
+    "role": "detect",
+    "lat": 44.31258,
+    "lon": 28.00016,
+    "alt_m": 11.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.59003,
+     44.3329
+    ]
+   },
+   "properties": {
+    "node_id": "AC-82",
+    "role": "detect",
+    "lat": 44.3329,
+    "lon": 28.59003,
+    "alt_m": 42.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "806",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.01323,
+     44.34398
+    ]
+   },
+   "properties": {
+    "node_id": "AC-83",
+    "role": "detect",
+    "lat": 44.34398,
+    "lon": 28.01323,
+    "alt_m": 16.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.73235,
+     45.11404
+    ]
+   },
+   "properties": {
+    "node_id": "AC-84",
+    "role": "detect",
+    "lat": 45.11404,
+    "lon": 28.73235,
+    "alt_m": 81.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-161"
+    ],
+    "covered_site_names": [
+     "Tulcea Vest"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.07556,
+     45.11281
+    ]
+   },
+   "properties": {
+    "node_id": "AC-85",
+    "role": "detect",
+    "lat": 45.11281,
+    "lon": 29.07556,
+    "alt_m": 3.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.06302,
+     45.11754
+    ]
+   },
+   "properties": {
+    "node_id": "AC-86",
+    "role": "detect",
+    "lat": 45.11754,
+    "lon": 29.06302,
+    "alt_m": 5.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.64772,
+     45.11448
+    ]
+   },
+   "properties": {
+    "node_id": "AC-87",
+    "role": "detect",
+    "lat": 45.11448,
+    "lon": 29.64772,
+    "alt_m": 3.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.66042,
+     45.11418
+    ]
+   },
+   "properties": {
+    "node_id": "AC-88",
+    "role": "detect",
+    "lat": 45.11418,
+    "lon": 29.66042,
+    "alt_m": 3.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.61741,
+     45.14668
+    ]
+   },
+   "properties": {
+    "node_id": "AC-89",
+    "role": "detect",
+    "lat": 45.14668,
+    "lon": 29.61741,
+    "alt_m": 1.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.61803,
+     45.16017
+    ]
+   },
+   "properties": {
+    "node_id": "AC-90",
+    "role": "detect",
+    "lat": 45.16017,
+    "lon": 29.61803,
+    "alt_m": 4.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.50573,
+     45.19826
+    ]
+   },
+   "properties": {
+    "node_id": "AC-91",
+    "role": "detect",
+    "lat": 45.19826,
+    "lon": 28.50573,
+    "alt_m": 45.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.21827,
+     45.18664
+    ]
+   },
+   "properties": {
+    "node_id": "AC-92",
+    "role": "detect",
+    "lat": 45.18664,
+    "lon": 29.21827,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.23098,
+     45.1864
+    ]
+   },
+   "properties": {
+    "node_id": "AC-93",
+    "role": "detect",
+    "lat": 45.1864,
+    "lon": 29.23098,
+    "alt_m": 7.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.85598,
+     45.20211
+    ]
+   },
+   "properties": {
+    "node_id": "AC-94",
+    "role": "detect",
+    "lat": 45.20211,
+    "lon": 28.85598,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.2953,
+     45.20312
+    ]
+   },
+   "properties": {
+    "node_id": "AC-95",
+    "role": "detect",
+    "lat": 45.20312,
+    "lon": 29.2953,
+    "alt_m": 4.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.28912,
+     45.20775
+    ]
+   },
+   "properties": {
+    "node_id": "AC-96",
+    "role": "detect",
+    "lat": 45.20775,
+    "lon": 29.28912,
+    "alt_m": 3.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.18767,
+     45.21874
+    ]
+   },
+   "properties": {
+    "node_id": "AC-97",
+    "role": "detect",
+    "lat": 45.21874,
+    "lon": 29.18767,
+    "alt_m": 6.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.18802,
+     45.22773
+    ]
+   },
+   "properties": {
+    "node_id": "AC-98",
+    "role": "detect",
+    "lat": 45.22773,
+    "lon": 29.18802,
+    "alt_m": 5.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.29693,
+     45.2436
+    ]
+   },
+   "properties": {
+    "node_id": "AC-99",
+    "role": "detect",
+    "lat": 45.2436,
+    "lon": 29.29693,
+    "alt_m": 4.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.29075,
+     45.24822
+    ]
+   },
+   "properties": {
+    "node_id": "AC-100",
+    "role": "detect",
+    "lat": 45.24822,
+    "lon": 29.29075,
+    "alt_m": 4.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.21452,
+     45.25423
+    ]
+   },
+   "properties": {
+    "node_id": "AC-101",
+    "role": "detect",
+    "lat": 45.25423,
+    "lon": 29.21452,
+    "alt_m": 4.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.22107,
+     45.2586
+    ]
+   },
+   "properties": {
+    "node_id": "AC-102",
+    "role": "detect",
+    "lat": 45.2586,
+    "lon": 29.22107,
+    "alt_m": 4.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.50775,
+     45.27475
+    ]
+   },
+   "properties": {
+    "node_id": "AC-103",
+    "role": "detect",
+    "lat": 45.27475,
+    "lon": 28.50775,
+    "alt_m": 7.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.55464,
+     44.18034
+    ]
+   },
+   "properties": {
+    "node_id": "AC-104",
+    "role": "detect",
+    "lat": 44.18034,
+    "lon": 28.55464,
+    "alt_m": 63.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-029",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-057",
+     "S-107",
+     "S-146",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-193",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "Euromaterna",
+     "port near Mamaia",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69777,
+     44.37187
+    ]
+   },
+   "properties": {
+    "node_id": "AC-105",
+    "role": "detect",
+    "lat": 44.37187,
+    "lon": 28.69777,
+    "alt_m": 20.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.12989,
+     45.0353
+    ]
+   },
+   "properties": {
+    "node_id": "AC-106",
+    "role": "detect",
+    "lat": 45.0353,
+    "lon": 29.12989,
+    "alt_m": 10.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.12371,
+     45.03991
+    ]
+   },
+   "properties": {
+    "node_id": "AC-107",
+    "role": "detect",
+    "lat": 45.03991,
+    "lon": 29.12371,
+    "alt_m": 10.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.63792,
+     45.17772
+    ]
+   },
+   "properties": {
+    "node_id": "AC-108",
+    "role": "detect",
+    "lat": 45.17772,
+    "lon": 29.63792,
+    "alt_m": 4.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.68983,
+     45.19901
+    ]
+   },
+   "properties": {
+    "node_id": "AC-109",
+    "role": "detect",
+    "lat": 45.19901,
+    "lon": 29.68983,
+    "alt_m": 2.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.67733,
+     45.2038
+    ]
+   },
+   "properties": {
+    "node_id": "AC-110",
+    "role": "detect",
+    "lat": 45.2038,
+    "lon": 29.67733,
+    "alt_m": 2.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.55811,
+     45.25157
+    ]
+   },
+   "properties": {
+    "node_id": "AC-111",
+    "role": "detect",
+    "lat": 45.25157,
+    "lon": 28.55811,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.46905,
+     45.25725
+    ]
+   },
+   "properties": {
+    "node_id": "AC-112",
+    "role": "detect",
+    "lat": 45.25725,
+    "lon": 28.46905,
+    "alt_m": 48.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-093"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Portul Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.25308,
+     45.26248
+    ]
+   },
+   "properties": {
+    "node_id": "AC-113",
+    "role": "detect",
+    "lat": 45.26248,
+    "lon": 29.25308,
+    "alt_m": 3.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.46349,
+     45.28883
+    ]
+   },
+   "properties": {
+    "node_id": "AC-114",
+    "role": "detect",
+    "lat": 45.28883,
+    "lon": 28.46349,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.59011,
+     44.10332
+    ]
+   },
+   "properties": {
+    "node_id": "AC-115",
+    "role": "detect",
+    "lat": 44.10332,
+    "lon": 28.59011,
+    "alt_m": 39.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-029",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-044",
+     "S-066",
+     "S-086",
+     "S-090",
+     "S-091",
+     "S-141"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Depozit Nord 1 Oil Terminal",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Stația de transformare 110/20/6kV Petrol Sud"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64106,
+     44.13862
+    ]
+   },
+   "properties": {
+    "node_id": "AC-116",
+    "role": "detect",
+    "lat": 44.13862,
+    "lon": 28.64106,
+    "alt_m": 9.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-016",
+     "S-023",
+     "S-028",
+     "S-029",
+     "S-033",
+     "S-034",
+     "S-039",
+     "S-043",
+     "S-044",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-053",
+     "S-059",
+     "S-062",
+     "S-066",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-146",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-183"
+    ],
+    "covered_site_names": [
+     "800",
+     "Bulevardul Aurel Vlaicu",
+     "bridge near Sanatoriul Agigea",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Sanatoriul Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Clinica Medstar 2000",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58339,
+     44.31949
+    ]
+   },
+   "properties": {
+    "node_id": "AC-117",
+    "role": "detect",
+    "lat": 44.31949,
+    "lon": 28.58339,
+    "alt_m": 43.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-114"
+    ],
+    "covered_site_names": [
+     "806",
+     "Rompetrol Rafinare"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.74465,
+     45.10035
+    ]
+   },
+   "properties": {
+    "node_id": "AC-118",
+    "role": "detect",
+    "lat": 45.10035,
+    "lon": 28.74465,
+    "alt_m": 50.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-161"
+    ],
+    "covered_site_names": [
+     "Tulcea Vest"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.68973,
+     45.17769
+    ]
+   },
+   "properties": {
+    "node_id": "AC-119",
+    "role": "detect",
+    "lat": 45.17769,
+    "lon": 28.68973,
+    "alt_m": 5.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.63219,
+     45.19135
+    ]
+   },
+   "properties": {
+    "node_id": "AC-120",
+    "role": "detect",
+    "lat": 45.19135,
+    "lon": 29.63219,
+    "alt_m": 4.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.81838,
+     45.22072
+    ]
+   },
+   "properties": {
+    "node_id": "AC-121",
+    "role": "detect",
+    "lat": 45.22072,
+    "lon": 28.81838,
+    "alt_m": 5.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.41306,
+     45.31197
+    ]
+   },
+   "properties": {
+    "node_id": "AC-122",
+    "role": "detect",
+    "lat": 45.31197,
+    "lon": 28.41306,
+    "alt_m": 6.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.6337,
+     44.09821
+    ]
+   },
+   "properties": {
+    "node_id": "AC-123",
+    "role": "detect",
+    "lat": 44.09821,
+    "lon": 28.6337,
+    "alt_m": 6.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-024",
+     "S-025",
+     "S-030",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-040",
+     "S-041",
+     "S-044",
+     "S-066",
+     "S-086",
+     "S-090",
+     "S-141",
+     "S-147"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6kV Port II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.09334,
+     44.26672
+    ]
+   },
+   "properties": {
+    "node_id": "AC-124",
+    "role": "detect",
+    "lat": 44.26672,
+    "lon": 28.09334,
+    "alt_m": 9.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.00673,
+     44.33053
+    ]
+   },
+   "properties": {
+    "node_id": "AC-125",
+    "role": "detect",
+    "lat": 44.33053,
+    "lon": 28.00673,
+    "alt_m": 41.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62237,
+     44.36846
+    ]
+   },
+   "properties": {
+    "node_id": "AC-126",
+    "role": "detect",
+    "lat": 44.36846,
+    "lon": 28.62237,
+    "alt_m": 11.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-013",
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "806",
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.1008,
+     45.10785
+    ]
+   },
+   "properties": {
+    "node_id": "AC-127",
+    "role": "detect",
+    "lat": 45.10785,
+    "lon": 29.1008,
+    "alt_m": 3.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.75265,
+     45.15423
+    ]
+   },
+   "properties": {
+    "node_id": "AC-128",
+    "role": "detect",
+    "lat": 45.15423,
+    "lon": 28.75265,
+    "alt_m": 54.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.50549,
+     45.18927
+    ]
+   },
+   "properties": {
+    "node_id": "AC-129",
+    "role": "detect",
+    "lat": 45.18927,
+    "lon": 28.50549,
+    "alt_m": 67.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-115"
+    ],
+    "covered_site_names": [
+     "Centrala Fotovoltaica Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.25291,
+     45.25798
+    ]
+   },
+   "properties": {
+    "node_id": "AC-130",
+    "role": "detect",
+    "lat": 45.25798,
+    "lon": 29.25291,
+    "alt_m": 4.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.51938,
+     43.78016
+    ]
+   },
+   "properties": {
+    "node_id": "AC-131",
+    "role": "detect",
+    "lat": 43.78016,
+    "lon": 28.51938,
+    "alt_m": 42.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.52559,
+     43.78008
+    ]
+   },
+   "properties": {
+    "node_id": "AC-132",
+    "role": "detect",
+    "lat": 43.78008,
+    "lon": 28.52559,
+    "alt_m": 46.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.5828,
+     43.82882
+    ]
+   },
+   "properties": {
+    "node_id": "AC-133",
+    "role": "detect",
+    "lat": 43.82882,
+    "lon": 28.5828,
+    "alt_m": 16.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.63357,
+     44.09371
+    ]
+   },
+   "properties": {
+    "node_id": "AC-134",
+    "role": "detect",
+    "lat": 44.09371,
+    "lon": 28.63357,
+    "alt_m": 11.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-031",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-040",
+     "S-041",
+     "S-044",
+     "S-086",
+     "S-090",
+     "S-141"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Marina Eforie",
+     "Portul Constanța",
+     "Stația de transformare 110/20/6kV Petrol Sud"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64181,
+     44.16562
+    ]
+   },
+   "properties": {
+    "node_id": "AC-135",
+    "role": "detect",
+    "lat": 44.16562,
+    "lon": 28.64181,
+    "alt_m": 8.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-033",
+     "S-034",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-107",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.09961,
+     44.26666
+    ]
+   },
+   "properties": {
+    "node_id": "AC-136",
+    "role": "detect",
+    "lat": 44.26666,
+    "lon": 28.09961,
+    "alt_m": 10.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61964,
+     44.26947
+    ]
+   },
+   "properties": {
+    "node_id": "AC-137",
+    "role": "detect",
+    "lat": 44.26947,
+    "lon": 28.61964,
+    "alt_m": 6.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-079",
+     "S-100",
+     "S-107",
+     "S-108",
+     "S-195"
+    ],
+    "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portului",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Sursa Apă Caragea Dermen"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61976,
+     44.27397
+    ]
+   },
+   "properties": {
+    "node_id": "AC-138",
+    "role": "detect",
+    "lat": 44.27397,
+    "lon": 28.61976,
+    "alt_m": 6.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-079",
+     "S-100",
+     "S-107",
+     "S-108",
+     "S-195"
+    ],
+    "covered_site_names": [
+     "Spitalul de Psihiatrie Palazu Mare",
+     "Portului",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Sursa Apă Caragea Dermen"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69085,
+     44.34946
+    ]
+   },
+   "properties": {
+    "node_id": "AC-139",
+    "role": "detect",
+    "lat": 44.34946,
+    "lon": 28.69085,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.10716,
+     45.10773
+    ]
+   },
+   "properties": {
+    "node_id": "AC-140",
+    "role": "detect",
+    "lat": 45.10773,
+    "lon": 29.10716,
+    "alt_m": 2.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.82273,
+     45.15764
+    ]
+   },
+   "properties": {
+    "node_id": "AC-141",
+    "role": "detect",
+    "lat": 45.15764,
+    "lon": 28.82273,
+    "alt_m": 50.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.25571,
+     45.16791
+    ]
+   },
+   "properties": {
+    "node_id": "AC-142",
+    "role": "detect",
+    "lat": 45.16791,
+    "lon": 29.25571,
+    "alt_m": 4.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.41719,
+     45.2219
+    ]
+   },
+   "properties": {
+    "node_id": "AC-143",
+    "role": "detect",
+    "lat": 45.2219,
+    "lon": 28.41719,
+    "alt_m": 106.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.40679,
+     45.31655
+    ]
+   },
+   "properties": {
+    "node_id": "AC-144",
+    "role": "detect",
+    "lat": 45.31655,
+    "lon": 28.40679,
+    "alt_m": 5.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58268,
+     43.82432
+    ]
+   },
+   "properties": {
+    "node_id": "AC-145",
+    "role": "detect",
+    "lat": 43.82432,
+    "lon": 28.58268,
+    "alt_m": 18.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-021",
+     "S-027",
+     "S-032",
+     "S-084",
+     "S-101"
+    ],
+    "covered_site_names": [
+     "bridge near Mangalia",
+     "bridge near Venus",
+     "fuel storage near 2 Mai",
+     "Damen Shipyards Mangalia",
+     "Quay C"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.62634,
+     44.0578
+    ]
+   },
+   "properties": {
+    "node_id": "AC-146",
+    "role": "detect",
+    "lat": 44.0578,
+    "lon": 28.62634,
+    "alt_m": 12.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-043",
+     "S-066",
+     "S-091"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Portul Constanța Sud - Agigea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58902,
+     44.06283
+    ]
+   },
+   "properties": {
+    "node_id": "AC-147",
+    "role": "detect",
+    "lat": 44.06283,
+    "lon": 28.58902,
+    "alt_m": 31.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-024",
+     "S-025",
+     "S-043",
+     "S-066",
+     "S-086",
+     "S-091"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Marina Eforie",
+     "Portul Constanța Sud - Agigea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.55334,
+     44.13084
+    ]
+   },
+   "properties": {
+    "node_id": "AC-148",
+    "role": "detect",
+    "lat": 44.13084,
+    "lon": 28.55334,
+    "alt_m": 72.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-029",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-040",
+     "S-041",
+     "S-146",
+     "S-154",
+     "S-182"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stație electrică de transformare 110kV",
+     "CET Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64081,
+     44.12962
+    ]
+   },
+   "properties": {
+    "node_id": "AC-149",
+    "role": "detect",
+    "lat": 44.12962,
+    "lon": 28.64081,
+    "alt_m": 9.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-038",
+     "S-039",
+     "S-043",
+     "S-044",
+     "S-049",
+     "S-051",
+     "S-059",
+     "S-062",
+     "S-066",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-072",
+     "S-081",
+     "S-086",
+     "S-091",
+     "S-097",
+     "S-098",
+     "S-139",
+     "S-141",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Sanatoriul Agigea",
+     "fuel storage near Sanatoriul Agigea",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Marina Eforie",
+     "Portul Constanța Sud - Agigea",
+     "Portul Tomis",
+     "Portul Tomis",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64156,
+     44.15662
+    ]
+   },
+   "properties": {
+    "node_id": "AC-150",
+    "role": "detect",
+    "lat": 44.15662,
+    "lon": 28.64156,
+    "alt_m": 4.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-033",
+     "S-034",
+     "S-040",
+     "S-043",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-053",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-091",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Clinica Medstar 2000",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța Sud - Agigea",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64168,
+     44.16112
+    ]
+   },
+   "properties": {
+    "node_id": "AC-151",
+    "role": "detect",
+    "lat": 44.16112,
+    "lon": 28.64168,
+    "alt_m": 8.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-033",
+     "S-034",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-107",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64856,
+     44.18352
+    ]
+   },
+   "properties": {
+    "node_id": "AC-152",
+    "role": "detect",
+    "lat": 44.18352,
+    "lon": 28.64856,
+    "alt_m": 44.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-040",
+     "S-041",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58615,
+     44.18891
+    ]
+   },
+   "properties": {
+    "node_id": "AC-153",
+    "role": "detect",
+    "lat": 44.18891,
+    "lon": 28.58615,
+    "alt_m": 62.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-029",
+     "S-030",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-041",
+     "S-048",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-079",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-194",
+     "S-195",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Caragea Dermen",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64869,
+     44.18802
+    ]
+   },
+   "properties": {
+    "node_id": "AC-154",
+    "role": "detect",
+    "lat": 44.18802,
+    "lon": 28.64869,
+    "alt_m": 39.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-040",
+     "S-041",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-147",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.11307,
+     44.31604
+    ]
+   },
+   "properties": {
+    "node_id": "AC-155",
+    "role": "detect",
+    "lat": 44.31604,
+    "lon": 28.11307,
+    "alt_m": 94.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-119",
+     "S-205"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "Cernavodă",
+     "Cernavodă Wind Farm"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69098,
+     44.35396
+    ]
+   },
+   "properties": {
+    "node_id": "AC-156",
+    "role": "detect",
+    "lat": 44.35396,
+    "lon": 28.69098,
+    "alt_m": 4.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.03014,
+     45.08662
+    ]
+   },
+   "properties": {
+    "node_id": "AC-157",
+    "role": "detect",
+    "lat": 45.08662,
+    "lon": 29.03014,
+    "alt_m": 86.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-106"
+    ],
+    "covered_site_names": [
+     "port near Mahmudia"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.61597,
+     45.11521
+    ]
+   },
+   "properties": {
+    "node_id": "AC-158",
+    "role": "detect",
+    "lat": 45.11521,
+    "lon": 29.61597,
+    "alt_m": 4.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.66063,
+     45.11868
+    ]
+   },
+   "properties": {
+    "node_id": "AC-159",
+    "role": "detect",
+    "lat": 45.11868,
+    "lon": 29.66063,
+    "alt_m": 3.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.26207,
+     45.16778
+    ]
+   },
+   "properties": {
+    "node_id": "AC-160",
+    "role": "detect",
+    "lat": 45.16778,
+    "lon": 29.26207,
+    "alt_m": 4.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.74808,
+     45.21281
+    ]
+   },
+   "properties": {
+    "node_id": "AC-161",
+    "role": "detect",
+    "lat": 45.21281,
+    "lon": 28.74808,
+    "alt_m": 5.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.30821,
+     45.20736
+    ]
+   },
+   "properties": {
+    "node_id": "AC-162",
+    "role": "detect",
+    "lat": 45.20736,
+    "lon": 29.30821,
+    "alt_m": 5.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.69005,
+     45.2035
+    ]
+   },
+   "properties": {
+    "node_id": "AC-163",
+    "role": "detect",
+    "lat": 45.2035,
+    "lon": 29.69005,
+    "alt_m": 4.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.56461,
+     45.25598
+    ]
+   },
+   "properties": {
+    "node_id": "AC-164",
+    "role": "detect",
+    "lat": 45.25598,
+    "lon": 28.56461,
+    "alt_m": 6.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.55199,
+     45.26066
+    ]
+   },
+   "properties": {
+    "node_id": "AC-165",
+    "role": "detect",
+    "lat": 45.26066,
+    "lon": 28.55199,
+    "alt_m": 6.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.8028,
+     45.13095
+    ]
+   },
+   "properties": {
+    "node_id": "AC-166",
+    "role": "locate",
+    "lat": 45.13095,
+    "lon": 28.8028,
+    "alt_m": 178.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.72831,
+     45.19061
+    ]
+   },
+   "properties": {
+    "node_id": "AC-167",
+    "role": "locate",
+    "lat": 45.19061,
+    "lon": 28.72831,
+    "alt_m": 5.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.51245,
+     45.21168
+    ]
+   },
+   "properties": {
+    "node_id": "AC-168",
+    "role": "locate",
+    "lat": 45.21168,
+    "lon": 28.51245,
+    "alt_m": 30.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.84787,
+     45.14823
+    ]
+   },
+   "properties": {
+    "node_id": "AC-169",
+    "role": "locate",
+    "lat": 45.14823,
+    "lon": 28.84787,
+    "alt_m": 84.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-161",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.78061,
+     45.23482
+    ]
+   },
+   "properties": {
+    "node_id": "AC-170",
+    "role": "locate",
+    "lat": 45.23482,
+    "lon": 28.78061,
+    "alt_m": 7.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-089",
+     "S-111",
+     "S-160",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "Port Tulcea Aval",
+     "port near Tudor Vladimirescu",
+     "Tulcea Est",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.06993,
+     44.35697
+    ]
+   },
+   "properties": {
+    "node_id": "AC-171",
+    "role": "locate",
+    "lat": 44.35697,
+    "lon": 28.06993,
+    "alt_m": 11.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.49394,
+     45.23443
+    ]
+   },
+   "properties": {
+    "node_id": "AC-172",
+    "role": "locate",
+    "lat": 45.23443,
+    "lon": 28.49394,
+    "alt_m": 22.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-046",
+     "S-093",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "gas facility near Isaccea",
+     "Portul Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.48238,
+     45.27958
+    ]
+   },
+   "properties": {
+    "node_id": "AC-173",
+    "role": "locate",
+    "lat": 45.27958,
+    "lon": 28.48238,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-115",
+     "S-122"
+    ],
+    "covered_site_names": [
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64758,
+     44.3726
+    ]
+   },
+   "properties": {
+    "node_id": "AC-174",
+    "role": "locate",
+    "lat": 44.3726,
+    "lon": 28.64758,
+    "alt_m": 3.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-042",
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "fuel storage near Luminița",
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.61031,
+     44.15706
+    ]
+   },
+   "properties": {
+    "node_id": "AC-175",
+    "role": "locate",
+    "lat": 44.15706,
+    "lon": 28.61031,
+    "alt_m": 57.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-031",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-043",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-149",
+     "S-183",
+     "S-193",
+     "S-194"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Punct Termic 5",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.63239,
+     45.19585
+    ]
+   },
+   "properties": {
+    "node_id": "AC-176",
+    "role": "locate",
+    "lat": 45.19585,
+    "lon": 29.63239,
+    "alt_m": 4.1,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110",
+     "S-174"
+    ],
+    "covered_site_names": [
+     "port near Sulina",
+     "substation near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.19559,
+     45.25909
+    ]
+   },
+   "properties": {
+    "node_id": "AC-177",
+    "role": "locate",
+    "lat": 45.25909,
+    "lon": 29.19559,
+    "alt_m": 6.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.29621,
+     45.22561
+    ]
+   },
+   "properties": {
+    "node_id": "AC-178",
+    "role": "locate",
+    "lat": 45.22561,
+    "lon": 29.29621,
+    "alt_m": 4.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.10079,
+     44.32966
+    ]
+   },
+   "properties": {
+    "node_id": "AC-179",
+    "role": "locate",
+    "lat": 44.32966,
+    "lon": 28.10079,
+    "alt_m": 92.8,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-119",
+     "S-205"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "Cernavodă",
+     "Cernavodă Wind Farm"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.27255,
+     45.27109
+    ]
+   },
+   "properties": {
+    "node_id": "AC-180",
+    "role": "locate",
+    "lat": 45.27109,
+    "lon": 29.27255,
+    "alt_m": 3.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-087"
+    ],
+    "covered_site_names": [
+     "Mila 23"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.76606,
+     45.17653
+    ]
+   },
+   "properties": {
+    "node_id": "AC-181",
+    "role": "locate",
+    "lat": 45.17653,
+    "lon": 28.76606,
+    "alt_m": 35.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-089",
+     "S-160",
+     "S-161"
+    ],
+    "covered_site_names": [
+     "Port Tulcea Aval",
+     "Tulcea Est",
+     "Tulcea Vest"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.52663,
+     45.2655
+    ]
+   },
+   "properties": {
+    "node_id": "AC-182",
+    "role": "locate",
+    "lat": 45.2655,
+    "lon": 28.52663,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.58938,
+     44.07633
+    ]
+   },
+   "properties": {
+    "node_id": "AC-183",
+    "role": "locate",
+    "lat": 44.07633,
+    "lon": 28.58938,
+    "alt_m": 46.4,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-007",
+     "S-023",
+     "S-024",
+     "S-025",
+     "S-040",
+     "S-043",
+     "S-066",
+     "S-086",
+     "S-091"
+    ],
+    "covered_site_names": [
+     "800",
+     "bridge near Sanatoriul Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "bridge near Stațiunea Zoologică Marină Agigea",
+     "fuel storage near Lazu",
+     "fuel storage near Sanatoriul Agigea",
+     "Secția Pneumologie TBC a SJU Constanța",
+     "Marina Eforie",
+     "Portul Constanța Sud - Agigea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.60491,
+     44.18865
+    ]
+   },
+   "properties": {
+    "node_id": "AC-184",
+    "role": "locate",
+    "lat": 44.18865,
+    "lon": 28.60491,
+    "alt_m": 58.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-040",
+     "S-041",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-079",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-143",
+     "S-146",
+     "S-148",
+     "S-149",
+     "S-154",
+     "S-182",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-195",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Caragea Dermen",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.76978,
+     45.09096
+    ]
+   },
+   "properties": {
+    "node_id": "AC-185",
+    "role": "locate",
+    "lat": 45.09096,
+    "lon": 28.76978,
+    "alt_m": 139.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-161"
+    ],
+    "covered_site_names": [
+     "Tulcea Vest"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.70962,
+     45.2044
+    ]
+   },
+   "properties": {
+    "node_id": "AC-186",
+    "role": "locate",
+    "lat": 45.2044,
+    "lon": 28.70962,
+    "alt_m": 5.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-076",
+     "S-088",
+     "S-111",
+     "S-161",
+     "S-176",
+     "S-177",
+     "S-178",
+     "S-191"
+    ],
+    "covered_site_names": [
+     "Spitalul Judetean Tulcea",
+     "PA2 Navrom Delta",
+     "port near Tudor Vladimirescu",
+     "Tulcea Vest",
+     "substation near Tudor Vladimirescu",
+     "substation near Tudor Vladimirescu",
+     "substation near Tulcea",
+     "wastewater plant near Tudor Vladimirescu"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.53803,
+     45.21584
+    ]
+   },
+   "properties": {
+    "node_id": "AC-187",
+    "role": "locate",
+    "lat": 45.21584,
+    "lon": 28.53803,
+    "alt_m": 14.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.43811,
+     45.29365
+    ]
+   },
+   "properties": {
+    "node_id": "AC-188",
+    "role": "locate",
+    "lat": 45.29365,
+    "lon": 28.43811,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.10003,
+     44.28916
+    ]
+   },
+   "properties": {
+    "node_id": "AC-189",
+    "role": "locate",
+    "lat": 44.28916,
+    "lon": 28.10003,
+    "alt_m": 67.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-119",
+     "S-205"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "Cernavodă",
+     "Cernavodă Wind Farm"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.03205,
+     44.34381
+    ]
+   },
+   "properties": {
+    "node_id": "AC-190",
+    "role": "locate",
+    "lat": 44.34381,
+    "lon": 28.03205,
+    "alt_m": 18.3,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-045",
+     "S-083",
+     "S-103",
+     "S-119"
+    ],
+    "covered_site_names": [
+     "fuel storage near Ștefan cel Mare",
+     "Centrala Nucleară de la Cernavodă",
+     "port near Cernavodă",
+     "Cernavodă"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.41932,
+     45.30739
+    ]
+   },
+   "properties": {
+    "node_id": "AC-191",
+    "role": "locate",
+    "lat": 45.30739,
+    "lon": 28.41932,
+    "alt_m": 6.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64831,
+     44.17453
+    ]
+   },
+   "properties": {
+    "node_id": "AC-192",
+    "role": "locate",
+    "lat": 44.17453,
+    "lon": 28.64831,
+    "alt_m": 40.9,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-016",
+     "S-028",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-040",
+     "S-041",
+     "S-048",
+     "S-049",
+     "S-051",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-081",
+     "S-090",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-139",
+     "S-140",
+     "S-141",
+     "S-143",
+     "S-146",
+     "S-147",
+     "S-148",
+     "S-154",
+     "S-182",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198"
+    ],
+    "covered_site_names": [
+     "Bulevardul Aurel Vlaicu",
+     "Șoseaua Mangaliei",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Lazu",
+     "fuel storage near Lazu",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centru De Excelență Clinică Fundația Baylor",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10 kV Abator",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20/6kV Petrol Sud",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6 kV Palas Sud",
+     "Stația de transformare 110/6kV Port II",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stație electrică de transformare 110kV",
+     "CET Palas",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.64906,
+     44.20152
+    ]
+   },
+   "properties": {
+    "node_id": "AC-193",
+    "role": "locate",
+    "lat": 44.20152,
+    "lon": 28.64906,
+    "alt_m": 14.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-029",
+     "S-030",
+     "S-031",
+     "S-033",
+     "S-034",
+     "S-035",
+     "S-036",
+     "S-037",
+     "S-038",
+     "S-039",
+     "S-048",
+     "S-049",
+     "S-052",
+     "S-053",
+     "S-057",
+     "S-059",
+     "S-062",
+     "S-067",
+     "S-069",
+     "S-070",
+     "S-071",
+     "S-072",
+     "S-079",
+     "S-081",
+     "S-090",
+     "S-097",
+     "S-098",
+     "S-107",
+     "S-108",
+     "S-138",
+     "S-140",
+     "S-143",
+     "S-148",
+     "S-149",
+     "S-183",
+     "S-192",
+     "S-193",
+     "S-194",
+     "S-196",
+     "S-197",
+     "S-198",
+     "S-199"
+    ],
+    "covered_site_names": [
+     "Depozit Nord 1 Oil Terminal",
+     "Grup Servicii Petroliere",
+     "Secția Platforma Port 3 Oil Terminal",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "fuel storage near Constanța",
+     "Armonia Hospital",
+     "Cabinet Medico-Sanitar de Frontiera Port Constanța",
+     "Centrul Medical Județean Constanța al Ministerului de Afaceri Interne",
+     "Clinica Medstar 2000",
+     "Euromaterna",
+     "Heka Hospital",
+     "Policlinica CFR",
+     "Servicii Imagistică Armonia",
+     "Spitalul Clinic C.F. Constanța",
+     "Spitalul Clinic Căi Ferate Constanța",
+     "Spitalul Clinic Județean de Urgență „Sf. Apostol Andrei” Constanța",
+     "Spitalul Clinic de Boli Infecțioase",
+     "Spitalul de Psihiatrie Palazu Mare",
+     "hospital near Constanța",
+     "Portul Constanța",
+     "Portul Tomis",
+     "Portul Tomis",
+     "port near Mamaia",
+     "port near Mamaia",
+     "Stația de transformare 110/20 kV Tăbăcărie",
+     "Stația de transformare 110/20/10kV Centru 1",
+     "Stația de transformare 110/20kV Baba Novac",
+     "Stația de transformare 110/6kV SNC - Port I",
+     "Stația de transformare 400/110kV Constanța Nord",
+     "Punct Termic 5",
+     "Captare și complex pompare Constanța Nord",
+     "Stația de tratare a nămolurilor Poiana",
+     "Stația de tratare apă potabilă Palas",
+     "Sursa Apă Cișmea IA",
+     "Sursa Apă Cișmea IB",
+     "Sursa Apă Cișmea IC",
+     "Sursa Apă Cișmea II"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.69111,
+     44.35846
+    ]
+   },
+   "properties": {
+    "node_id": "AC-194",
+    "role": "locate",
+    "lat": 44.35846,
+    "lon": 28.69111,
+    "alt_m": 24.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-095",
+     "S-114",
+     "S-184"
+    ],
+    "covered_site_names": [
+     "Portul Midia",
+     "Rompetrol Rafinare",
+     "thermal plant near Luminița"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.66482,
+     45.2086
+    ]
+   },
+   "properties": {
+    "node_id": "AC-195",
+    "role": "locate",
+    "lat": 45.2086,
+    "lon": 29.66482,
+    "alt_m": 4.5,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     29.69662,
+     45.20785
+    ]
+   },
+   "properties": {
+    "node_id": "AC-196",
+    "role": "locate",
+    "lat": 45.20785,
+    "lon": 29.69662,
+    "alt_m": 3.6,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-110"
+    ],
+    "covered_site_names": [
+     "port near Sulina"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.52038,
+     45.27008
+    ]
+   },
+   "properties": {
+    "node_id": "AC-197",
+    "role": "locate",
+    "lat": 45.27008,
+    "lon": 28.52038,
+    "alt_m": 12.7,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.44448,
+     45.29357
+    ]
+   },
+   "properties": {
+    "node_id": "AC-198",
+    "role": "locate",
+    "lat": 45.29357,
+    "lon": 28.44448,
+    "alt_m": 4.0,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-046",
+     "S-115",
+     "S-122",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "gas facility near Isaccea",
+     "Centrala Fotovoltaica Isaccea",
+     "Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     28.41317,
+     45.31647
+    ]
+   },
+   "properties": {
+    "node_id": "AC-199",
+    "role": "locate",
+    "lat": 45.31647,
+    "lon": 28.41317,
+    "alt_m": 6.2,
+    "acoustic_horizon_m": 2320.0,
+    "covered_sites": [
+     "S-006",
+     "S-093",
+     "S-123"
+    ],
+    "covered_site_names": [
+     "border crossing near Isaccea",
+     "Portul Isaccea",
+     "Isaccea-Oraș"
+    ]
+   }
+  }
+ ]
+}

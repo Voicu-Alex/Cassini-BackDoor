@@ -25,3 +25,9 @@ Drones attack commercial ships and other targets in the Black Sea, mostly at nig
 ## Challenge
 
 Challenge 2: crisis response and civil resilience (linked to challenge 3).
+
+## Dashboard
+
+The landing page and the operator console are public at https://icarusalert.com (simulated data). Their code is in [`dashboard/`](dashboard/), a copy made for reading (decision 0075).
+
+The site's main repository, where changes are made and from which Lovable publishes, is https://github.com/Voicu-Alex/screenshot-match (private). Change the site there, not in `dashboard/`.
