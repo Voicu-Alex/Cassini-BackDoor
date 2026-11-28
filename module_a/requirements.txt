@@ -7,3 +7,4 @@ folium>=0.17
 requests>=2.32
 tifffile>=2024.5
 imagecodecs>=2024.1  # GHSL tiles are LZW/deflate compressed
+matplotlib>=3.9  # coverage_curve.png (decision 0047)

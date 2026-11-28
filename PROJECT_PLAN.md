@@ -338,12 +338,35 @@ A ranking that flips when you nudge a weight is worthless. Run:
 
 ### 9.6 Sensor placement (handoff to Ciobo and Flavius)
 
-From the tier map, compute where acoustic nodes should go:
+From the tier map, compute where acoustic nodes should go. Built in `module_a/place_nodes.py`, which runs after `build.py` and reads `out/sites.geojson`. Every value is a placeholder with its own decision (0041–0053). The aim is that no attack reaches an important site without a confirmed alert at least a minute before impact, and a red team checks that on every run.
 
-1. For each Tier 1/2 site, draw a **protection ring** (e.g. 3–5 km) and the **approach corridors** from the threat direction (Danube border to the north-west/north, sea to the east, weighted by `Mod C1` H3 jamming/incident hotspots).
-2. Use the Copernicus DEM to compute **acoustic propagation horizons and terrain line-of-sight** for acoustic nodes.
-3. Solve a **maximal coverage location problem (MCLP)**: given *N* nodes, choose locations that maximise tier-weighted coverage. A greedy algorithm is fine for the hackathon and gets ≥ 63% of optimal (known bound for submodular coverage).
-4. Output: `nodes_plan.geojson` and a chart "coverage vs. number of nodes" — this is also your **cost curve** for the business model.
+1. **Protection ring and approach corridors** (decisions [0043](docs/decisions/0043-ring-points-and-direction-weights.md), [0044](docs/decisions/0044-placement-tier-weights.md)):
+   - Each Tier 1/2 ring (`ring_m`: 5 km and 3 km) gets 36 points, one every 10°.
+   - A point is weighted by the threat direction: `cos²` lobes toward the nearest border point, toward the coast (× 0.6) and toward the C1 watchlist and hotspot cells (× cell weight × e^(−d/30 km)), with a floor of 0.2. Then × the tier weight: Tier 1 = 3, Tier 2 = 1, Tier 3 = 0.
+2. **Our sensor, measured** (decision [0052](docs/decisions/0052-measured-sensor-model.md)):
+   - Synthetic Shahed, Gerbera and multirotor passes are flown through Module C's synthesiser and the node's gate 1–2 DSP over coastal backgrounds, on a normal coast and one 10 dB louder.
+   - The result is P(frame) per second against distance. No extrapolation beyond the data; background alone sent 0 frames.
+   - On a normal coast, a Shahed-class drone gets a frame in ≥ 50 % of seconds out to 2.4 km, a Gerbera decoy to 0.6 km. A small multirotor is heard less than half the time even within 250 m.
+   - The planning reach is for a drone 500 m above the ground (2,320 m in the first run). Terrain line of sight from Copernicus DEM GLO-90 applies (decisions [0042](docs/decisions/0042-line-of-sight.md), [0047](docs/decisions/0047-dem-glo90-aws.md)). Candidates lie on a 500 m land grid (decision [0045](docs/decisions/0045-candidate-node-locations.md)).
+3. **A plan in three layers** (decisions [0046](docs/decisions/0046-greedy-mclp-and-node-count.md), [0050](docs/decisions/0050-layered-node-plan.md), [0053](docs/decisions/0053-red-team-confirmation-plan.md)). Any prefix of the file is a plan.
+   - **Detection:** greedy MCLP to the knee.
+   - **Confirmation fill:** every Tier 1 threat-side ring point, and every point all the way round the 24 **focus sites**, is heard by **2 nodes**, because Module E confirms with two (a single node sends 28 false frames an hour, `module_c/README.md`). The focus sites are Cernavodă, the refinery, Portul Constanța, the two Oil Terminal depots, and every Tier 1 site within 30 km of the Danube border.
+   - **Triangulation (`role: locate`):** 3 nodes spanning at least 60° on the focus sites' threat side (TDOA).
+4. **Red team, the judge** (decision [0053](docs/decisions/0053-red-team-confirmation-plan.md)):
+   - Straight attacks on each focus site from every 10°, from 15 km out at 47 m/s, at 50 / 500 / 1,000 m.
+   - Each node sends frames with the measured probability. Confirmed when 2 nodes have each sent 4 frames.
+   - Pass: ≥ 95 % of land-side attacks confirmed ≥ 60 s before impact, and ≥ 90 % with any one node lost.
+   - The planning level runs from sparse to dense, and the sparsest one that passes is kept. Sea-side attacks are reported apart, because land nodes can only hear them from the shore.
+5. **Output:** `out/nodes_plan.geojson` (contract: [docs/CONTRACTS.md](docs/CONTRACTS.md#nodes_plangeojson-hop-1)), `out/coverage_curve.png` (the **cost curve**), `out/nodes_report.md` (red team, per-site results) and `out/nodes_preview.html` (decision [0051](docs/decisions/0051-node-preview-map-display.md)). First run, all synthetic:
+   - **199 nodes. 23 of 24 focus sites pass:** 100 % of land-side attacks are confirmed ≥ 60 s before impact.
+   - **Sulina port (S-110) fails** (82.4 % on land, 0 s from its worst direction). It sits in the Danube Delta, where the DEM reads 0 m and the sea filter removes every candidate node. Fixing it needs candidates placed by hand on Sulina's town and jetties.
+   - Against the same judge, the previous method (81 nodes, 2 km disc, one node counts) stops 80.7 % of attacks; this plan stops 97.5 %.
+   - **Still open:**
+     - Shahed on a coast 10 dB louder: 88.7 %;
+     - Gerbera decoys: 86.4 %, and 23.2 % on a loud coast;
+     - small multirotors, which perimeter nodes can't cover.
+   - The warning assumes a terrestrial alert link. Kinéis alone waits 5–15 min for a pass (WEAKNESSES W1).
+   - 199 nodes need an 8-bit `node_id`; the frame has 4 (CONTRACTS open point 7, Ciobo).
 
 ### 9.7 How we know the tiers are right (outside judge)
 
@@ -367,7 +390,7 @@ An ablation table in `report.md` shows what drives the ranking: dropping Reach c
 
 - `module_a/out/sites.geojson`: id, name, category, geometry, C1–C7, score, tier, rank interval. **Built** (229 sites from OSM, decisions [0021](docs/decisions/0021-site-list-from-osm.md), [0038](docs/decisions/0038-missing-ports-and-tuzla.md), [0039](docs/decisions/0039-extraction-fixes-after-results.md)).
 - `module_a/out/spillover.geojson`: settlements exposed to spillover near the Danube border. **Built; interface proposed** (CONTRACTS open point 14).
-- `nodes_plan.geojson`: proposed sensor locations. Planned, next pass.
+- `module_a/out/nodes_plan.geojson`: proposed acoustic node locations, with `coverage_curve.png` (coverage vs. number of nodes) and `nodes_report.md`. **Built** (199 nodes in three layers; 23 of 24 focus sites pass the red team on land, Sulina port fails; decisions [0048](docs/decisions/0048-nodes-plan-contract.md), [0052](docs/decisions/0052-measured-sensor-model.md), [0053](docs/decisions/0053-red-team-confirmation-plan.md)). The nodes layer joins `map.html` in a later pass.
 - `module_a/out/map.html`: web map with tiers, the threat surface, the spillover layer and protection rings. **Built.** Corridors and nodes come with the placement pass.
 - `module_a/out/zones_of_interest.geojson`: sites with an incident nearby in the last 30 days. **Built; interface proposed** (CONTRACTS open point 15).
 - `module_a/out/report.md`: the outside-judge results.
