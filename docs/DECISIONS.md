@@ -41,3 +41,8 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0033](decisions/0033-acoustic-training-data.md) | 2026-11-28 | flavius + flavius-claude | Acoustic training data: a physics synthesiser, ESC-50 and the Svanström recordings; the Al-Emadi dataset is excluded
 - [0034](decisions/0034-acoustic-features-gates-payload.md) | 2026-11-28 | flavius + flavius-claude | Module C features, cloud gates 3-4 and payload output as built
 - [0035](decisions/0035-module-c-review-fixes.md) | 2026-11-28 | flavius + flavius-claude | Module C after review: lowest-fundamental f0, weighted real recordings, odd multirotor orders, safer service
+- [0036](decisions/0036-module-a-preregistered-judges.md) | 2026-11-28 | omar + omar-claude | Module A's checks and pass bars are fixed before the model changes
+- [0037](decisions/0037-reach-and-spillover.md) | 2026-11-28 | omar + omar-claude | The threat term is split into Reach and Spillover
+- [0038](decisions/0038-missing-ports-and-tuzla.md) | 2026-11-28 | omar + omar-claude | Midia, Mangalia and Sulina ports are added; an unconfirmed Tuzla site stands in for Neptun Deep onshore
+- [0039](decisions/0039-extraction-fixes-after-results.md) | 2026-11-28 | omar + omar-claude | Two site-extraction fixes, made after the checks had been run
+- [0040](decisions/0040-recency-weighting-and-zones-of-interest.md) | 2026-11-28 | omar + omar-claude | Recent incidents count more, and sites near a recent incident are flagged as zones of interest

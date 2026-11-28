@@ -30,6 +30,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | 6 | D → E | [`track`](#track-hop-6) | "WebSocket/HTTP", not fixed (open point 1) | constant-velocity Kalman baseline |
 | 7 | E → operators, MApN, STS, ISU, insurers | live map (H3 forecast, dark vessels, sites, tracks), alert cards, interference map, damage report (PDF, GeoJSON) | FastAPI with a Leaflet or Streamlit UI | recorded video of the scripted replay (plan §17) |
 | 8 | A → E | [`spillover.geojson`](#spillovergeojson-hop-8) (proposed, open point 14) | file in the repo: `module_a/out/spillover.geojson` | the committed file |
+| 9 | A → E | [`zones_of_interest.geojson`](#zones_of_interestgeojson-hop-9) (proposed, open point 15) | file in the repo: `module_a/out/zones_of_interest.geojson` | the committed file |
 
 ## Conventions
 - Times are UTC, ISO-8601.
@@ -190,7 +191,7 @@ Built (first pass, `module_a/out/sites.geojson`, written by `module_a/build.py`)
 | `site_id` | str | `S-001`… Assigned by sorting on category then name, so an id can change when OSM changes. Don't store ids across runs |
 | `name` | str | OSM name, or `<category> near <nearest village>` when OSM has none |
 | `category` | SiteCategory | |
-| `C` | object | `C1` to `C7`, each 0–1. The criteria are defined in plan §9.4. `C5` holds the threat term T (decision 0019) |
+| `C` | object | `C1` to `C7`, each 0–1. The criteria are defined in plan §9.4. `C5` holds the threat term T = mix of Reach (0.8) and Spillover (0.2) (decisions 0019, 0037) |
 | `score` | float 0–100 | Importance of the site; higher is more important. Formula and weights: plan §9.4 |
 | `tier` | Tier | 1 is the most important. Thresholds and the override: plan §9.4 |
 | `rank_p05`, `rank_p95` | int | 5 % to 95 % rank interval from the Monte Carlo over weights (plan §9.5) |
@@ -212,9 +213,20 @@ Proposed by Omar (decision 0024). Waiting for the owner of Module E (open point 
 | `name` | str | OSM settlement name |
 | `place` | str | OSM `place` value: `city`, `town` or `village` |
 | `pop_1km` | int | GHSL 2025 population within 1 km |
-| `T` | float 0–1 | Threat term at the settlement (plan §9.4) |
+| `T` | float 0–1 | The Spillover term at the settlement: recency-weighted incident density (decisions 0037, 0040), not the combined threat term |
 | `spillover_score` | float 0–100 | `100 × T × log(1 + pop_1km) / log(1 + max pop_1km)` |
 | `border_km` | float | Distance to the border line |
+
+### `zones_of_interest.geojson` (hop 9)
+Proposed by Omar (decision 0040). Waiting for the owner of Module E (open point 15). Sites from `sites.geojson` with a filtered incident within 15 km in the 30 days up to the data end date. The flag never changes `score` or `tier`: it marks "something happened nearby recently", for Module E to raise alert sensitivity if it chooses. A FeatureCollection of `Point` features (the site centroid), with top-level `window_start_utc` and `window_end_utc` (dates).
+| Property | Type | Meaning |
+|---|---|---|
+| `site_id` | str | Same id as in `sites.geojson` from the same run |
+| `name` | str | Same as in `sites.geojson` |
+| `tier` | Tier | Same as in `sites.geojson` |
+| `incidents_window` | int | Filtered incidents within 15 km in the window |
+| `last_incident_utc` | str | Date (`YYYY-MM-DD`) of the latest of them |
+| `nearest_km` | float | Distance from the site centroid to the nearest of them |
 
 ### 23-byte frame (hop 3)
 Planned (firmware). Module C decodes it with the placeholders of decision 0031, all in `module_c/frame.py: SPEC`. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes. A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
@@ -365,3 +377,4 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 | 12 | `nodes_plan.geojson` | The geometry type of the node file. (The list of `category` values is settled: `SiteCategory`, decision 0021) | Omar |
 | 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold three unmatched objects, all at the Constanța anchorage, which is a control area | Voicu, Flavius |
 | 14 | `spillover.geojson` (hop 8) | Proposed by Module A (decision 0024). Does Module E show it, does ISU get it as a separate layer or alert, and are these fields enough? | owner of Module E, Omar |
+| 15 | `zones_of_interest.geojson` (hop 9) | Proposed by Module A (decision 0040). Does Module E use the flag, for example to lower the confirmation bar at flagged sites? Are the 30-day window and 15 km radius right for it? | owner of Module E, Omar |
