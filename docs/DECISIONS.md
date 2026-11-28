@@ -68,3 +68,4 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0060](decisions/0060-forecast-and-threatened-sites.md) | 2026-11-28 | voicu + voicu-claude | The forecast flies possible futures toward the sites; `threatened_sites` ordered by `p_target`; `last_heard_utc` (fields proposed)
 - [0061](decisions/0061-module-c-as-measured.md) | 2026-11-28 | voicu + voicu-claude | Module C's detections measured through its own synthesiser and service; second sensor profile in the simulator; tracker adapted
 - [0062](decisions/0062-red-team-with-the-tracker.md) | 2026-11-28 | voicu + voicu-claude | Module A's node plan is also judged with the tracker (`dtrack.redteam`)
+- [0063](decisions/0063-sea-approach-replay.md) | 2026-11-28 | voicu + voicu-claude | A second replay: one armed drone in from the sea at Portul Constanța

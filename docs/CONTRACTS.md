@@ -31,7 +31,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | 7 | E → operators, MApN, STS, ISU, insurers | live map (H3 forecast, dark vessels, sites, tracks), alert cards, interference map, damage report (PDF, GeoJSON) | FastAPI with a Leaflet or Streamlit UI | recorded video of the scripted replay (plan §17) |
 | 8 | A → E | [`spillover.geojson`](#spillovergeojson-hop-8) (proposed, open point 14) | file in the repo: `module_a/out/spillover.geojson` | the committed file |
 | 9 | A → E | [`zones_of_interest.geojson`](#zones_of_interestgeojson-hop-9) (proposed, open point 15) | file in the repo: `module_a/out/zones_of_interest.geojson` | the committed file |
-| 10 | D → E | [`replay.json`](#replayjson-hop-10) (proposed, open point 16) | file written by `python -m dtrack.replay` in `tracker/`: `tracker/out/replay/replay.json` | the same file is the fallback of hops 4 and 6 for the dashboard |
+| 10 | D → E | [`replay.json`](#replayjson-hop-10) (proposed, open point 16) | files written by `python -m dtrack.replay [--scenario sea]` in `tracker/`: `tracker/out/replay/replay.json` and `replay_sea.json` | the same file is the fallback of hops 4 and 6 for the dashboard |
 
 ## Conventions
 - Times are UTC, ISO-8601.
@@ -262,6 +262,7 @@ Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (o
 | Field | Type | Meaning |
 |---|---|---|
 | `meta.format` | str | `dobrogea-shield-replay/1` |
+| `meta.scenario` | str | `border`: two drones over the Danube at the highest-scored site (`replay.json`). `sea`: one drone in over the sea at Portul Constanța (`replay_sea.json`, decision 0063) |
 | `meta.synthetic` | bool | `true` when the flights and what the nodes hear are simulated. The dashboard must say so on screen |
 | `meta.node_source` | str | `nodes_plan.geojson`, or `made up` when the file was written without a node plan |
 | `meta.sensor_range_m` | `{shahed, decoy, multirotor}` | Hearing range the simulator used per kind of drone. `shahed` is the plan's `acoustic_horizon_m`; the other two are simulator assumptions |

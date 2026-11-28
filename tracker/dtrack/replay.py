@@ -4,8 +4,10 @@
 
 Two simulated drones cross the Danube border towards the highest-scored site in
 `sites.geojson`: an armed Shahed-class drone that flies at the site, and a decoy that
-passes through. Simulated nodes hear them, the tracker follows them, and every
-`detection` (hop 4) and `track` (hop 6) message is written in time order.
+passes through. `--scenario sea` writes a second file, `replay_sea.json`: one armed drone
+that comes in over the sea at Portul Constanța, where no node can stand under its path.
+Simulated nodes hear them, the tracker follows them, and every `detection` (hop 4) and
+`track` (hop 6) message is written in time order.
 
 What is real and what is not:
 
@@ -128,8 +130,26 @@ def build_world(sites: list, demo_site, around_m: float = 40000.0, nodes: list |
     return World(sites=near, nodes=nodes, origin=centre)
 
 
-def scripted_flights(world: World, demo_site, rng: np.random.Generator) -> list:
-    """An armed drone that flies at the demo site, and a decoy that passes west of it."""
+SEA_SITE_NAME = "Portul Constanța"        # default target of the sea scenario, looked up by name
+
+
+def sea_flights(world: World, demo_site, rng: np.random.Generator) -> list:
+    """One armed drone that comes in low over the sea, from 20 km east of the demo site."""
+    e0, n0 = world.origin
+    armed = fly_route(
+        start=(e0 + 20000.0, n0 - 4000.0),
+        waypoints=[(e0 + 10000.0, n0 + 2000.0), (e0, n0)],
+        speed=165.0 * KMH, alt=150.0, t0=30.0, rng=rng, kind="shahed", cls="drone_fixed_wing", armed=True,
+        target_site=demo_site.site_id, zigzag=(np.radians(15.0), 60.0, 0.0), dive=True)
+    armed.label = "armed Shahed-class, comes in over the sea from the east"
+    return [armed]
+
+
+def scripted_flights(world: World, demo_site, rng: np.random.Generator, scenario: str = "border") -> list:
+    """border: an armed drone that flies at the demo site, and a decoy that passes west of it.
+    sea: see sea_flights."""
+    if scenario == "sea":
+        return sea_flights(world, demo_site, rng)
     e0, n0 = world.origin
     armed = fly_route(
         start=(e0 + 9000.0, n0 + 32000.0),
@@ -159,10 +179,14 @@ def jam(dets: list, node_ids: set) -> list:
 
 
 def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start_utc: str,
-          nodes_path: str | None = None) -> dict:
+          nodes_path: str | None = None, scenario: str = "border") -> dict:
     sites = load_sites(sites_path)
-    demo_site = (next(s for s in sites if s.site_id == site_id) if site_id
-                 else max(sites, key=lambda s: s.score))
+    if site_id:
+        demo_site = next(s for s in sites if s.site_id == site_id)
+    elif scenario == "sea":
+        demo_site = next(s for s in sites if s.name == SEA_SITE_NAME)
+    else:
+        demo_site = max(sites, key=lambda s: s.score)
     sensor = SensorModel()
     plan_nodes, roles = None, {}
     if nodes_path:
@@ -170,15 +194,19 @@ def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start
         sensor.range_m["shahed"] = horizon
     world = build_world(sites, demo_site, nodes=plan_nodes)
     rng = np.random.default_rng(seed)
-    flights = scripted_flights(world, demo_site, rng)
+    flights = scripted_flights(world, demo_site, rng, scenario)
     epoch = parse_time(start_utc)
     t_end = flights[0].t_end + 10.0          # the replay stops 10 s after the armed drone reaches the site
     dets = detect(world, flights, sensor, rng, t_start=0.0, t_end=t_end, epoch=epoch)
 
-    # the three westernmost nodes that hear anything report suspected jamming throughout
-    east_of = {n.node_id: n.east for n in world.nodes}
-    west = set(sorted({d.node_id for d in dets}, key=east_of.get)[:3])
-    dets = jam(dets, west)
+    # border scenario: the three westernmost nodes that hear anything report suspected
+    # jamming throughout. The sea scenario has none, so that its warning time is not
+    # shortened by a scripted extra.
+    west = set()
+    if scenario == "border":
+        east_of = {n.node_id: n.east for n in world.nodes}
+        west = set(sorted({d.node_id for d in dets}, key=east_of.get)[:3])
+        dets = jam(dets, west)
 
     tracker = Tracker(world.sites, seed=seed)
     by_second: dict = {}
@@ -212,6 +240,7 @@ def build(sites_path: str, site_id: str | None, seed: int, every_s: float, start
         "meta": {
             "format": "dobrogea-shield-replay/1",
             "synthetic": True,
+            "scenario": scenario,
             "note": ("Simulated flights over the real sites.geojson. "
                      + ("The nodes are Module A's nodes_plan.geojson; what they hear is simulated. "
                         if plan_nodes is not None else "The node layout is made up, not a node plan. ")
@@ -242,13 +271,18 @@ def main() -> None:
     ap.add_argument("--site", default=None, help="site_id the armed drone flies at (default: highest score)")
     ap.add_argument("--nodes", default=DEFAULT_NODES,
                     help="nodes_plan.geojson from Module A, or 'none' for a made-up layout")
+    ap.add_argument("--scenario", default="border", choices=["border", "sea"],
+                    help="border: over the Danube at the highest-scored site, with a decoy. "
+                         "sea: one drone over the sea at Portul Constanța")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--every", type=float, default=2.0, help="seconds between track messages")
     ap.add_argument("--start", default="2026-11-29T03:10:00Z", help="UTC time of the first simulated second")
-    ap.add_argument("--out", default=os.path.join("out", "replay", "replay.json"))
+    ap.add_argument("--out", default=None, help="default: out/replay/replay.json, or replay_sea.json")
     args = ap.parse_args()
+    if args.out is None:
+        args.out = os.path.join("out", "replay", "replay.json" if args.scenario == "border" else "replay_sea.json")
     doc = build(args.sites, args.site, args.seed, args.every, args.start,
-                None if args.nodes == "none" else args.nodes)
+                None if args.nodes == "none" else args.nodes, args.scenario)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8") as handle:
         json.dump(doc, handle, ensure_ascii=False, separators=(",", ":"))
