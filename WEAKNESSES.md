@@ -108,12 +108,12 @@ Because all 4 team members and their agents commit and push directly to `origin/
 
 ---
 
-### W6 — Acoustic-Only Distant Nodes Where Visual YOLO Camera Coverage Is Unavailable
+### W6 — Single-Modality False-Confirmation Risk (Low-Flying Non-Drone Aircraft)
 - **Affected Modules:** `Module C (Flavius)` · `Module D (Voicu)` · `Module E (Fusion)` ([`PROJECT_PLAN.md §6, §11, §13.1`](./PROJECT_PLAN.md))
 - **Problem Statement:**
-  While Tier-1 sites have optical/IR **YOLO** camera confirmation (`Module C4`) and offshore zones have Sentinel-1 **YOLO11s** dark-vessel radar scans (`Module C1`), remote approach-corridor nodes (or nodes operating in thick fog/low clouds where optical cameras are blind) rely on $\ge 2$ acoustic nodes confirming a track. If a loud low-flying piston aircraft (e.g., agricultural crop-duster, general-aviation Cessna/ultralight, or military helicopter operating without public ADS-B) flies past two remote acoustic-only nodes in fog, both nodes will detect a real airborne moving piston-engine track and confirm an alert unless acoustic/kinematic signatures separate manned aircraft from Shahed/FPV drones reliably.
+  Because ground optical/thermal cameras (`Mod C4`) are excluded and ground nodes are purely passive acoustic + environmental sensors (`Mod B` $\rightarrow$ `Mod C2/C3`), the `§13.1` confirmation rule relies on $\ge 2$ acoustic nodes confirming a track. If a loud low-flying piston aircraft (e.g., agricultural crop-duster, general-aviation Cessna/ultralight, or military helicopter operating without public ADS-B) flies past two neighboring acoustic nodes, both nodes will detect a real airborne moving piston-engine track and confirm a high-priority alert unless acoustic/kinematic signatures separate manned aircraft from Shahed/FPV drones reliably.
 - **Key Questions to Resolve:**
-  - What combination of **4-stroke vs. 2-stroke engine order analysis** ($f_{\text{rot}}/2$ half-order harmonics present only in 4-stroke manned aircraft engines!), **kinematic speed/altitude envelopes**, and **ADS-B / flight-corridor filtering** guarantees manned aircraft are not misclassified as attack drones when optical cameras are obscured by fog?
+  - What combination of **4-stroke vs. 2-stroke engine order analysis** ($f_{\text{rot}}/2$ half-order harmonics present only in 4-stroke manned aircraft engines!), **kinematic speed/altitude envelopes**, and **ADS-B / flight-corridor filtering** guarantees manned aircraft are not misclassified as attack drones?
 
 ---
 
