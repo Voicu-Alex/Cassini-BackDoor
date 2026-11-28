@@ -35,3 +35,8 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0027](decisions/0027-map-basemap-esri-gray.md) | 2026-11-28 | omar + omar-claude | The light basemap is Esri World Light Gray, because CARTO needs an API key
 - [0028](decisions/0028-vessel-detector-retrained-per-pass.md) | 2026-11-28 | flavius + flavius-claude | The vessel detector is retrained on chips cut from the right Sentinel-1 pass, on one GPU
 - [0029](decisions/0029-scan-objects-and-score-threshold.md) | 2026-11-28 | flavius + flavius-claude | The dark-vessel scan links detections into objects across passes, flags objects that never move, and keeps scores of 0.35 and above
+- [0030](decisions/0030-module-c-acoustic-stack.md) | 2026-11-28 | flavius + flavius-claude | Module C2/C3 lives in module_c/, uses gradient-boosted trees and writes JSON lines
+- [0031](decisions/0031-module-c-frame-and-detection-placeholders.md) | 2026-11-28 | flavius + flavius-claude | Placeholders Module C uses until the open points of the frame and of `detection` are settled
+- [0032](decisions/0032-reference-node-dsp.md) | 2026-11-28 | flavius + flavius-claude | Module C trains on frames from a Python reference of the node DSP, with gates 1-2 calibrated on training recordings
+- [0033](decisions/0033-acoustic-training-data.md) | 2026-11-28 | flavius + flavius-claude | Acoustic training data: a physics synthesiser, ESC-50 and the Svanström recordings; the Al-Emadi dataset is excluded
+- [0034](decisions/0034-acoustic-features-gates-payload.md) | 2026-11-28 | flavius + flavius-claude | Module C features, cloud gates 3-4 and payload output as built
