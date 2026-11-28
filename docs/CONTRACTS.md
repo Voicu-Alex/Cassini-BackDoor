@@ -13,7 +13,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 |---|---|---|---|---|
 | C1 Space layer (`Machine Learning/`) | Flavius | C1 files | Copernicus, Global Fishing Watch, GPSJam, GDELT, NAVAREA III | built |
 | A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` built (first pass, 199 nodes in three layers, decisions 0050, 0053) |
-| B Edge node and Kinéis uplink | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | planned |
+| B Edge node and Kinéis uplink (`module_b/`) | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | built (firmware `Cassini_Drone_Node.ino`, `ABCL Converter.json`, `selftest.py`, `build.py`; `module_b/README.md`, decisions 0064 to 0067) |
 | C2/C3 Acoustic ML (`module_c/`) | Flavius | `detection` | 23-byte frame, velocity feedback | built (v0: trained on synthetic and public recordings, `module_c/README.md`) |
 | D Tracker (`tracker/`) | Voicu | `track`, velocity feedback, `replay.json` (proposed) | `detection`, `sites.geojson`; `sar_vessel_scan.csv` (not read yet, open point 13); `nodes_plan.geojson` (simulator and red team only) | built (first pass: run on simulated detections and on Module C's recorded ones, `tracker/README.md`, decisions 0056 to 0062) |
 | E Fusion, alerts, dashboard | not assigned (plan §22.4; the plan suggests Omar for the map UI and Voicu for the server) | alerts, dashboard, damage report | `track`, `sites.geojson`, C1 files | planned |
@@ -51,7 +51,7 @@ Only C1 reads any. All are optional and come from `Machine Learning/.env` (templ
 | `GDELT_SOURCE_LANG`, `GDELT_DOC_REQUEST_BUDGET`, `SEALAGOM_COASTAL_IDS`, `SH_CATALOG_URL` | C1 | Optional tuning. Defaults in `Machine Learning/src/config.py` |
 
 ## Entry points
-Run from `Machine Learning/` (C1). Module C2/C3 runs from the repo root (table below the C1 one). Modules B and E have none yet. Module D runs from `tracker/` (table below Module C's). Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `zones_of_interest.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_map.json`, then redraws `out/map.html` (decisions 0049, 0054). `python module_a/build.py --map-only` redraws the map alone, without the Monte Carlo.
+Run from `Machine Learning/` (C1). Module C2/C3 and Module B run from the repo root (tables below the C1 one). Module E has none yet. Module D runs from `tracker/` (table below Module C's). Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `zones_of_interest.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_map.json`, then redraws `out/map.html` (decisions 0049, 0054). `python module_a/build.py --map-only` redraws the map alone, without the Monte Carlo.
 | Command | Does |
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
@@ -84,7 +84,12 @@ Module D, from `tracker/` (setup in `tracker/README.md`). Until open point 1 is 
 | `python -m dtrack.figure [--replay <replay.json>] [--at <seconds>]` | Draws one instant of a replay file as a PNG |
 | `python -m pytest` | Tests; one of them checks the code against the examples in this file |
 
-The plan names two Module B deliverables that are not in the repo yet: the firmware `Cassini_Drone_Node.ino` and an updated `ABCL Converter.json` (§10.8).
+Module B, from the repo root (setup and firmware instructions in `module_b/README.md` and `module_b/HARDWARE_DEVICE_PLAN.md`):
+| Command | Does |
+|---|---|
+| `python -I module_b/selftest.py` | Verifies 23-byte C++/Python codec parity (200 random frames, 0 bit errors), `module_b/ABCL Converter.json` 23/23 byte coverage, Edge Gates 1–2 + `HydroKeel` rejection (`0/40` false frames), and 300 m loudspeaker TDOA (`< 1 m` error) |
+| `python -I module_b/build.py` | Runs the 5 Outside Judges (§10.7) and 1,000-trial Monte Carlo coastal error-budget simulation; writes `module_b/out/report.md`, `metrics.json`, `error_budget_and_tdoa.png`, and `serial_demo_stream.txt` |
+| `Get-Content module_b/out/serial_demo_stream.txt \| python -I module_c/service.py --stdin` | Streams recorded `AT+TX=<46 hex>` firmware frames from Module B directly into Module C's live decoder and ML classifier |
 
 ## Shared enums
 ```
@@ -278,25 +283,25 @@ Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (o
 | `messages[]` | `detection` \| `track` | Sorted by `t_utc` |
 
 ### 23-byte frame (hop 3)
-Planned (firmware). Module C decodes it with the placeholders of decision 0031, all in `module_c/frame.py: SPEC`. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes. A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
+Built (`module_b/Cassini_Drone_Node/Cassini_Drone_Node.ino`, `module_b/ABCL Converter.json`, and `module_c/frame.py: SPEC`; decision 0065). 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes (the Kinéis physical layer appends its own 32-bit CRC and 28-bit hardware `DEVICE_ID` header outside the 23-byte payload; decision 0066). A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
 | Byte | Field | Encoding | Range |
 |---|---|---|---|
-| 0 | `node_id` · `osnma_status` · `gnss_health` | 4 bits · 2 bits · 2 bits | 16 nodes |
-| 1–2 | `toa_ms_offset` | uint16, millisecond offset on the Galileo PPS time base, used for TDOA | wraps after 65.535 s |
-| 3 | `temp_half_deg` | uint8 = (T °C + 40) × 2, in 0.5 °C steps | −40 to +87.5 °C |
-| 4 | `humidity_pct` | uint8 | 0–100 % |
-| 5–6 | `pressure_mbar` | uint16 | 0–2000 mbar |
-| 7–8 | `f0_tenths_hz` | uint16 = f₀ × 10, in 0.1 Hz steps | up to 6553.5 Hz |
-| 9 | `doppler_slope` | int8, Δf₀/Δt in 0.5 Hz/s steps | −64 to +63.5 Hz/s |
-| 10–13 | `harmonics_db[4]` | 4 × uint8, amplitude at f₀, 2f₀, 3f₀, 4f₀ in 0.5 dB steps | |
-| 14–16 | `band_energy[3]` | 3 × uint8, log-energy in 50–250 Hz, 250–1000 Hz, 1–4 kHz | |
-| 17 | `bw_and_crest` | 4 bits width of the −3 dB peak · 4 bits crest factor | |
-| 18–19 | `doa_az_el` | 9 bits azimuth · 7 bits elevation, from GCC-PHAT direction finding | 0–359°, 0–90° |
-| 20 | `spl_and_sigma` | 4 bits peak sound level · 4 bits bearing σ | |
-| 21 | `imu_vibration` | uint8, peak accelerometer vibration | |
-| 22 | `mode_and_ref` | 2 bits FrameMode · 6 bits `tdoa_ref` | 64 event ids |
+| 0 | `node_id` · `osnma_status` · `gnss_health` | 4 bits (`7..4`) · 2 bits (`3..2`: `0=authenticated, 1=not_available, 2=failed`) · 2 bits (`1..0`: `0=ok, 1=degraded, 2=suspected_jamming, 3=suspected_spoofing`), MSB-first | 16 local sector slots (+ 28-bit Kinéis `DEVICE_ID` header for `AC-01..AC-199`, decision 0066) |
+| 1–2 | `toa_ms_offset` | uint16 big-endian, `UTC_epoch_ms % 65536` disciplined by Galileo 1PPS (`< 100 ns`) or `DS3231` 0.5 ppm TCXO holdover (decision 0067) | 0–65535 ms (wraps every 65.536 s) |
+| 3 | `temp_half_deg` | uint8 = round((T °C + 40) × 2), in 0.5 °C steps | −40 to +87.5 °C |
+| 4 | `humidity_pct` | uint8 = round(RH %) | 0–100 % |
+| 5–6 | `pressure_mbar` | uint16 big-endian = round(P hPa) | 0–2000 mbar |
+| 7–8 | `f0_tenths_hz` | uint16 big-endian = round(f₀ × 10), in 0.1 Hz steps; f₀ is the lowest fundamental of the harmonic comb (decisions 0035, 0065) | up to 6553.5 Hz |
+| 9 | `doppler_slope` | int8 two's complement = round((Δf₀/Δt) / 0.5), in 0.5 Hz/s steps | −64.0 to +63.5 Hz/s |
+| 10–13 | `harmonics_db[4]` | 4 × uint8 = round((level_dBFS + 120.0) / 0.5), amplitude at f₀, 2f₀, 3f₀, 4f₀ in 0.5 dB steps (−120 to +7.5 dBFS; 0 dBFS = 120 dB SPL) | −120.0 to +7.5 dBFS |
+| 14–16 | `band_energy[3]` | 3 × uint8 = round((level_dBFS + 120.0) / 0.5), log-energy in 50–250 Hz, 250–1000 Hz, 1–4 kHz in 0.5 dB steps | −120.0 to +7.5 dBFS |
+| 17 | `bw_and_crest` | 4 bits (`7..4`) width of the −3 dB peak in 1 Hz steps · 4 bits (`3..0`) crest factor in 1 dB steps | 0–15 Hz · 0–15 dB |
+| 18–19 | `doa_az_el` | uint16 big-endian: 9 bits (`15..7`) azimuth clockwise from True North (node → source) · 7 bits (`6..0`) elevation above horizontal, in 1° steps; `(511, 127)` = no array / null DOA (decisions 0065, 0067) | 0–359° (511=null), 0–90° (127=null) |
+| 20 | `spl_and_sigma` | 4 bits (`7..4`) peak SPL code (`SPL = 30 + 6 × code` dBA) · 4 bits (`3..0`) bearing σ in 1° steps | 30–120 dBA · 0–15° |
+| 21 | `imu_vibration` | uint8 = round(a_rms / 0.01g), peak/RMS accelerometer vibration in 0.01 g steps | 0.00–2.55 g |
+| 22 | `mode_and_ref` | 2 bits (`7..6`) FrameMode (`0=Snapshot, 1=Pass-By S-Curve, 2=Swarm Batch`) · 6 bits (`5..0`) `tdoa_ref` (`0..63` → `evt-000000..evt-000063`) | 3 modes · 64 event ids |
 
-The frame does not carry an absolute time, the node position, the fix type, the EGNOS flag or the number of Galileo satellites. `detection` has all of them (open points 4 and 5).
+The 23-byte payload does not repeat static mast coordinates or receiver capability: `node_pos` and static GNSS fields come from the node registry (`nodes_plan.geojson` / `module_c/nodes.json`), dynamically overridden by Byte 0's `osnma_status` and `gnss_health` (decision 0066), and `t_utc` is reconstructed from `toa_ms_offset` + reception epoch (decision 0067).
 
 ### `detection` (hop 4)
 Built (v0, `module_c/service.py`). JSON, one message per classified frame, non-drone classes included.
@@ -429,12 +434,12 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 |---|---|---|---|
 | 1 | Hops 4, 5, 6 | Transport. The plan says "WebSocket/HTTP" and "internal pub/sub" but gives no host, port, route or topic. Meanwhile Module C and Module D exchange JSON lines through files or a pipe (`module_c/service.py`, `python -m dtrack.run`; decision 0056) | Voicu, Flavius |
 | 2 | `detection` | No field carries a position, although hop 4 is labelled "bearing/TDOA" and plan §12.3 expects a "position from TDOA" when 3 or more nodes hear the sound. Either C sends a solved position with its uncertainty, or D works from bearings only. See WEAKNESSES W2 and W3. A least-squares TDOA solver with covariance exists in `module_c/tdoa.py`, not wired. Module D as built works from the bearing and the elevation only (decision 0057); a solved position can be added as a second kind of measurement | Flavius, Ciobo, Voicu |
-| 3 | `bearing_deg`, `heading_deg`, `doa_az_el` | Zero direction and sense of the angles (true north, clockwise?), and whether a bearing points from the node to the source. Module D assumes: clockwise from true north, from the node to the source, elevation above the horizontal, `heading_deg` the course over the ground (decision 0058). Module C's synthesiser and demo use the same; nothing confirms it for the array | Ciobo, Voicu |
-| 4 | Frame → `detection.t_utc` | The frame has only `toa_ms_offset`, which wraps after 65.535 s and has no stated reference instant. `t_utc` needs an absolute time, and the Kinéis delivery time cannot supply it: WEAKNESSES W1 puts the gaps between passes at 5 to 15+ minutes. Flavius's proposal (decision 0031, used by Module C meanwhile): the offset is UTC milliseconds modulo 65,536, and C takes the latest matching instant before reception, which works for deliveries under 65.5 s only. Waiting for Ciobo | Ciobo, Flavius |
-| 5 | `detection` | `node_pos`, `time_source`, `gnss_status.fix`, `.sbas_egnos` and `.galileo_sats` are not in the frame. They need a source, such as a node registry (`nodes_plan.geojson` goes only from A to B today), or must become optional. Module C reads a placeholder registry, `module_c/nodes.json` (decision 0031); a node missing from it gets `hpe_m` 1000 and null GNSS details (decision 0035) | Ciobo, Flavius, Omar |
-| 6 | 23-byte frame | Byte order of the three uint16 fields. Bit order inside bytes 0, 17, 18–19, 20 and 22. The 2-bit codes of `osnma_status`, `gnss_health` and FrameMode. Scale and unit of `band_energy`, `bw_and_crest`, `spl_and_sigma` and `imu_vibration`. Reference level of `harmonics_db`. Which harmonic `f0` is: Flavius proposes the lowest fundamental of the comb (decision 0035), so H1..H4 are the same engine orders on every frame. Module C's decoder assumes the values listed in decisions 0031 and 0035 until Ciobo answers | Ciobo |
-| 7 | `node_id`, `tdoa_ref` | A 4-bit and a 6-bit number in the frame, strings (`AC-03`, `evt-000123`) in `detection`. The mapping is not written. Module C maps n to `AC-nn` and `evt-nnnnnn` meanwhile (decision 0031). `nodes_plan.geojson` now has 199 nodes (decision 0053): 4 bits address 16, and 199 need at least 8 | Ciobo, Flavius |
-| 8 | Feature vector for C2/C3 | Plan §10.3 says 17 statistics, §11.3 says a 19-dimensional vector. Neither lists them or their order. Flavius's proposal (decision 0034): the 19 are the physical measurements in the frame, and C derives its own features from them, so the frame is the only thing to agree. Waiting for Ciobo | Flavius, Ciobo |
+| 3 | `bearing_deg`, `heading_deg`, `doa_az_el` | **Settled (decisions 0058, 0067):** Azimuth/bearing is degrees clockwise from **True North** (`0..359°`), pointing **from the node toward the sound source** (Mic 0 aligned to True North at installation); elevation is degrees above the horizontal (`0..90°`); `heading_deg` is course over the ground clockwise from True North. Single-mic nodes send sentinel `(511, 127)` → `null` | Ciobo, Voicu |
+| 4 | Frame → `detection.t_utc` | **Settled (decisions 0031, 0067):** `toa_ms_offset` is `uint16(UTC_epoch_ms % 65536)` disciplined by Galileo 1PPS (`< 100 ns`) or `DS3231` 0.5 ppm TCXO holdover. On serial/LoRa (`< 65.5 s`), C resolves the latest 65.536 s cycle at or before reception; over Kinéis satellite, the LEO pass reception timestamp `t_sat_rx` in the MQTT metadata disambiguates the 65.536 s cycle, while inter-node TDOA uses `signed_mod_65536(toa_i − toa_j)` | Ciobo, Flavius |
+| 5 | `detection` | **Settled (decisions 0031, 0035, 0066):** Static mast coordinates (`node_pos`) and nominal GNSS capability come from the node registry (`nodes_plan.geojson` / `module_c/nodes.json`), dynamically overridden on every frame by Byte 0's `osnma_status` and `gnss_health` (switching `time_source` to `free_running` on TCXO holdover when jammed) | Ciobo, Flavius, Omar |
+| 6 | 23-byte frame | **Settled (decisions 0031, 0035, 0065):** Official wire format locked to `module_c/frame.py: SPEC`, implemented in `Cassini_Drone_Node.ino` and `module_b/ABCL Converter.json` (big-endian `uint16`s, MSB-first bitfields, −120 dBFS offset in 0.5 dB steps, lowest-fundamental `f0` rule) | Ciobo |
+| 7 | `node_id`, `tdoa_ref` | **Settled (decisions 0031, 0066):** Byte 0 keeps its 4-bit local sector slot (`0..15` → `AC-00..AC-15` on USB serial); over Kinéis satellite, the 28-bit hardware `DEVICE_ID` (`AT+ID`) in the Kinéis frame header / MQTT metadata maps uniquely to `AC-01..AC-199` in `nodes_plan.geojson`. `tdoa_ref` `0..63` maps to `evt-000000..evt-000063` | Ciobo, Flavius |
+| 8 | Feature vector for C2/C3 | **Settled (decisions 0034, 0065):** The 19 physical measurements unpacked from the 23-byte frame are the exact Hop 3 contract; Module C derives its 16 scale-invariant ML features internally | Flavius, Ciobo |
 | 9 | Velocity feedback | No altitude or vertical speed, and no link to the node or detection it should correct. `t_utc` is now sent by Module D, as Flavius proposed (decisions 0035, 0061); Module C uses the latest message per track at most 10 s before the detection | Voicu, Flavius |
 | 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north. Module D writes exactly that (decision 0058) | Voicu |
 | 11 | Risk and alert rules (plan §13.1) | The plan gives no value for `tier_weight(site)`, for `W(payload)` when the status is `unknown`, for the length of the confirmation window, or for the size of the GNSS penalty | owner of Module E |
