@@ -1,6 +1,6 @@
 target,acq_utc,land_share,valid_share,sea_floor_share,sea_vv_median_db,status,vessels
-Odesa approaches,2026-11-20T15:44:10Z,0.0,1.0,0.0,-16.46,ok,0
-Odesa approaches,2026-11-24T04:04:12Z,0.0,1.0,0.27,-17.7,ok,5
+Odesa approaches,2026-11-20T15:44:10Z,0.0,1.0,0.0,-16.46,ok,1
+Odesa approaches,2026-11-24T04:04:12Z,0.0,1.0,0.27,-17.7,ok,6
 Odesa approaches,2026-11-25T15:52:19Z,0.0,1.0,0.0,-17.69,ok,0
 Odesa approaches,2026-11-26T15:43:54Z,0.0,1.0,0.0,-12.11,ok,0
 Kerch Strait south,2026-11-20T03:47:54Z,0.01,0.746,0.0,-1.28,rfi_suspected,0
@@ -8,18 +8,18 @@ Kerch Strait south,2026-11-21T03:39:44Z,0.01,1.0,0.0,0.23,rfi_suspected,0
 Kerch Strait south,2026-11-22T15:27:25Z,0.01,1.0,0.0,5.83,rfi_suspected,0
 Kerch Strait south,2026-11-26T03:48:06Z,0.01,0.733,0.0,-10.48,ok,0
 Novorossiysk / CPC,2026-11-21T03:40:09Z,0.035,1.0,0.002,-17.4,ok,4
-Novorossiysk / CPC,2026-11-22T03:31:41Z,0.035,1.0,0.002,-21.19,ok,7
-Novorossiysk / CPC,2026-11-22T15:27:00Z,0.035,1.0,0.0,-18.44,ok,8
-Novorossiysk / CPC,2026-11-23T15:18:44Z,0.035,1.0,0.0,-13.46,ok,1
-Sevastopol approaches,2026-11-20T03:47:54Z,0.13,1.0,0.0,-15.89,ok,2
-Sevastopol approaches,2026-11-20T15:43:45Z,0.13,1.0,0.001,-20.51,ok,2
-Sevastopol approaches,2026-11-21T15:35:06Z,0.13,1.0,0.001,-16.87,ok,3
-Sevastopol approaches,2026-11-25T03:56:23Z,0.13,1.0,0.0,-11.88,ok,1
-Sevastopol approaches,2026-11-26T03:48:06Z,0.13,1.0,0.003,-19.41,ok,2
-Sevastopol approaches,2026-11-26T15:43:29Z,0.13,1.0,0.001,-22.5,ok,4
-Constanta anchorage (control),2026-11-23T04:12:44Z,0.0,1.0,0.0,-17.56,ok,7
+Novorossiysk / CPC,2026-11-22T03:31:41Z,0.035,1.0,0.002,-21.19,ok,8
+Novorossiysk / CPC,2026-11-22T15:27:00Z,0.035,1.0,0.0,-18.44,ok,7
+Novorossiysk / CPC,2026-11-23T15:18:44Z,0.035,1.0,0.0,-13.46,ok,2
+Sevastopol approaches,2026-11-20T03:47:54Z,0.13,1.0,0.0,-15.89,ok,5
+Sevastopol approaches,2026-11-20T15:43:45Z,0.13,1.0,0.001,-20.51,ok,4
+Sevastopol approaches,2026-11-21T15:35:06Z,0.13,1.0,0.001,-16.87,ok,4
+Sevastopol approaches,2026-11-25T03:56:23Z,0.13,1.0,0.0,-11.88,ok,3
+Sevastopol approaches,2026-11-26T03:48:06Z,0.13,1.0,0.003,-19.41,ok,5
+Sevastopol approaches,2026-11-26T15:43:29Z,0.13,1.0,0.001,-22.5,ok,5
+Constanta anchorage (control),2026-11-23T04:12:44Z,0.0,1.0,0.0,-17.56,ok,20
 Constanta anchorage (control),2026-11-24T15:59:32Z,0.0,1.0,0.0,-13.03,ok,18
 Constanta anchorage (control),2026-11-25T15:51:54Z,0.0,,,,no_data,0
-Bosphorus N anchorage (control),2026-11-23T04:13:34Z,0.0,1.0,0.0,-14.26,ok,2
+Bosphorus N anchorage (control),2026-11-23T04:13:34Z,0.0,1.0,0.0,-14.26,ok,3
 Bosphorus N anchorage (control),2026-11-24T04:05:27Z,0.0,1.0,1.0,-50.0,no_data,0
-Bosphorus N anchorage (control),2026-11-24T15:59:07Z,0.0,1.0,0.001,-19.68,ok,1
+Bosphorus N anchorage (control),2026-11-24T15:59:07Z,0.0,1.0,0.001,-19.68,ok,2

@@ -1,0 +1,9 @@
+{
+ "test_mAP50": 0.9404313939446721,
+ "test_mAP50_95": 0.6425868308079887,
+ "test_precision": 0.9473673475653869,
+ "test_recall": 0.9032258064516129,
+ "chip_recall": 1.0,
+ "chip_recall_dark": 1.0,
+ "empty_false_alarm_rate": 0.0
+}

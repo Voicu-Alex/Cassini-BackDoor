@@ -180,28 +180,58 @@ def scan(points: list[tuple[str, float, float]], start: datetime, end: datetime,
     return pd.DataFrame(rows)
 
 
+def group_objects(det: pd.DataFrame, tiles: pd.DataFrame, radius_m: float = 60.0) -> pd.DataFrame:
+    """Link detections of the same object across passes: within one target, detections <= radius_m apart share an
+    `object_id`. `persistent` = the object sits at the same spot in >= half of the usable passes (min 3) on >= 3 days:
+    a ship moored all week or a fixed structure (pier, floating boom) - radar alone cannot tell them apart."""
+    if det.empty:
+        return det.assign(object_id=pd.Series(dtype=int), persistent=pd.Series(dtype=bool))
+    out = []
+    for name, g in det.groupby("target", sort=False):
+        g = g.copy()
+        lat0 = np.radians(g["lat"].mean())
+        xy = np.c_[g["lat"] * 111_320.0, g["lon"] * 111_320.0 * np.cos(lat0)]
+        lab = -np.ones(len(g), int)
+        k = 0
+        for i in range(len(g)):
+            if lab[i] < 0:
+                near = np.where(np.hypot(*(xy - xy[i]).T) <= radius_m)[0]
+                lab[near[lab[near] < 0]] = k
+                k += 1
+        g["object_id"] = lab
+        n_ok = int(((tiles["target"] == name) & (tiles["status"] == "ok")).sum()) if len(tiles) else 0
+        per = g.groupby("object_id")["acq_utc"].agg(passes="nunique", days=lambda s: s.str[:10].nunique())
+        steady = per.index[(per["passes"] >= max(3, -(-n_ok // 2))) & (per["days"] >= 3)]
+        g["persistent"] = g["object_id"].isin(steady)
+        out.append(g)
+    return pd.concat(out)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--top-hotspots", type=int, default=10)
     ap.add_argument("--days", type=int, default=14)
     ap.add_argument("--end-date", help="YYYY-MM-DD exclusive (default today)")
     ap.add_argument("--detector", choices=("auto", "yolo", "cfar"), default="auto")
+    ap.add_argument("--conf", type=float, default=0.35, help="YOLO score threshold")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(name)s: %(message)s", datefmt="%H:%M:%S")
     end = datetime.strptime(args.end_date, "%Y-%m-%d").replace(tzinfo=timezone.utc) if args.end_date else C.utc_midnight()
     use_yolo = args.detector == "yolo" or (args.detector == "auto" and MODEL.exists())
-    detector = YoloOnnx() if use_yolo else CfarBaseline()
+    detector = YoloOnnx(conf=args.conf) if use_yolo else CfarBaseline()
     hs = pd.read_csv(C.OUTPUTS_DIR / "h3_hotspots.csv").head(args.top_hotspots)
     points = [(f"#{r.rank} {r.nearest_landmark}", r.centroid_lat, r.centroid_lon) for r in hs.itertuples()]
     tiles: list = []
     df = scan(points, end - timedelta(days=args.days), end, detector, tiles)
+    df = group_objects(df, pd.DataFrame(tiles))
     out = C.OUTPUTS_DIR / "sar_vessel_scan.csv"
     df.to_csv(out, index=False)
     pd.DataFrame(tiles).to_csv(C.OUTPUTS_DIR / "sar_scan_tiles.csv", index=False)
     print(f"detector: {'YOLO11 (ONNX)' if use_yolo else 'CFAR baseline'} | {len(df)} vessels -> {out}")
     if len(df):
-        print(df.groupby("target").agg(vessels=("lat", "size"), no_ais=("ais_matched", lambda s: int((~s).sum())),
-                                       passes=("acq_utc", "nunique")).to_string())
+        print(df.groupby("target").agg(detections=("lat", "size"), objects=("object_id", "nunique"),
+                                       no_ais=("ais_matched", lambda s: int((~s).sum())), passes=("acq_utc", "nunique"),
+                                       persistent_objects=("object_id", lambda s: s[df.loc[s.index, "persistent"]].nunique())).to_string())
 
 
 if __name__ == "__main__":

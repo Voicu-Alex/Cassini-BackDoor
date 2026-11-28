@@ -18,7 +18,7 @@ pipeline - no web app, server or database - that answers three operational quest
 | Vessels seen by Sentinel-1 radar (GFW detections) | 68,584, of which **50.5 % had no AIS** |
 | No-AIS share by zone | Crimea/Kerch 83 %, Odesa 83 %, eastern ports 71 % vs Romania 20 %, Bulgaria 15 % |
 | Next-week GNSS jamming-spike forecast | **42 %** of the 20 flagged cells hit (chance 14 %), vs 33 % for the best fair rule (rebound) |
-| Our Sentinel-1 vessel detector (YOLO11) | mAP50 0.88 on held-out months, 96.6 % of vessel chips found, 0 false alarms on empty sea |
+| Our Sentinel-1 vessel detector (YOLO11) | mAP50 0.94 on held-out months, 100 % of vessel chips found, 0 false alarms on empty sea |
 | Sentinel-1 blinded by radio interference (electronic warfare) | Kerch Strait **49 % of days**; eastern basin 10.6 %, Crimea/Azov 9.3 % of cell-days vs Romania/Odesa ~0.1 % |
 | Interference is predictable | a cell with interference this week has it again next week in 60 % of cases (base rate 11 %) |
 
@@ -166,31 +166,30 @@ a year, so here dark vessels can only be found by radar.
 68,584 GFW Sentinel-1 detections (position +- 1 km, AIS-matched or not) are the labels. For a balanced sample
 (8 zones x with/without AIS) a 2.56 km Sentinel-1 chip is cut at 10 m/px from the pass of that day that localises
 the most GFW detections (morning and evening passes are tried separately), and the vessel is localised with a
-calibrated CFAR (peak >= 9 dB above the sea inside the GFW cell, >= 15 dB anywhere). Result: 621 chips, 825 labelled
-vessels, chronological split (train to Aug 2026, val Aug-Sep, test 24 Sep - 24 Nov). Clouds are irrelevant: this is
-radar.
-
-*Note on the current model:* the dataset behind `models/blacksea_vessel_yolo11s.onnx` was built before the pass fix,
-when a whole-day request returned the latest pass of the day. Every box still sits on a real bright target (CFAR
-must find one inside the GFW cell), but some vessels of the other pass were lost as "unlocalised". Rebuilding the
-dataset and retraining with the updated notebook is the next step.
+calibrated CFAR (peak >= 9 dB above the sea inside the GFW cell, >= 15 dB anywhere). Result: 672 chips, 923 labelled
+vessels, chronological split (train to Aug 2026, val Aug-Sep, test 24 Sep - 24 Nov: 155 chips, 248 vessels). Clouds
+are irrelevant: this is radar. Trying both passes of the day matters: a whole-day request returns only the latest
+pass, which loses ~10 % of the vessel chips (mostly morning detections).
 
 ![Random sample of training labels](img/cv_training_labels.png)
 
 ```bash
-python -m src.cv.build_dataset --positives 600 --negatives 400   # ~620 chips, ~370 PU; needs CDSE + GFW tokens
+python -m src.cv.build_dataset --positives 600 --negatives 400   # ~670 chips, ~490 PU; needs CDSE + GFW tokens
 # upload data/cv/blacksea_s1_vessels.zip as a Kaggle Dataset, run notebooks/kaggle_train_vessel_detector.ipynb
 # (one T4 GPU, AdamW lr 0.001 cosine, AMP off, class "vessel"; Internet on), put blacksea_vessel_yolo11s.onnx in models/
 ```
 
-### Model: YOLO11s fine-tuned on Kaggle (2x T4)
+### Model: YOLO11s fine-tuned on Kaggle (one T4)
 
-| Held-out test (2 months, 141 chips, 217 vessels) | Value |
+| Held-out test (2 months, 155 chips, 248 vessels) | Value |
 |---|---|
-| mAP50 / mAP50-95 | 0.88 / 0.51 |
-| Box precision / recall (local ONNX check) | 0.905 / 0.880 |
-| Vessel chips found - all / with AIS-dark vessels | 96.6 % / 96.2 % |
+| mAP50 / mAP50-95 | 0.94 / 0.64 |
+| Box precision / recall (local ONNX check, `python -m src.cv.evaluate`) | 0.917 / 0.931 |
+| Vessel chips found - all / with AIS-dark vessels | 100 % / 100 % |
 | False alarms on empty-sea chips | 0 % |
+
+On the same test chips, a model trained on whole-day (single-pass) chips with 2-GPU mixed precision scores 0.913 /
+0.891 and finds 96.9 % of vessel chips.
 
 | Labels (test batch) | Model predictions (same images) |
 |---|---|
@@ -198,12 +197,11 @@ python -m src.cv.build_dataset --positives 600 --negatives 400   # ~620 chips, ~
 
 ![Training curves](img/cv_training_curves.png)
 
-Training losses fall smoothly; validation metrics jump because the validation set is only 51 chips - the test
-set (217 vessels) is the reliable number. The jumps were made worse by 2-GPU DDP with mixed precision on ~13 batches
-per epoch; the notebook now trains on one GPU with AMP off and a cosine AdamW schedule (the shipped model predates
-this change). **Honest limitation:** where GFW saw a vessel but CFAR found nothing,
-the model recovers only 9 % - it learned the clearly visible vessels its labels describe; faint/small boats need
-their own labels (next step: more chips, point labels for faint targets).
+150 epochs on one T4 (AdamW, cosine schedule, full precision): after ~25 warm-up epochs the validation curves are
+stable. The validation set is small (60 chips), so the test set (248 vessels) is the reliable number.
+**Honest limitation:** on the 57 chips where GFW saw a vessel but CFAR found nothing (faint or small targets), the
+model finds a vessel inside the GFW cell in 44 % (AIS-dark: 32 %) - faint/small boats need their own labels (next
+step: more chips, point labels for faint targets).
 
 ### Dark-vessel scan (radar vs AIS)
 `python -m src.cv.detect --top-hotspots 10 --days 14` fetches every Sentinel-1 pass over the targets as 10 x 10 km
@@ -211,9 +209,11 @@ tiles (catalogue slices < 2 min apart are one pass; each pass is requested for i
 with a Sentinel-2 SCL water mask, runs the detector on overlapping 256 px windows, merges boxes across window seams
 (NMS + centre-inside suppression) and checks GFW hourly AIS presence (+-1 h, +-1.5 km). Passes blinded by
 interference (`rfi_suspected`) or at the noise floor almost everywhere (`no_data`) are logged, not counted as
-"0 vessels". Week of 20-26 Nov 2026: Constanta anchorage 24 of 25 detections matched to AIS, Sevastopol 0 of 14
-(6 passes), Odesa 0 of 5, Novorossiysk/CPC 3 of 20, Bosphorus 0 of 3 (2 usable passes - too few to judge), Kerch
-3 of 4 passes blinded (gallery at the top). Matching is reliable for anchored or slow vessels;
+"0 vessels". Detections <= 60 m apart on different passes are one object; an object at the same spot in >= half of
+the passes on >= 3 days is flagged `persistent` (a ship moored all week or a fixed structure such as a pier or
+floating boom - radar alone cannot tell them apart). Week of 20-26 Nov 2026 (score >= 0.35): Constanta anchorage
+35 of 38 objects matched to AIS, Sevastopol 0 of 13 (6 passes; 3 persistent), Odesa 0 of 7, Novorossiysk/CPC 3 of
+19, Bosphorus 0 of 5 (2 usable passes - too few to judge), Kerch 3 of 4 passes blinded (gallery at the top). Matching is reliable for anchored or slow vessels;
 fast vessels in shipping lanes can be over-flagged because AIS presence has one position per hour.
 
 ## 4. Electronic warfare: where Sentinel-1 is blinded (RFI)

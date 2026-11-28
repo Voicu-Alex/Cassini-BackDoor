@@ -80,8 +80,8 @@ Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watch
 | Tool | What it does, in plain words | Data it learns from | Result |
 |---|---|---|---|
 | **1. Forecast model** (machine learning) | Splits the sea into ~370 hexagons of ~1,800 km2 and learns, from one year of weekly history, which areas tend to have trouble the following week. | News events, navigation warnings, aircraft GNSS reports, ship behaviour from Global Fishing Watch | GNSS jamming spikes: right ~4 in 10 times (chance ~1 in 7, best simple rule ~3 in 10). Incidents: a simple "where it happened before" rule is as good (~1 in 5), so the incident list uses it. |
-| **2. Ship detector** (computer vision) | Finds ships in Sentinel-1 **radar** images - works through clouds and at night. | 825 example ships in Black Sea radar images, labelled with Global Fishing Watch detections | Finds the ships in **97 %** of test images from months it never saw, **0** false alarms on empty sea. Misses most very small boats. |
-| **3. Hidden-ship check** (computer vision + AIS) | Compares the ships the radar *sees* with the ships that *announce themselves* over AIS. | Detector output + Global Fishing Watch AIS positions | Week of 20-26 Nov: Sevastopol **0 of 14** detections broadcasting AIS, Odesa **0 of 5**, Novorossiysk **3 of 20** - vs Constanta anchorage **24 of 25**. |
+| **2. Ship detector** (computer vision) | Finds ships in Sentinel-1 **radar** images - works through clouds and at night. | 923 example ships in Black Sea radar images, labelled with Global Fishing Watch detections | Finds ships in **100 %** of test images from months it never saw (93 % of individual ships), **0** false alarms on empty sea. Finds about 4 in 10 faint ships that classic radar methods miss. |
+| **3. Hidden-ship check** (computer vision + AIS) | Compares the ships the radar *sees* with the ships that *announce themselves* over AIS. | Detector output + Global Fishing Watch AIS positions | Week of 20-26 Nov: Sevastopol **0 of 13** ships broadcasting AIS, Odesa **0 of 7**, Novorossiysk **3 of 19** - vs Constanta anchorage **35 of 38**. |
 | **4. Radar-jamming map** (satellite image analysis) | Finds where the satellite radar itself is blinded by military transmitters (electronic warfare). | 365 daily Sentinel-1 images of the whole sea | Kerch Strait blinded on **49 %** of days, eastern sea 11 %, Crimea/Azov 9 %, Romania and Bulgaria ~0-1 %. Blind areas repeat week after week (60 % of the time). |
 
 ![Ships seen by our radar detector vs AIS](docs/img/dark_vessels_gallery.png)
@@ -95,10 +95,13 @@ Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watch
 - **Circles** = ships found by our detector (computer vision):
   **orange = no AIS signal from that spot within +-1 hour** (a silent, "dark" ship);
   **blue = the ship is broadcasting AIS**.
-- **Panel title** = totals for the whole week (all satellite passes), e.g. "14 detections over 6 passes, 14 without
-  AIS". A ship anchored all week is counted once per pass. The image shows one of those passes.
+- **Panel title** = totals for the whole week (all satellite passes), e.g. "13 objects in 6 passes, 13 without AIS".
+  A ship seen on several passes at the same spot counts once. The image shows one of those passes.
+- **Dashed circle** = an object at exactly the same spot all week. That is a ship moored all week or a fixed structure
+  (pier, floating boom) - radar alone cannot tell them apart, so these are flagged for a human to check (3 at
+  Sevastopol).
 - **Constanta and northern Bosphorus anchorages are controls** - places where ships normally broadcast AIS. Constanta
-  (24 of 25 matched) shows the method works. At the Bosphorus only 3 ships were seen in 2 usable passes and none
+  (35 of 38 matched) shows the method works. At the Bosphorus only 5 ships were seen in 2 usable passes and none
   matched - too few to judge; ships moving in the traffic lane are easily missed by hourly AIS positions.
 - **The Kerch panel is almost white**: the radar was blinded by radio interference (next map). In 3 of 4 passes that
   week no ship could be detected there at all.
@@ -181,14 +184,12 @@ is what this challenge is about.
 ## Honest limits
 
 - **Incident locations come partly from news**, so they show where events are reported, not their exact position.
-- **The ship detector learned clearly visible ships**; very small boats need more labelled examples.
+- **The ship detector finds clearly visible ships reliably** but only about 4 in 10 faint ones; very small boats need
+  more labelled examples. In harbours it can mistake a pier or floating boom for a ship (marked with dashed circles).
 - **AIS has one position per ship per hour**, so fast-moving ships can wrongly appear as "hidden". Anchored ships are
   reliable.
 - **GNSS jamming is measured from aircraft (GPSJam)**; there are few flights over Crimea and the east, so jamming
   there is under-measured.
-- **The ship detector was trained on data prepared before a fix**: for a ship seen in the morning, the evening image
-  of the same day was sometimes used. Every label still sits on a real ship, but some ships were lost, so the training
-  set is smaller than it could be. Rebuilding it and retraining is the next step.
 - **ACLED** (verified conflict data) is supported but needs an account; this run used news (GDELT) and official
   navigation warnings only.
 

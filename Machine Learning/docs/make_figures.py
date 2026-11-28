@@ -141,16 +141,23 @@ def gallery() -> None:
         epsg, bbox, _ = chip_geometry(lat, lon, TILE_PX)
         fwd = Transformer.from_crs(4326, epsg, always_xy=True)
         d = d_all[d_all.acq_utc == row.acq_utc]
+        steady = d["persistent"] if "persistent" in d else pd.Series(False, index=d.index)
         for matched, color in ((True, BLUE), (False, ORANGE)):
-            sel = d[d.ais_matched == matched]
-            if len(sel):
-                x, y = fwd.transform(sel.lon.values, sel.lat.values)
-                ax.scatter((x - bbox[0]) / 1000, (bbox[3] - y) / 1000, s=150, facecolors="none", edgecolors=color, linewidths=2.2)
+            for pers, ls in ((False, "-"), (True, (0, (2, 1.5)))):
+                sel = d[(d.ais_matched == matched) & (steady == pers)]
+                if len(sel):
+                    x, y = fwd.transform(sel.lon.values, sel.lat.values)
+                    ax.scatter((x - bbox[0]) / 1000, (bbox[3] - y) / 1000, s=150, facecolors="none", edgecolors=color,
+                               linewidths=2.2, linestyles=ls)
         if row.status == "rfi_suspected":
             sub = f"RFI-blinded image: {len(rfi)} of {len(t)} passes this week (sea VV {row.sea_vv_median_db:+.1f} dB)"
             txt = INK
         else:
-            sub = f"{len(d_all)} detections over {len(ok)} passes, {int((~d_all.ais_matched).sum())} without AIS"
+            objs = d_all.groupby("object_id").agg(ais=("ais_matched", "max"), steady=("persistent", "max")) \
+                if "object_id" in d_all else d_all.assign(ais=d_all.ais_matched, steady=False)
+            sub = f"{len(objs)} objects in {len(ok)} passes, {int((~objs.ais).sum())} without AIS"
+            if objs.steady.any():
+                sub += f" ({int(objs.steady.sum())} at the same spot all week)"
             txt = SURFACE
         ax.set_title(f"{name}\n{sub}", fontsize=10, color=INK, loc="left")
         ax.text(0.15, 10.0, f"Sentinel-1 VV  {row.acq_utc[:16].replace('T', ' ')} UTC", fontsize=7.5, color=txt)
@@ -161,7 +168,9 @@ def gallery() -> None:
     handles = [Line2D([], [], marker="o", ls="", markerfacecolor="none", markeredgecolor=c, markeredgewidth=2.2, markersize=11, label=lbl)
                for c, lbl in ((ORANGE, "vessel seen by radar, no AIS within 1 h / 1.5 km"),
                               (BLUE, "vessel seen by radar, broadcasting AIS"))]
-    fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, fontsize=10)
+    handles.append(Line2D([], [], marker="o", ls="", markerfacecolor="none", markeredgecolor=INK_2, markeredgewidth=1.6,
+                          markersize=11, label="dashed = same spot all week (moored ship or fixed structure, e.g. pier / boom)"))
+    fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, fontsize=10)
     fig.suptitle(f"Black Sea: vessels detected by our Sentinel-1 model (YOLO11) vs AIS, {start:%-d} - {end:%-d %b %Y} - "
                  "each panel 10 x 10 km, one pass shown, land masked", fontsize=12, color=INK, x=0.01, ha="left")
     fig.get_layout_engine().set(h_pad=0.25)
