@@ -2,8 +2,8 @@
 
 > **Working name:** *Dobrogea Shield* (rename freely).
 > **Hackathon:** CASSINI — Countering transnational crime and terrorism with EU space data.
-> **Team:** Ciobo (edge hardware node configuration, sensor gathering & Kinéis satellite uplink) · Flavius (post-satellite acoustic ML: drone type classification & explosive payload/decoy detection) · Omar (critical-site mapping & tiering) · Voicu (trajectory prediction).
-> **Status:** decisions from the grilling session, round 1 — all six accepted (see §2); updated 28 Nov 2026 for acoustic-only Kinéis edge-to-cloud ML split.
+> **Team:** Ciobo (edge hardware node configuration, sensor gathering & Kinéis satellite uplink) · Flavius (YOLO11 computer vision + post-satellite acoustic ML: Sentinel-1 SAR dark-vessel detector, H3 jamming forecaster, visual drone confirmation & acoustic payload/decoy detection) · Omar (critical-site mapping & tiering) · Voicu (trajectory prediction).
+> **Status:** decisions from the grilling session, round 1 — all six accepted (see §2); updated 28 Nov 2026 with YOLO11 Sentinel-1 SAR dark-vessel/RFI pipeline (`Machine Learning/`), visual YOLO confirmation, and 23-byte Kinéis acoustic payload ML.
 > **Date:** 28 November 2026.
 
 ---
@@ -20,7 +20,7 @@
 8. [Where EU space technology sits (the judges' checklist)](#8-where-eu-space-technology-sits-the-judges-checklist)
 9. [Module A — Critical-site map & importance tiers (Omar)](#9-module-a--critical-site-map--importance-tiers-omar)
 10. [Module B — Hardware node configuration, sensor gathering & Kinéis uplink (Ciobo)](#10-module-b--hardware-node-configuration-sensor-gathering--kinéis-uplink-ciobo)
-11. [Module C — Acoustic ML: drone type & payload/warhead detection (Flavius)](#11-module-c--acoustic-ml-drone-type--payloadwarhead-detection-flavius)
+11. [Module C — YOLO11 Vision (Sentinel-1 SAR & Optical) + Acoustic Payload ML (Flavius)](#11-module-c--yolo11-vision-sentinel-1-sar--optical--acoustic-payload-ml-flavius)
 12. [Module D — Trajectory prediction (Voicu)](#12-module-d--trajectory-prediction-voicu)
 13. [Module E — Fusion, alerting and dashboard](#13-module-e--fusion-alerting-and-dashboard)
 14. [Interfaces between modules (data contracts)](#14-interfaces-between-modules-data-contracts)
@@ -39,7 +39,7 @@
 
 ## 1. One-paragraph pitch
 
-Russian drones attacking Ukrainian Danube ports keep crossing into Romania, sea drones have come within metres of the Neptun Deep gas platform, and Romania's coastal surveillance (SCOMAR) cannot see drones. Military air defence cannot cover every refinery, port and pipeline in Dobrogea. **Dobrogea Shield** is a low-cost, civilian early-warning layer: a Copernicus-built map ranks every critical site by importance; a network of cheap passive acoustic hardware nodes, **synchronised and positioned with Galileo and EGNOS**, extracts compact spectral and environmental fingerprints and relays them via **Kinéis LEO satellites**; a cloud ML engine classifies the drone type and **detects whether it carries an explosive payload or is an unarmed decoy** from its de-Dopplerized motor/propeller harmonics; a tracker predicts where each drone is heading; and the site operator and the military get an alert with a confidence score, payload assessment and the threatened asset — seconds to minutes earlier than today. After an incident, Copernicus imagery documents the damage for insurers and prosecutors.
+Russian drones attacking Ukrainian Danube ports keep crossing into Romania, sea drones have come within metres of the Neptun Deep gas platform, and Romania's coastal surveillance (SCOMAR) cannot see drones. Military air defence cannot cover every refinery, port and pipeline in Dobrogea. **Dobrogea Shield** is a two-layer, EU-space-backed early-warning system: **from space**, a fine-tuned **Ultralytics YOLO11 detector on Copernicus Sentinel-1 radar** spots AIS-dark vessels (`96.6%` recall, `0%` false alarms) and maps where military electronic warfare blinds satellite radar, while a **LightGBM H3 forecaster** predicts next week's GNSS jamming spikes (flagging Neptun Deep #2 and the Danube Delta #4) and a Copernicus land/population map ranks every critical site by tier; **on the ground and offshore**, right inside those satellite blind spots, cheap acoustic and camera nodes **synchronised and positioned with Galileo and EGNOS** extract compact 23-byte spectral fingerprints relayed via **Kinéis LEO satellites**; our cloud **ML + YOLO engine** classifies the drone type, confirms visual targets (drone vs. gull), and **detects whether the drone carries an explosive payload or is an unarmed decoy** from its de-Dopplerized motor harmonics; and a Kalman tracker predicts where each drone is heading to alert operators and MApN minutes earlier. After an incident, Sentinel-1/2 change detection documents the damage for insurers and prosecutors.
 
 **One sentence for the stage:** *"We don't shoot drones down. We make sure nobody in Dobrogea is surprised by one."*
 
@@ -51,11 +51,11 @@ Russian drones attacking Ukrainian Danube ports keep crossing into Romania, sea 
 |---|---|---|
 | Q1 | Primary user | **Critical-infrastructure operators** (port, refinery, energy, gas). Alerts go to MApN and police. |
 | Q2 | Detect vs. neutralise | **Detect, predict, warn, recommend** — hand off to the military. Neutralisation is explicitly out of scope. |
-| Q3 | Threats in scope | **Air drones only** (Shahed/Geran-type one-way attack drones, Gerbera decoys, small FPV/quadcopters — both **loaded with explosive payloads and unloaded**). Sea drones = next step. |
-| Q4 | Area | **Dobrogea**: Constanța–Tulcea coast and the Romanian Danube bank. |
-| Q5 | Role of EU space tech | **Backbone**: every module uses Copernicus, Galileo, EGNOS, and **Kinéis LEO satellite IoT connectivity**. |
-| Q6 | Grover's algorithm | **Replaced** by a Kalman / particle filter. |
-| Q7 | Sensors & ML split | **Acoustic & environmental sensors only** on the hardware node (Ciobo), compressed into **23-byte Kinéis satellite packets**, decoded and analyzed in the cloud by an **Acoustic ML model for drone type + explosive payload detection** (Flavius). |
+| Q3 | Threats in scope | **Air drones** (Shahed/Geran attack drones, Gerbera decoys, FPV/quadcopters — **loaded with explosive payloads vs. unloaded**) + **AIS-dark vessels & EW blind spots** from Sentinel-1 SAR (`Machine Learning/`). |
+| Q4 | Area | **Dobrogea & Black Sea**: Constanța–Tulcea coast, Romanian Danube bank, and Black Sea H3 hexagonal grid (incl. Neptun Deep). |
+| Q5 | Role of EU space tech | **Backbone**: Copernicus Sentinel-1/2 (YOLO11 SAR dark ships, RFI maps, site tiering, damage), Galileo (PPS timing, OSNMA anti-spoofing), EGNOS, and **Kinéis LEO satellite IoT connectivity**. |
+| Q6 | Grover's algorithm | **Replaced** by a Kalman / IMM / particle filter. |
+| Q7 | Sensors, YOLO & ML split | **Ciobo (Mod B)** owns the edge hardware node, sensor gathering & 23-byte Kinéis satellite uplink; **Flavius (Mod C)** owns the **Ultralytics YOLO11 models** (Sentinel-1 SAR dark-vessel detector + optical drone-vs-bird confirmation), the **H3 GNSS jamming/incident forecaster**, and the **post-satellite Acoustic ML model** (drone type + explosive payload/decoy detection). |
 
 ---
 
@@ -135,81 +135,85 @@ Operators (subscription per site), the state (MApN / STS pilot), EU funds (Black
 
 ### In scope (hackathon)
 
-- Map + importance tiers for critical sites in Dobrogea (Copernicus + OSM).
-- **Acoustic & environmental hardware sensor node prototype (Ciobo)**, Galileo-timed, capturing acoustic spectral features + weather (`DHT20`/`BMP280`) + IMU vibration, and transmitting **23-byte (184-bit) packets via the Kinéis KIM1 satellite module** (with direction/position TDOA/DOA support).
-- **Post-satellite Acoustic ML model (Flavius)** consuming the sensor data relayed by Kinéis satellites to classify **drone type** (fixed-wing Shahed vs. multirotor vs. non-drone) AND **payload status** (**explosive payload / loaded** vs. **unloaded / Gerbera decoy**).
-- Trajectory prediction with uncertainty, and "which site is threatened" estimate (Voicu).
-- Fusion + alert dashboard (prioritising armed drones over decoys).
-- GNSS interference flag at each node (EGNOS / OSNMA status).
-- Post-incident damage mapping workflow with Sentinel-1/2.
+- **Macro Space Intelligence Layer (`Machine Learning/` — Flavius):**
+  - **Ultralytics YOLO11s Sentinel-1 SAR Vessel Detector (`models/blacksea_vessel_yolo11s.onnx`)** fused with Sentinel-2 SCL water masks and Global Fishing Watch AIS to flag **AIS-dark vessels** (`mAP@50 = 0.88`, `96.6%` recall, `0%` empty-sea false alarms) and **C-band Radar RFI blind spots** where military emitters blind Sentinel-1.
+  - **H3 Hexagonal LightGBM Next-Week Forecaster (`src/ml/forecast.py`)** predicting **GNSS jamming spikes** (`41.9%` precision@20 — flagging Neptun Deep #2 and Sfântu Gheorghe #4) and recurring drone incident hotspots (`next_week_watchlist.csv`) to guide where in-situ Kinéis sensors are placed first.
+- **Critical-Site Map & Importance Tiers (`Module A` — Omar):** Dobrogea infrastructure ranked into Tiers 1–3 using Copernicus + OSM + H3 threat exposure, with MCLP sensor placement.
+- **Acoustic & Environmental Hardware Node + 23-Byte Kinéis Satellite Uplink (`Module B` — Ciobo):** Galileo-PPS-timed edge hardware node (Grove Kit + Kinéis KIM1 + mic + `DHT20`/`BMP280`/`LIS3DHTR`) running 5-gate edge noise filtering, extracting a **23-byte (184-bit) spectral & weather fingerprint**, and beaming it via Kinéis LEO satellites.
+- **Post-Satellite Acoustic ML & Visual YOLO Confirmation (`Module C` — Flavius):**
+  - Cloud ML model decoding the 23-byte Kinéis packets to classify **drone type** (fixed-wing Shahed vs. multirotor vs. non-drone) AND **explosive payload status** (**`armed_or_loaded`** vs. **`unloaded_or_decoy`**).
+  - Optical/IR **YOLO** visual detector for short-range drone vs. bird (gull) vs. aircraft confirmation at Tier-1 sites.
+- **Trajectory Prediction (`Module D` — Voicu):** Kalman / IMM / particle filter with uncertainty cone, threatened site, ETA, and velocity feedback for Doppler correction.
+- **Fusion, Alert Dashboard & Post-Impact Sentinel-1/2 Damage Mapping (`Module E` — Shared).**
 
 ### Explicitly out of scope (say this on stage)
 
 - **Neutralisation** of any kind: jamming, spoofing, interception, lasers, nets. Military-only, and spoofing endangers civilian ships and aircraft.
-- **Sea drones** — different sensors (hydrophones, marine radar). Next phase.
-- **Camera / optical nodes** — for this phase we rely purely on passive acoustic + environmental hardware nodes relayed via Kinéis satellites; optical/thermal cameras are a future add-on.
+- **Sub-surface sea drones** — hydrophones. Next phase.
 - **Attribution** of who launched a drone.
-- **Tracking drones from satellites** — Sentinels revisit every few days; drones live minutes. Satellites map the ground and relay our 23-byte acoustic sensor telemetry (Kinéis), not image the flying drone.
+- **Tracking flying drones directly from satellite images** — Sentinels revisit every few days and have 10 m pixels; satellites find **AIS-dark motherships, radar/GNSS jamming blind spots, and critical sites**, while our **Galileo-timed Kinéis acoustic + camera nodes** track the flying drones inside those blind spots.
 
 ---
 
 ## 7. System architecture
 
 ```
-                 ┌──────────────────────────────────────────────┐
-                 │  COPERNICUS (Sentinel-2, Sentinel-1, CLMS)   │
-                 │  + OpenStreetMap + public registries         │
-                 └───────────────┬──────────────────────────────┘
-                                 │ sites, land use, population
-                                 ▼
-                 ┌──────────────────────────────┐
-                 │ A. SITE MAP & TIERS (Omar)   │──── where to put sensors
-                 └───────────────┬──────────────┘
-                                 │ sites.geojson (tier, score, geometry)
-                                 ▼
- ┌──────────────────────────────────────────────────────────────┐
- │ B. HARDWARE NODE & KINÉIS SATELLITE UPLINK (Ciobo)           │
- │ • Grove Kit + Mic + Weather (DHT20/BMP280) + IMU (LIS3DHTR)  │
- │ • Galileo PPS microsecond sync + EGNOS pos + OSNMA status    │
- │ • Edge FFT feature extraction (f0, Δf/Δt, H1..H4, DOA, ToA)  │
- │ • Packs optimal 23-Byte (184-bit) frame → Kinéis KIM1 (UHF)  │
- └───────────────────────────────┬──────────────────────────────┘
-                                 │ 23-Byte Kinéis Satellite Packet
-                                 │ (via Verhaert Connect MQTT + ABCL)
-                                 ▼
- ┌──────────────────────────────────────────────────────────────┐
- │ C. POST-SATELLITE ACOUSTIC ML & PAYLOAD ANALYZER (Flavius)   │
- │ • Unpacks 19-D acoustic + weather vector (c(T), air density) │
- │ • ML Head 1: Drone Type (fixed-wing Shahed / multirotor /    │
- │   aircraft / vehicle / wind + IMU vibration false-alarm veto)│
- │ • ML Head 2: Payload & Warhead Analysis (De-Dopplerized BPF, │
- │   blade-loading A2/A1, cylinder-order A4/A2, THD) →          │
- │   Armed (Explosive Payload) vs. Unloaded / Gerbera Decoy     │
- │ • Multi-node TDOA hyperbolic solver + single-node DOA        │
- └───────────────────────────────┬──────────────────────────────┘
-                                 │ Detection JSON (§14.1: time, pos/bearing,
-                                 │ class, payload_assessment, GNSS status)
-                                 ▼
-              ┌──────────────────────────────────┐
-              │ D. TRACKER & PREDICTION (Voicu)  │
-              │ • Kalman / IMM / Particle filter │
-              │ • Velocity feedback for Doppler  │
-              │ → track, future cone,            │
-              │   threatened site, ETA           │
-              └──────────────────┬───────────────┘
-                                 ▼
-              ┌──────────────────────────────────┐
-              │ E. FUSION + ALERTS (Shared)      │
-              │ risk = P(real)×W(payload)×tier   │
-              │ dashboard, SMS/API to            │
-              │ operator, MApN, STS, ISU         │
-              └──────────────────┬───────────────┘
-                                 ▼
-              ┌──────────────────────────────────┐
-              │ AFTER IMPACT: Sentinel-1/2       │
-              │ change detection → damage        │
-              │ report (insurer, DIICOT)         │
-              └──────────────────────────────────┘
+ ┌──────────────────────────────────────────────────────────────────────────────┐
+ │ LAYER 1 — MACRO SPACE INTELLIGENCE (Copernicus + YOLO11 + H3 Forecaster)     │
+ │ • Sentinel-1 SAR + Sentinel-2 SCL + GFW AIS → YOLO11s Dark-Vessel Detector   │
+ │   (mAP50=0.88, 96.6% recall, 0% FP) + C-Band Radar RFI Blind-Spot Map        │
+ │ • GDELT + GPSJam + NAVAREA → H3 LightGBM Next-Week Jamming & Threat Forecast │
+ └──────────────────────────────────────┬───────────────────────────────────────┘
+                                        │ next_week_watchlist.csv, sar_vessel_scan.csv,
+                                        │ Copernicus Sentinel-2/CLMS/DEM + OSM
+                                        ▼
+                        ┌──────────────────────────────┐
+                        │ A. SITE MAP & TIERS (Omar)   │──── where to put sensors
+                        └───────────────┬──────────────┘
+                                        │ sites.geojson + nodes_plan.geojson
+                                        ▼
+ ┌──────────────────────────────────────────────────────────────────────────────┐
+ │ B. HARDWARE NODE & KINÉIS SATELLITE UPLINK (Ciobo)                           │
+ │ • Grove Kit + Mic + Weather (DHT20/BMP280) + IMU (LIS3DHTR)                  │
+ │ • Galileo PPS microsecond sync + EGNOS pos + OSNMA status                    │
+ │ • Edge Noise Gates 1–2 + FFT feature extraction (f0, Δf/Δt, H1..H4, DOA, ToA)│
+ │ • Packs optimal 23-Byte (184-bit) frame → Kinéis KIM1 (401 MHz UHF)          │
+ └──────────────────────────────────────┬───────────────────────────────────────┘
+                                        │ 23-Byte Kinéis Satellite Packet
+                                        │ (via Verhaert Connect MQTT + ABCL)
+                                        ▼
+ ┌──────────────────────────────────────────────────────────────────────────────┐
+ │ C. YOLO11 VISION & POST-SATELLITE ACOUSTIC PAYLOAD ML (Flavius)              │
+ │ • C1 (Space YOLO11): Sentinel-1 SAR dark vessels & offshore launch priors    │
+ │ • C2 (Acoustic ML Head 1): Drone Type (Shahed fixed-wing / multirotor /      │
+ │   aircraft / vehicle / wind) + Noise Gates 3–4                               │
+ │ • C3 (Acoustic ML Head 2): De-Dopplerized BPF & Harmonic Payload Analyzer →  │
+ │   Armed (Explosive Payload) vs. Unloaded / Gerbera Decoy                     │
+ │ • C4 (Visual YOLO Confirmation): Camera drone vs. gull/aircraft confirmation │
+ └──────────────────────────────────────┬───────────────────────────────────────┘
+                                        │ Detection JSON (§14.1: time, pos/bearing,
+                                        │ class, payload_assessment, GNSS status)
+                                        ▼
+                     ┌──────────────────────────────────┐
+                     │ D. TRACKER & PREDICTION (Voicu)  │
+                     │ • Kalman / IMM / Particle filter │
+                     │ • Velocity feedback for Doppler  │
+                     │ → track, future cone,            │
+                     │   threatened site, ETA           │
+                     └──────────────────┬───────────────┘
+                                        ▼
+                     ┌──────────────────────────────────┐
+                     │ E. FUSION + ALERTS (Shared)      │
+                     │ risk = P(real)×W(payload)×tier   │
+                     │ dashboard, SMS/API to            │
+                     │ operator, MApN, STS, ISU         │
+                     └──────────────────┬───────────────┘
+                                        ▼
+                     ┌──────────────────────────────────┐
+                     │ AFTER IMPACT: Sentinel-1/2       │
+                     │ change detection → damage        │
+                     │ report (insurer, DIICOT)         │
+                     └──────────────────────────────────┘
 ```
 
 **Design principles**
@@ -480,20 +484,28 @@ Each pair gives a hyperbola; intersect them (least squares, e.g. Gauss–Newton 
 
 ---
 
-## 11. Module C — Acoustic ML: drone type & payload/warhead detection (Flavius)
+## 11. Module C — YOLO11 Vision (Sentinel-1 SAR & Optical) + Acoustic Payload ML (Flavius)
 
 ### 11.1 Goal
 
-Extract the 23-byte acoustic and environmental data gathered by Ciobo's hardware nodes from the Kinéis satellite stream (and high-resolution training recordings) and run a **two-stage Machine Learning pipeline** that predicts:
-1. **Drone Type Classification:** Does the acoustic signature come from a **fixed-wing attack drone** (`drone_fixed_wing`, e.g. Shahed/Geran), a **multirotor/FPV drone** (`drone_multirotor`), or a **non-drone negative** (`aircraft_helicopter`, `vehicle_road`, `background_wind`)?
-2. **Explosive Payload & Warhead Analysis (`armed_or_loaded` vs. `unloaded_or_decoy`):** Based on motor/propeller rotational frequencies, Fourier harmonics, blade loading, and Doppler compensation, does the drone carry an **explosive payload / heavy warhead** or is it flying **unloaded / as an unarmed decoy** (e.g. Gerbera)?
+Combine **Macro Spaceborne Computer Vision & Forecasting (`Machine Learning/`)** with **Tactical Post-Satellite Acoustic ML & Visual Confirmation** in one unified ML engine:
+1. **C1 — Spaceborne Ultralytics YOLO11s Sentinel-1 SAR Dark-Vessel Detector & H3 Forecaster (Already Implemented in [`Machine Learning/`](./Machine%20Learning)):**
+   - Detect ships in Copernicus Sentinel-1 radar imagery (`models/blacksea_vessel_yolo11s.onnx`), cross-check AIS to flag **AIS-dark vessels** (`mAP@50 = 0.88`, `96.6%` chip recall, `0%` empty-sea false alarms), map **C-band Radar RFI blind spots** (`sea_vv_median > -5 dB`), and forecast **next-week GNSS jamming spikes & incident hotspots** (`LightGBM` on 368 H3 hexagons, `41.9%` precision@20 — flagging **#2 Neptun Deep** and **#4 off Sfântu Gheorghe / Danube Delta**).
+   - Feeds `next_week_watchlist.csv` and `sar_vessel_scan.csv` directly into Omar's Module A (`Criterion C5` & sensor placement) and Voicu's Module D (offshore dark-ship launch priors).
+2. **C2 — Post-Satellite Acoustic ML: Drone Type Classifier:**
+   - Unpack the 23-byte acoustic and environmental packet sent by Ciobo's hardware nodes via Kinéis satellites and classify: `drone_fixed_wing` (Shahed/Geran), `drone_multirotor` (FPV/quadcopter), `aircraft_helicopter`, `vehicle_road`, or `background_wind`.
+3. **C3 — Explosive Payload & Warhead Analysis (`armed_or_loaded` vs. `unloaded_or_decoy`):**
+   - Analyze de-Dopplerized motor/propeller rotational frequencies, Fourier harmonics, blade loading, and air-density normalization to determine whether the incoming drone carries an **explosive payload / heavy warhead** or is an **unloaded drone / unarmed Gerbera decoy**.
+4. **C4 — Visual YOLO Detector (Optical/IR Camera Confirmation):**
+   - Fine-tuned Ultralytics YOLOv8/YOLO11 + SAHI + ByteTrack detector (`drone_fixed_wing`, `drone_multirotor`, `bird`, `aircraft`, `helicopter`) to visually confirm acoustic alerts at shorter range and reject coastal gulls.
 
-### 11.2 Why acoustic payload & decoy analysis matters
+### 11.2 How the Spaceborne YOLO11s Model Works (`Machine Learning/src/cv/`)
 
-- In the Black Sea and Danube Delta, armed **Shahed-136 (Geran-2)** drones (carrying a **40–50 kg explosive warhead**) fly alongside unarmed **Gerbera decoys** designed to saturate air defence. Similarly, multirotor/FPV drones can fly empty (reconnaissance) or loaded with explosives/contraband.
-- Distinguishing **armed vs. unarmed/decoy** from motor acoustics lets operators and MApN prioritise high-lethality targets while logging decoys.
+- **Pseudo-RGB SAR Input (`_to_uint8` in `build_dataset.py`):** Maps Sentinel-1 IW GRD dual-polarization radar backscatter (10 m/px, 256×256 px chips upsampled to `imgsz=512`) into 3 channels: `R = VV dB [-25, 0]`, `G = VH dB [-32, -5]`, `B = VV - VH dB [0, 15]`, with land blanked out by a dilated (+30 m) **Sentinel-2 SCL water mask**.
+- **Training & ONNX Deployment (`kaggle_train_vessel_detector.ipynb` & `detect.py`):** Trained on 621 chips (825 GFW+CFAR-labeled vessels) with HSV augmentation disabled (`hsv_h=0, hsv_s=0` to preserve physical radar polarization ratios) and $180^\circ$ rotation/flips enabled. Runs via ONNX Runtime (`YoloOnnx`) over $1024 \times 1024\text{ px}$ ($10.24\text{ km}$) Sentinel-1 passes, matching detections against GFW 4Wings hourly AIS ($\pm 1\text{ h}$, $\pm 0.015^\circ$).
+- **Why Space YOLO11 + Kinéis Acoustic Nodes Need Each Other:** As proven in `Machine Learning/docs/TECHNICAL.md`, military transmitters blind Sentinel-1 C-band radar (`rfi_suspected`) and jam aircraft GPS (`GPSJam`), and 10 m radar pixels cannot see small flying drones. The Space YOLO11 + H3 Forecaster identifies **where dark vessels hide and where satellites are blinded**, which is **where we deploy Ciobo's Kinéis acoustic nodes**.
 
-### 11.3 Physics & Fourier Features Used by Flavius's ML Model
+### 11.3 Physics & Fourier Features Used by Flavius's Acoustic Payload ML Model
 
 Flavius's ML service unpacks the 23-byte Kinéis satellite frame into a **19-dimensional physical feature vector** and computes:
 
@@ -534,15 +546,18 @@ Flavius's ML service unpacks the 23-byte Kinéis satellite frame into a **19-dim
 
 ### 11.6 Outside judge for Module C (Flavius)
 
-- **Head 1 (Drone Type Classifier):** Precision, Recall, and $F_1$-score on held-out recordings never seen in training + **False alarms per hour** on $\ge 1\text{ hour}$ of coastal wind/traffic/wave background audio. Target: **Drone recall $\ge 0.90$, $< 1$ false alarm per node per day** projected.
-- **Head 2 (Payload / Warhead & Decoy Classifier):** Accuracy, ROC-AUC, and confusion matrix separating **`armed_or_loaded` (explosive payload / Shahed-136)** from **`unloaded_or_decoy` (empty quadcopter / Gerbera decoy)** across varying SNR ($0\text{ to }20\text{ dB}$) and approach speeds (testing Doppler invariance).
-- **23-Byte Compression Fidelity:** Compare classification $F_1$-score using the **23-byte Kinéis feature vector** vs. the uncompressed 16 kHz audio spectrogram (target: $< 3\%$ accuracy drop despite $>1000\times$ bandwidth compression).
+- **C1 — Spaceborne YOLO11 Sentinel-1 SAR & H3 Forecaster (`Machine Learning/`):**
+  - **YOLO11s Vessel Detector (Verified on 141 held-out test chips / 217 vessels):** `mAP@50 = 0.88`, `mAP@50-95 = 0.51`, **`96.6%` vessel chip recall** (`96.2%` on AIS-dark vessels), **`0%` false alarms on empty sea**.
+  - **LightGBM GNSS Jamming Spike Forecaster (Verified on 8 held-out test weeks):** **`41.9%` precision@20** (vs. `14%` chance and `33.1%` best simple rule).
+- **C2 — Acoustic ML Head 1 (Drone Type Classifier):** Precision, Recall, and $F_1$-score on held-out recordings never seen in training + **False alarms per hour** on $\ge 1\text{ hour}$ of coastal wind/traffic/wave background audio. Target: **Drone recall $\ge 0.90$, $< 1$ false alarm per node per day** projected.
+- **C3 — Acoustic ML Head 2 (Payload / Warhead & Decoy Classifier):** Accuracy, ROC-AUC, and confusion matrix separating **`armed_or_loaded` (explosive payload / Shahed-136)** from **`unloaded_or_decoy` (empty quadcopter / Gerbera decoy)** across varying SNR ($0\text{ to }20\text{ dB}$) and approach speeds (testing Doppler invariance).
+- **C4 — Visual YOLO Confirmation & 23-Byte Compression Fidelity:** Per-class `mAP@0.5` & bird-vs-drone confusion matrix (`< 1 FP/h` after ByteTrack), plus 23-byte Kinéis feature vector vs. uncompressed 16 kHz audio ablation (`< 3%` accuracy drop).
 
 ### 11.7 Deliverables (Flavius)
 
-- Trained Dual-Head Acoustic ML model (Drone Type + Payload/Warhead Analyzer) consuming the unpacked 23-byte Kinéis satellite data.
-- Live inference pipeline emitting `§14.1` Detection JSON messages (including `extra.payload_assessment`) to Voicu's tracker (Module D).
-- Evaluation charts: 5-Class Confusion Matrix, Armed-vs-Decoy ROC/Accuracy curve, False-Alarms-per-Hour test, and 23-Byte vs. Full-Audio ablation table.
+- **Space Intelligence Package (`Machine Learning/`):** Trained `blacksea_vessel_yolo11s.onnx` detector, `sar_vessel_scan.csv` dark-ship detections, `s1_rfi_map.png` radar-jamming map, and `next_week_watchlist.csv` H3 forecast.
+- **Tactical Acoustic & Visual ML Package:** Trained Dual-Head Acoustic ML model (Drone Type + Payload/Warhead Analyzer) consuming Ciobo's unpacked 23-byte Kinéis satellite data + Visual YOLO confirmation script.
+- Live inference pipeline emitting `§14.1` Detection JSON messages (including `extra.payload_assessment`) to Voicu's tracker (Module D), plus evaluation charts.
 
 ---
 
