@@ -1,7 +1,7 @@
 """Module A: acoustic node placement (plan §9.6). Run from the repo root after build.py:
     python module_a/place_nodes.py
 Reads out/sites.geojson, writes out/nodes_plan.geojson (CONTRACTS hop 1), out/coverage_curve.png,
-out/nodes_report.md and out/nodes_preview.html. Every parameter below is a decision in docs/decisions/0041-0053."""
+out/nodes_report.md and out/nodes_map.json, then redraws out/map.html through build.refresh_map() (0054). Every parameter below is a decision in docs/decisions/0041-0053."""
 import json, math, sys
 from pathlib import Path
 
@@ -16,7 +16,7 @@ import warnings
 warnings.filterwarnings("ignore", "The 'shapely.ops.transform", DeprecationWarning)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import build as B  # helpers and threat inputs only; build.py is not changed
+import build as B  # helpers, threat inputs and the map (refresh_map, decision 0054)
 
 OUT, RAW = B.OUT, B.RAW / "dem"
 
@@ -45,7 +45,6 @@ THREAT_SIDE = 0.5          # a ring point faces the threat when its direction we
 LOCATE_K, LOCATE_SPAN_DEG = 3, 60.0  # TDOA needs 3 nodes, seen from the point at least 60 deg apart (0050)
 CRITICAL = lambda s: (s["category"] in ("nuclear_plant", "refinery")  # Cernavoda, Petromidia (OSM: Rompetrol Rafinare)
                       or "Portul Constan" in s["name"] or "Oil Terminal" in s["name"])  # decision 0022's named sites (0050)
-HIDE_INSIDE = 0.9          # map: hide a Tier 2 ring when this share of it lies inside the Tier 1 area (0051)
 N_NUMBERED = 18            # map: number the first-plan dots only (0051)
 DEM_URL = ("https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t}_00_DEM/"
            "Copernicus_DSM_COG_30_{t}_00_DEM.tif")  # public, no login (decision 0047)
@@ -447,101 +446,6 @@ def chart(curves, stages, locate_share, n_crit, path):
     plt.close(fig)
 
 
-def to_ll(g):
-    return transform(B.UTM_TO_LL, g)
-
-
-def zone_layer(group, geom, sites_in, color, label, fill_opacity=0.0, weight=2):
-    import folium
-    from shapely.geometry import mapping
-    for part in getattr(geom, "geoms", [geom]):
-        inside = [s for s in sites_in if part.contains(Point(s["c"]))]
-        names = ", ".join(s["name"] for s in inside[:6]) + (f" and {len(inside) - 6} more" if len(inside) > 6 else "")
-        folium.GeoJson(mapping(to_ll(part.simplify(20))), tooltip=f"{label}: {len(inside)} sites<br>{names}",
-                       style_function=lambda _, c=color, o=fill_opacity, wt=weight: {
-                           "color": c, "weight": wt, "fill": o > 0, "fillColor": c, "fillOpacity": o}).add_to(group)
-
-
-def preview(sites, dem_pts, covered, nodes, path):
-    """Readable map (decision 0051): merged zones, hidden Tier 2 rings inside Tier 1, merged sensor reach."""
-    import folium
-    from shapely.geometry import mapping
-    esri = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"  # decision 0027
-    m = folium.Map(tiles=None)
-    folium.TileLayer(esri.format("Canvas/World_Light_Gray_Base"), name="Light gray (Esri)", max_zoom=16,
-                     attr="Tiles &copy; Esri | Sites &copy; OpenStreetMap contributors | DEM &copy; Copernicus").add_to(m)
-    folium.TileLayer(esri.format("World_Imagery"), name="Satellite (Esri)", max_zoom=18, show=False,
-                     attr="Tiles &copy; Esri, Maxar, Earthstar Geographics").add_to(m)
-    ring = lambda s: Point(s["c"]).buffer(s["ring_m"], 64)
-    t1 = [s for s in sites if s["tier"] == 1]
-    t2 = [s for s in sites if s["tier"] == 2]
-    red = unary_union([ring(s) for s in t1])
-    t2_shown = [s for s in t2 if ring(s).intersection(red).area / ring(s).area < HIDE_INSIDE]
-    orange = unary_union([ring(s) for s in t2_shown]) if t2_shown else None
-    reach = unary_union([Point(B.TO_UTM(f["properties"]["lon"], f["properties"]["lat"])).buffer(HORIZON_M, 48)
-                         for f in nodes])
-
-    g = folium.FeatureGroup(f"Sensor reach ({HORIZON_M / 1000:.2f} km, merged)")
-    folium.GeoJson(mapping(to_ll(reach.simplify(20))), style_function=lambda _: {
-        "color": "#257de0", "weight": 1, "fillColor": "#257de0", "fillOpacity": 0.25}).add_to(g)
-    g.add_to(m)
-    g = folium.FeatureGroup("Tier 1 area, red fill", show=False)
-    zone_layer(g, red, t1, "#b10026", "Tier 1 zone", fill_opacity=0.15, weight=0)
-    g.add_to(m)
-    g = folium.FeatureGroup("Protection zones (Tier 1 red, Tier 2 orange)")
-    if orange is not None:
-        zone_layer(g, orange, t2_shown, "#fd8d3c", "Tier 2 zone")
-    zone_layer(g, red, t1 + [s for s in t2 if s not in t2_shown], "#b10026", "Tier 1 zone")
-    g.add_to(m)
-    g = folium.FeatureGroup("Ring points: green heard, red not heard", show=False)
-    for (x, y, wt, _), cv in zip(dem_pts, covered):
-        lon, lat = B.UTM_TO_LL(x, y)
-        folium.CircleMarker([lat, lon], radius=2.5, weight=0, fill=True, fill_opacity=0.9,
-                            fill_color="#1a9850" if cv else "#d73027", tooltip=f"weight {wt:.2f}").add_to(g)
-    g.add_to(m)
-    g = folium.FeatureGroup("Sensors")
-    for k, f in enumerate(nodes):
-        p = f["properties"]
-        tip = (f"<b>{p['node_id']}</b> ({p['role']}) | mic {p['alt_m']} m above sea<br>hears: "
-               + ", ".join(p["covered_site_names"][:8]) + (" ..." if len(p["covered_site_names"]) > 8 else ""))
-        if k < N_NUMBERED:
-            html = ('<div style="width:22px;height:22px;border-radius:11px;background:#257de0;color:#fff;'
-                    'border:2px solid #fff;font:bold 10px sans-serif;display:flex;align-items:center;'
-                    f'justify-content:center;box-shadow:0 0 2px #000">{p["node_id"][3:]}</div>')
-            folium.Marker([p["lat"], p["lon"]], tooltip=tip,
-                          icon=folium.DivIcon(icon_size=(22, 22), icon_anchor=(11, 11), html=html)).add_to(g)
-        elif p["role"] == "detect":
-            folium.CircleMarker([p["lat"], p["lon"]], radius=5, color="#fff", weight=1.5, fill=True,
-                                fill_color="#257de0", fill_opacity=1, tooltip=tip).add_to(g)
-        else:
-            folium.CircleMarker([p["lat"], p["lon"]], radius=5, color="#257de0", weight=3, fill=True,
-                                fill_color="#fff", fill_opacity=1, tooltip=tip).add_to(g)
-    g.add_to(m)
-    folium.PolyLine([list(p) for p in B.BORDER], color="#000", weight=2, dash_array="4 4",
-                    tooltip="RO-UA border (approx.)").add_to(m)
-    x0, y0, x1, y1 = red.union(orange).bounds if orange is not None else red.bounds
-    (lo0, la0), (lo1, la1) = B.UTM_TO_LL(x0, y0), B.UTM_TO_LL(x1, y1)
-    m.fit_bounds([[la0, lo0], [la1, lo1]])
-    n_det = sum(f["properties"]["role"] == "detect" for f in nodes)
-    dot = lambda bg, border: (f'<span style="display:inline-block;width:10px;height:10px;border-radius:5px;'
-                              f'background:{bg};border:2px solid {border};vertical-align:middle"></span>')
-    legend = (
-        '<div style="position:fixed;bottom:24px;left:12px;z-index:9999;background:#fff;padding:10px 12px;'
-        'border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font:12px/1.6 sans-serif;max-width:320px">'
-        f'<b>Acoustic sensor plan: {len(nodes)} sensors</b><br>'
-        f'{dot("#257de0", "#fff")} numbered 01-{N_NUMBERED}: first plan, most useful first<br>'
-        f'{dot("#257de0", "#fff")} small: extra detection sensor ({n_det - N_NUMBERED})<br>'
-        f'{dot("#fff", "#257de0")} ringed: triangulation sensor ({len(nodes) - n_det})<br>'
-        f'<span style="color:#257de0">&#9632;</span> light blue: where a sensor hears a Shahed-class drone at {H_DESIGN:g} m '
-        f'({HORIZON_M / 1000:.2f} km, measured)<br>'
-        '<span style="color:#b10026">&#9711;</span> red outline: Tier 1 protection zone (5 km rings, merged)<br>'
-        '<span style="color:#fd8d3c">&#9711;</span> orange outline: Tier 2 zone (3 km), hidden where inside red<br>'
-        'Hover an outline for its sites, a dot for what it hears.</div>')
-    m.get_root().html.add_child(folium.Element(legend))
-    folium.LayerControl(collapsed=False).add_to(m)
-    m.save(path)
-
-
 # ---------------------------------------------------------------- main
 def main():
     fc = json.loads((OUT / "sites.geojson").read_text(encoding="utf-8"))
@@ -687,7 +591,12 @@ def main():
 
     chart({HORIZON_M: (cum, total), HORIZON_SENS_M: (cum_s, total)}, [(n, y, t) for n, t, y in stages], loc_share,
           len(crit_ids), OUT / "coverage_curve.png")
-    preview(sites, D, cov, nodes, OUT / "nodes_preview.html")
+    # the sensors are drawn into build.py's map.html (decision 0054); this file holds what only this run knows
+    pts = [[*(round(float(v), 5) for v in B.UTM_TO_LL(x, y)), round(float(wt), 3), bool(cv)]
+           for (x, y, wt, _), cv in zip(D, cov)]
+    (OUT / "nodes_map.json").write_text(json.dumps({"n_numbered": N_NUMBERED, "h_design": H_DESIGN, "ring_points": pts}),
+                                        encoding="utf-8")
+    B.refresh_map()
     report(t12, D, w, tier, threat, crit, crit_ids, hits, total, cum, cum_flat, cum_s, stages, loc_share, loc_left,
            loc_pts, picks, picks_s, n_range, A, t3, t3_hit, dem, len(sel), model, rt, n1, focus, meta)
 

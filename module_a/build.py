@@ -1,5 +1,6 @@
 """Module A: critical-site risk map for Dobrogea. Run from the repo root: python module_a/build.py
-Method: module_a/README.md. Decisions: docs/decisions/0019-0027 and 0036-0040."""
+Method: module_a/README.md. Decisions: docs/decisions/0019-0027, 0036-0040 and 0054.
+`--map-only` redraws out/map.html from out/ (and the sensors from out/nodes_plan.geojson) without the Monte Carlo."""
 import csv, glob, json, math, sys, time, zipfile
 from pathlib import Path
 
@@ -534,6 +535,8 @@ def main():
                grid=grid)
     report = judges(ctx)
     (OUT / "report.md").write_text(report, encoding="utf-8")
+    (OUT / "why.json").write_text(json.dumps({f["properties"]["site_id"]: why[i] for i, f in enumerate(feats)},
+                                             ensure_ascii=False, indent=0), encoding="utf-8")  # for --map-only (0054)
     make_map(fc, military, spill, cells, incidents, why, zones)
     print(report)
 
@@ -720,85 +723,192 @@ def judges(c):
     return "".join(L)
 
 
+HIDE_INSIDE = 0.9  # map: hide a Tier 2 ring when this share of it lies inside the Tier 1 area (decision 0051)
+TIER_COL = {1: "#b10026", 2: "#fd8d3c", 3: "#969696"}  # blue is kept for sensors only (decision 0054)
+
+
+def refresh_map():
+    """Redraw map.html from the files in out/, without the Monte Carlo (decision 0054). place_nodes.py calls this."""
+    rd = lambda n: json.loads((OUT / n).read_text(encoding="utf-8"))  # noqa: E731
+    fc = rd("sites.geojson")
+    why = rd("why.json")
+    military = sites_from_osm(overpass(Q_SITES, RAW / "osm.json") + extra_elements())[1]
+    make_map(fc, military, rd("spillover.geojson"), load_cells(), load_incidents(),
+             [why.get(f["properties"]["site_id"], "") for f in fc["features"]], rd("zones_of_interest.geojson"))
+
+
+def zone_layer(group, geom, sites_in, color, label, fill_opacity=0.0, weight=2):
+    import folium
+    for part in getattr(geom, "geoms", [geom]):
+        inside = [s for s in sites_in if part.contains(Point(s["c"]))]
+        names = ", ".join(s["name"] for s in inside[:6]) + (f" and {len(inside) - 6} more" if len(inside) > 6 else "")
+        folium.GeoJson(mapping(transform(UTM_TO_LL, part.simplify(20))), tooltip=f"{label}: {len(inside)} sites<br>{names}",
+                       style_function=lambda _, c=color, o=fill_opacity, wt=weight: {
+                           "color": c, "weight": wt, "fill": o > 0, "fillColor": c, "fillOpacity": o}).add_to(group)
+
+
 def make_map(fc, military, spill, cells, incidents, why, zones):
+    """One map for sites, risk context and, when place_nodes.py has run, the sensors (decisions 0051, 0054)."""
     import folium
     import h3
     # OSM refuses file:// pages and CARTO now needs a key, so Esri light gray + imagery (decisions 0026, 0027)
     esri = "https://server.arcgisonline.com/ArcGIS/rest/services/{}/MapServer/tile/{{z}}/{{y}}/{{x}}"
-    m = folium.Map(location=[44.6, 28.6], zoom_start=8, tiles=None)
+    m = folium.Map(tiles=None)
     folium.TileLayer(esri.format("Canvas/World_Light_Gray_Base"), name="Light gray (Esri)", max_zoom=16,
-                     attr="Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors").add_to(m)
+                     attr="Tiles &copy; Esri | Sites &copy; OpenStreetMap contributors | DEM &copy; Copernicus").add_to(m)
+    folium.TileLayer(esri.format("World_Imagery"), name="Satellite (Esri)", max_zoom=18, show=False,
+                     attr="Tiles &copy; Esri, Maxar, Earthstar Geographics").add_to(m)
     folium.TileLayer(esri.format("Canvas/World_Light_Gray_Reference"), name="Place names", overlay=True, max_zoom=16,
                      attr="Esri").add_to(m)
-    folium.TileLayer(esri.format("World_Imagery"), name="Satellite (Esri)", show=False,
-                     attr="Tiles &copy; Esri, Maxar, Earthstar Geographics").add_to(m)
+    nodes_f, extra_f = OUT / "nodes_plan.geojson", OUT / "nodes_map.json"
+    nodes = json.loads(nodes_f.read_text(encoding="utf-8"))["features"] if nodes_f.exists() else []
+    extra = json.loads(extra_f.read_text(encoding="utf-8")) if nodes and extra_f.exists() else {}
+
+    # risk context, off at start so the sensor reach stays readable
     poly = h3.LatLngPoly([(43.65, 27.2), (45.6, 27.2), (45.6, 29.9), (43.65, 29.9)])
     hexes = list(h3.polygon_to_cells(poly, 6))
     T = Threat(np.array([TO_UTM(*h3.cell_to_latlng(c)[::-1]) for c in hexes]), incidents, cells)()
-    surf = folium.FeatureGroup("Threat surface (T)", show=True)
+    g = folium.FeatureGroup("Threat surface (T)", show=False)
     for c, t in zip(hexes, T):
         folium.Polygon([list(p) for p in h3.cell_to_boundary(c)], weight=0, fill=True, fill_color="#555555",
-                       fill_opacity=float(0.5 * (t - T.min()) / (T.max() - T.min() + 1e-9))).add_to(surf)
-    surf.add_to(m)
-    colors = {1: "#7F2704", 2: "#F16913", 3: "#0072B2"}  # tiers differ in lightness too, so colour-blind readers can tell them apart
-    layer, rings = folium.FeatureGroup("Sites by tier"), folium.FeatureGroup("Protection rings (Tier 1-2)")
+                       fill_opacity=float(0.5 * (t - T.min()) / (T.max() - T.min() + 1e-9))).add_to(g)
+    g.add_to(m)
+    g = folium.FeatureGroup("Military (context only)", show=False)
+    for mg in military:
+        folium.GeoJson(mapping(transform(UTM_TO_LL, mg).simplify(0.0002)), style_function=lambda _: {
+            "color": "#252525", "weight": 1.5, "dashArray": "2 4", "fill": False}).add_to(g)
+    g.add_to(m)
+
+    # merged protection zones (decision 0051)
+    sites = [{**{k: f["properties"][k] for k in ("name", "tier", "ring_m")},
+              "c": transform(TO_UTM, shape(f["geometry"])).centroid.coords[0]} for f in fc["features"]]
+    ring = lambda s: Point(s["c"]).buffer(s["ring_m"], 64)  # noqa: E731
+    t1, t2 = [s for s in sites if s["tier"] == 1], [s for s in sites if s["tier"] == 2]
+    red = unary_union([ring(s) for s in t1])
+    t2_shown = [s for s in t2 if ring(s).intersection(red).area / ring(s).area < HIDE_INSIDE]
+    orange = unary_union([ring(s) for s in t2_shown]) if t2_shown else None
+    if nodes:
+        horizon = nodes[0]["properties"]["acoustic_horizon_m"]
+        reach = unary_union([Point(TO_UTM(f["properties"]["lon"], f["properties"]["lat"])).buffer(horizon, 48)
+                             for f in nodes])
+        g = folium.FeatureGroup(f"Sensor reach ({horizon / 1000:.2f} km, merged)")
+        folium.GeoJson(mapping(transform(UTM_TO_LL, reach.simplify(20))), style_function=lambda _: {
+            "color": "#257de0", "weight": 1, "fillColor": "#257de0", "fillOpacity": 0.25}).add_to(g)
+        g.add_to(m)
+    g = folium.FeatureGroup("Tier 1 area, red fill", show=False)
+    zone_layer(g, red, t1, TIER_COL[1], "Tier 1 zone", fill_opacity=0.15, weight=0)
+    g.add_to(m)
+    g = folium.FeatureGroup("Protection zones (Tier 1 red, Tier 2 orange)")
+    if orange is not None:
+        zone_layer(g, orange, t2_shown, TIER_COL[2], "Tier 2 zone")
+    zone_layer(g, red, t1 + [s for s in t2 if s not in t2_shown], TIER_COL[1], "Tier 1 zone")
+    g.add_to(m)
+
+    g = folium.FeatureGroup("Sites by tier")
     for i, f in enumerate(fc["features"]):
         p = f["properties"]
         robust = p["p_tier1"] > 0.9 or p["p_tier1"] < 0.1
         # plan asks for hatching; folium has no hatch fill, so unstable sites get a dashed outline instead
         folium.GeoJson(f, style_function=lambda _, p=p, robust=robust: {
-            "color": colors[p["tier"]], "fillColor": colors[p["tier"]], "weight": 3 if p["tier"] == 1 else 2,
-            "fillOpacity": 0.7 if robust else 0.25, "dashArray": None if robust else "6 4"},
+            "color": TIER_COL[p["tier"]], "fillColor": TIER_COL[p["tier"]], "weight": {1: 3, 2: 2, 3: 1}[p["tier"]],
+            "fillOpacity": (0.7 if robust else 0.25) if p["tier"] < 3 else 0.2,
+            "dashArray": None if robust else "6 4"},
             tooltip=f"<b>{p['name']}</b> ({p['site_id']})<br>{p['category'].replace('_', ' ')} · <b>Tier {p['tier']}</b>"
                     f" · score {p['score']}<br>Why: {why[i] or '-'}<br>Tier 1 in {p['p_tier1']:.0%} of runs · "
-                    f"rank {p['rank_p05']}-{p['rank_p95']}").add_to(layer)
-        if p["tier"] < 3:
-            lon, lat = shape(f["geometry"]).centroid.coords[0]
-            folium.Circle([lat, lon], radius=p["ring_m"], color=colors[p["tier"]], weight=1, fill=False).add_to(rings)
-    layer.add_to(m)
-    rings.add_to(m)
-    mil = folium.FeatureGroup("Military (context only)", show=False)
-    for g in military:
-        folium.GeoJson(mapping(transform(UTM_TO_LL, g).simplify(0.0002)),
-                       style_function=lambda _: {"color": "#555", "weight": 1, "fillOpacity": 0.2}).add_to(mil)
-    mil.add_to(m)
-    sp = folium.FeatureGroup("Spillover exposure (ISU)")
+                    f"rank {p['rank_p05']}-{p['rank_p95']}").add_to(g)
+    g.add_to(m)
+    g = folium.FeatureGroup("Spillover exposure (ISU)", show=False)
     for f in spill["features"]:
         p = f["properties"]
         lon, lat = f["geometry"]["coordinates"]
         folium.CircleMarker([lat, lon], radius=3 + p["spillover_score"] / 12, color="#CC79A7", fill=True,
-                            tooltip=f"{p['name']} | pop {p['pop_1km']} | spillover {p['spillover_score']}").add_to(sp)
-    sp.add_to(m)
-    zl = folium.FeatureGroup(f"Zones of interest (incident in last {ZONE_DAYS} days)")
+                            tooltip=f"{p['name']} | pop {p['pop_1km']} | spillover {p['spillover_score']}").add_to(g)
+    g.add_to(m)
+    g = folium.FeatureGroup(f"Zones of interest (incident in last {ZONE_DAYS} days)")
     for f in zones["features"]:
         p = f["properties"]
         lon, lat = f["geometry"]["coordinates"]
         folium.CircleMarker([lat, lon], radius=11, color="#000", weight=2, fill=False, dash_array="3 3",
                             tooltip=f"Zone of interest: {p['name']} · {p['incidents_window']} incident(s) within "
-                                    f"{ZONE_KM} km, last {p['last_incident_utc']}").add_to(zl)
-    zl.add_to(m)
-    folium.PolyLine([list(p) for p in BORDER], color="#000", weight=2, dash_array="4 4", tooltip="RO-UA border (approx.)").add_to(m)
-    folium.LayerControl(collapsed=False).add_to(m)
+                                    f"{ZONE_KM} km, last {p['last_incident_utc']}").add_to(g)
+    g.add_to(m)
+
+    # sensors (decision 0051), from out/nodes_plan.geojson and place_nodes.py's out/nodes_map.json
+    n_num = extra.get("n_numbered", 0)
+    if extra.get("ring_points"):
+        g = folium.FeatureGroup("Ring points: green heard, red not heard", show=False)
+        for lon, lat, wt, heard in extra["ring_points"]:
+            folium.CircleMarker([lat, lon], radius=2.5, weight=0, fill=True, fill_opacity=0.9,
+                                fill_color="#1a9850" if heard else "#d73027", tooltip=f"weight {wt:.2f}").add_to(g)
+        g.add_to(m)
+    if nodes:
+        g = folium.FeatureGroup("Sensors")
+        for k, f in enumerate(nodes):
+            p = f["properties"]
+            tip = (f"<b>{p['node_id']}</b> ({p['role']}) | mic {p['alt_m']} m above sea<br>hears: "
+                   + ", ".join(p["covered_site_names"][:8]) + (" ..." if len(p["covered_site_names"]) > 8 else ""))
+            if k < n_num:
+                html = ('<div style="width:22px;height:22px;border-radius:11px;background:#257de0;color:#fff;'
+                        'border:2px solid #fff;font:bold 10px sans-serif;display:flex;align-items:center;'
+                        f'justify-content:center;box-shadow:0 0 2px #000">{p["node_id"][3:]}</div>')
+                folium.Marker([p["lat"], p["lon"]], tooltip=tip,
+                              icon=folium.DivIcon(icon_size=(22, 22), icon_anchor=(11, 11), html=html)).add_to(g)
+            elif p["role"] == "detect":
+                folium.CircleMarker([p["lat"], p["lon"]], radius=5, color="#fff", weight=1.5, fill=True,
+                                    fill_color="#257de0", fill_opacity=1, tooltip=tip).add_to(g)
+            else:
+                folium.CircleMarker([p["lat"], p["lon"]], radius=5, color="#257de0", weight=3, fill=True,
+                                    fill_color="#fff", fill_opacity=1, tooltip=tip).add_to(g)
+        g.add_to(m)
+    folium.PolyLine([list(p) for p in BORDER], color="#000", weight=2, dash_array="4 4",
+                    tooltip="RO-UA border (approx.)").add_to(m)
+    x0, y0, x1, y1 = red.union(orange).bounds if orange is not None else red.bounds
+    (lo0, la0), (lo1, la1) = UTM_TO_LL(x0, y0), UTM_TO_LL(x1, y1)
+    m.fit_bounds([[la0, lo0], [la1, lo1]])
+
     osm_date = json.loads((RAW / "osm.json").read_text(encoding="utf-8"))["osm3s"]["timestamp_osm_base"][:10]
-    sw = lambda col, dash="": (f'<span style="display:inline-block;width:14px;height:10px;background:{col};'
-                               f'opacity:.8;border:2px {dash or "solid"} {col};margin-right:6px"></span>')
-    m.get_root().html.add_child(folium.Element(f"""
-<div style="position:fixed;top:10px;left:50px;z-index:9999;background:#fff;padding:8px 12px;border-radius:6px;
- box-shadow:0 1px 4px rgba(0,0,0,.3);font:600 16px sans-serif">Dobrogea Shield · critical-site risk (Module A)</div>
-<div style="position:fixed;bottom:44px;left:10px;z-index:9999;background:#fff;padding:10px 12px;border-radius:6px;
- box-shadow:0 1px 4px rgba(0,0,0,.3);font:13px/1.6 sans-serif">
- <b>Site tier</b><br>{sw(colors[1])}Tier 1 · top 15%<br>{sw(colors[2])}Tier 2 · next 35%<br>{sw(colors[3])}Tier 3
- <br>{sw('#999', 'dashed')}dashed = tier not stable<br>
- <b>Threat surface</b><br><span style="display:inline-block;width:90px;height:10px;
- background:linear-gradient(90deg,rgba(85,85,85,0),rgba(85,85,85,.5))"></span> low → high
- <br><span style="color:#CC79A7">●</span> spillover exposure (villages)
- <br><span style="display:inline-block;width:12px;height:12px;border:2px dashed #000;border-radius:50%"></span>
- zone of interest (incident in last {ZONE_DAYS} days)</div>
-<div style="position:fixed;bottom:20px;left:10px;z-index:9999;font:11px sans-serif;color:#444;background:rgba(255,255,255,.8);
- padding:2px 6px">Sites: OSM {osm_date} (© OpenStreetMap contributors, ODbL) · Population: GHSL 2025 (JRC) ·
- Threat: C1 run to 2026-11-27 · Placeholder weights (decisions 0019-0027, 0036-0040)</div>"""))
+    dot = lambda bg, border: (f'<span style="display:inline-block;width:10px;height:10px;border-radius:5px;'  # noqa: E731
+                              f'background:{bg};border:2px solid {border};vertical-align:middle"></span>')
+    sw = lambda col, dash="solid", o=.7: (f'<span style="display:inline-block;width:12px;height:8px;'  # noqa: E731
+                                          f'background:{col}{"" if o else "00"};opacity:{o or 1};border:2px {dash} {col};'
+                                          'vertical-align:middle"></span>')
+    n_det = sum(f["properties"]["role"] == "detect" for f in nodes)
+    sensors = (
+        f'<b>Acoustic sensor plan: {len(nodes)} sensors</b><br>'
+        + (f'{dot("#257de0", "#fff")} numbered 01-{n_num}: first plan, most useful first<br>' if n_num else '') +
+        f'{dot("#257de0", "#fff")} small: extra detection sensor ({n_det - n_num})<br>'
+        f'{dot("#fff", "#257de0")} ringed: triangulation sensor ({len(nodes) - n_det})<br>'
+        f'<span style="color:#257de0">&#9632;</span> light blue: where a sensor hears a Shahed-class drone at '
+        f'{extra.get("h_design", 500):g} m ({nodes[0]["properties"]["acoustic_horizon_m"] / 1000:.2f} km, measured)<br>'
+    ) if nodes else '<b>Sensors:</b> run place_nodes.py to add them<br>'
+    legend = (
+        '<div style="position:fixed;bottom:46px;left:12px;z-index:9999;background:#fff;padding:10px 12px;'
+        'border-radius:6px;box-shadow:0 1px 4px rgba(0,0,0,.3);font:12px/1.6 sans-serif;max-width:330px">'
+        + sensors +
+        f'<b style="display:block;margin-top:4px">Sites and zones</b>'
+        f'{sw(TIER_COL[1])} Tier 1, top 15 % &nbsp;{sw(TIER_COL[2])} Tier 2, next 35 % &nbsp;{sw(TIER_COL[3], o=.3)} Tier 3<br>'
+        f'{sw("#999", "dashed", 0)} dashed outline: tier not stable<br>'
+        f'<span style="color:{TIER_COL[1]}">&#9711;</span> red outline: Tier 1 protection zone (5 km rings, merged)<br>'
+        f'<span style="color:{TIER_COL[2]}">&#9711;</span> orange outline: Tier 2 zone (3 km), hidden where inside red<br>'
+        '<b style="display:block;margin-top:4px">Risk context</b>'
+        '<span style="display:inline-block;width:12px;height:12px;border:2px dashed #000;border-radius:50%;'
+        f'vertical-align:middle"></span> zone of interest (incident in last {ZONE_DAYS} days)<br>'
+        '<span style="color:#CC79A7">&#9679;</span> spillover exposure, villages (off at start)<br>'
+        '<span style="display:inline-block;width:60px;height:8px;vertical-align:middle;'
+        'background:linear-gradient(90deg,rgba(85,85,85,0),rgba(85,85,85,.5))"></span> threat surface, low to high (off)<br>'
+        f'{sw("#252525", "dashed", 0)} military, context only (off)<br>'
+        'Hover an outline for its sites, a dot for what it hears.</div>')
+    m.get_root().html.add_child(folium.Element(
+        '<div style="position:fixed;top:10px;left:50px;z-index:9999;background:#fff;padding:8px 12px;border-radius:6px;'
+        'box-shadow:0 1px 4px rgba(0,0,0,.3);font:600 16px sans-serif">Dobrogea Shield · critical sites and sensors '
+        '(Module A)</div>' + legend +
+        '<div style="position:fixed;bottom:4px;left:12px;z-index:9999;font:11px sans-serif;color:#444;'
+        f'background:rgba(255,255,255,.8);padding:2px 6px;max-width:calc(100vw - 600px)">Sites: OSM {osm_date} (© OpenStreetMap contributors, ODbL) · '
+        'Population: GHSL 2025 (JRC) · Threat: C1 run to 2026-11-27 · DEM: Copernicus GLO-90 · '
+        'Placeholder weights (decisions 0019-0027, 0036-0054)</div>'))
+    folium.LayerControl(collapsed=False).add_to(m)
     m.save(OUT / "map.html")
 
 
 if __name__ == "__main__":
-    main()
+    refresh_map() if "--map-only" in sys.argv else main()
