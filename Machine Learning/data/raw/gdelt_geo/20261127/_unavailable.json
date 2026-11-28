@@ -1,0 +1,1 @@
+{"http_status": 404, "url": "https://api.gdeltproject.org/api/v2/geo/geo?query=%28%22Black+Sea%22+OR+Constanta+OR+Sulina+OR+Izmail+OR+%22Danube+Delta%22+OR+Tulcea+OR+Varna+OR+Burgas+OR+%22Neptun+Deep%22%29+%28drone+OR+UAV+OR+USV+OR+unidentified+OR+mine+OR+sabotage+OR+attack+OR+terrorism%29&format=GeoJSON&timespan=7d&maxpoints=1000"}

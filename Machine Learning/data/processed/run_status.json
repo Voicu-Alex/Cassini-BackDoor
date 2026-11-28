@@ -1,0 +1,67 @@
+{
+  "pipeline": {
+    "status": "ok",
+    "window_start": "2026-07-30",
+    "window_end": "2026-11-27",
+    "corpus_rows": 8777,
+    "updated_utc": "2026-11-27T20:10:47Z"
+  },
+  "navarea_iii": {
+    "status": "ok",
+    "requests": 0,
+    "pages": 4,
+    "calls_remaining_today": null,
+    "seconds": 0.0,
+    "updated_utc": "2026-11-27T19:01:35Z"
+  },
+  "nga_asam": {
+    "status": "unavailable",
+    "error": "nga_asam: HTTP 503 after 4 attempts (https://msi.nga.mil/api/publications/asam)",
+    "seconds": 47.8,
+    "updated_utc": "2026-11-27T19:02:23Z"
+  },
+  "gpsjam": {
+    "status": "ok",
+    "days": 120,
+    "missing_days": 0,
+    "seconds": 0.6,
+    "updated_utc": "2026-11-27T19:02:24Z"
+  },
+  "gdelt_events": {
+    "status": "ok",
+    "days": 120,
+    "missing_days": 0,
+    "seconds": 0.0,
+    "updated_utc": "2026-11-27T19:02:24Z"
+  },
+  "gdelt_geo": {
+    "status": "unavailable",
+    "note": "GEO API returned 404 earlier today",
+    "seconds": 0.0,
+    "updated_utc": "2026-11-27T19:02:24Z"
+  },
+  "cdse_catalog": {
+    "status": "ok",
+    "queries": 40,
+    "failed": 0,
+    "updated_utc": "2026-11-27T20:10:47Z"
+  },
+  "gdelt_doc": {
+    "coverage_pct": {
+      "danube-kinetic": 0.0,
+      "danube-maritime": 4.5,
+      "ro_bg-kinetic": 4.5,
+      "ro_bg-maritime": 4.5,
+      "odesa-kinetic": 0.0,
+      "odesa-maritime": 4.5,
+      "crimea-kinetic": 0.0,
+      "crimea-maritime": 4.5,
+      "east-kinetic": 0.0,
+      "east-maritime": 0.0,
+      "south-kinetic": 0.0,
+      "south-maritime": 0.0
+    },
+    "status": "partial",
+    "updated_utc": "2026-11-27T20:10:47Z"
+  }
+}

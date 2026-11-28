@@ -1,0 +1,58 @@
+window 2026-07-30 00:00:00+00:00 2026-11-27 00:00:00+00:00
+2026-11-27 20:25:24,113 INFO src.ingest.navarea: SeaLagom: 4 pages (4 new calls; free calls left today: 85)
+RESULT navarea {"status": "ok", "requests": 4, "pages": 4, "calls_remaining_today": "85"} 6s
+2026-11-27 20:25:27,603 WARNING src.net: nga_asam: HTTP 503 (attempt 1/4) -> backing off 5s
+2026-11-27 20:25:35,384 WARNING src.net: nga_asam: HTTP 503 (attempt 2/4) -> backing off 10s
+2026-11-27 20:25:48,318 WARNING src.net: nga_asam: HTTP 503 (attempt 3/4) -> backing off 21s
+2026-11-27 20:26:11,634 WARNING src.ingest.asam: NGA ASAM unavailable: nga_asam: HTTP 503 after 4 attempts (https://msi.nga.mil/api/publications/asam) (pipeline continues without it)
+RESULT asam {"status": "unavailable", "error": "nga_asam: HTTP 503 after 4 attempts (https://msi.nga.mil/api/publications/asam)"} 48s
+2026-11-27 20:27:55,895 INFO src.ingest.gpsjam: GPSJam: 120/120 days cached (0 unavailable)
+RESULT gpsjam {"status": "ok", "days": 120, "missing_days": 0} 104s
+2026-11-27 20:27:57,971 INFO src.ingest.gdelt: GDELT Events 2026-07-30: 119 bbox rows kept
+2026-11-27 20:27:59,969 INFO src.ingest.gdelt: GDELT Events 2026-07-31: 66 bbox rows kept
+2026-11-27 20:28:02,087 INFO src.ingest.gdelt: GDELT Events 2026-08-01: 107 bbox rows kept
+2026-11-27 20:28:03,688 INFO src.ingest.gdelt: GDELT Events 2026-08-02: 65 bbox rows kept
+2026-11-27 20:28:05,590 INFO src.ingest.gdelt: GDELT Events 2026-08-03: 190 bbox rows kept
+2026-11-27 20:28:07,511 INFO src.ingest.gdelt: GDELT Events 2026-08-04: 235 bbox rows kept
+2026-11-27 20:28:09,631 INFO src.ingest.gdelt: GDELT Events 2026-08-05: 124 bbox rows kept
+2026-11-27 20:28:11,590 INFO src.ingest.gdelt: GDELT Events 2026-08-06: 119 bbox rows kept
+2026-11-27 20:28:13,447 INFO src.ingest.gdelt: GDELT Events 2026-08-07: 80 bbox rows kept
+2026-11-27 20:28:15,259 INFO src.ingest.gdelt: GDELT Events 2026-08-08: 89 bbox rows kept
+2026-11-27 20:28:16,893 INFO src.ingest.gdelt: GDELT Events 2026-08-09: 131 bbox rows kept
+2026-11-27 20:28:19,190 INFO src.ingest.gdelt: GDELT Events 2026-08-10: 96 bbox rows kept
+2026-11-27 20:28:21,955 INFO src.ingest.gdelt: GDELT Events 2026-08-11: 80 bbox rows kept
+2026-11-27 20:28:23,996 INFO src.ingest.gdelt: GDELT Events 2026-08-12: 160 bbox rows kept
+2026-11-27 20:28:26,354 INFO src.ingest.gdelt: GDELT Events 2026-08-13: 136 bbox rows kept
+2026-11-27 20:28:29,009 INFO src.ingest.gdelt: GDELT Events 2026-08-14: 101 bbox rows kept
+2026-11-27 20:28:30,690 INFO src.ingest.gdelt: GDELT Events 2026-08-15: 48 bbox rows kept
+2026-11-27 20:28:32,483 INFO src.ingest.gdelt: GDELT Events 2026-08-16: 170 bbox rows kept
+2026-11-27 20:28:34,433 INFO src.ingest.gdelt: GDELT Events 2026-08-17: 151 bbox rows kept
+2026-11-27 20:28:36,347 INFO src.ingest.gdelt: GDELT Events 2026-08-18: 101 bbox rows kept
+2026-11-27 20:28:38,493 INFO src.ingest.gdelt: GDELT Events 2026-08-19: 77 bbox rows kept
+2026-11-27 20:28:40,584 INFO src.ingest.gdelt: GDELT Events 2026-08-20: 100 bbox rows kept
+2026-11-27 20:28:43,099 INFO src.ingest.gdelt: GDELT Events 2026-08-21: 56 bbox rows kept
+2026-11-27 20:28:44,739 INFO src.ingest.gdelt: GDELT Events 2026-08-22: 87 bbox rows kept
+2026-11-27 20:28:46,295 INFO src.ingest.gdelt: GDELT Events 2026-08-23: 65 bbox rows kept
+2026-11-27 20:28:48,240 INFO src.ingest.gdelt: GDELT Events 2026-08-24: 92 bbox rows kept
+2026-11-27 20:28:50,278 INFO src.ingest.gdelt: GDELT Events 2026-08-25: 52 bbox rows kept
+2026-11-27 20:28:52,770 INFO src.ingest.gdelt: GDELT Events 2026-08-26: 66 bbox rows kept
+2026-11-27 20:28:54,980 INFO src.ingest.gdelt: GDELT Events 2026-08-27: 72 bbox rows kept
+2026-11-27 20:28:56,845 INFO src.ingest.gdelt: GDELT Events 2026-08-28: 43 bbox rows kept
+2026-11-27 20:28:58,665 INFO src.ingest.gdelt: GDELT Events 2026-08-29: 112 bbox rows kept
+2026-11-27 20:29:00,231 INFO src.ingest.gdelt: GDELT Events 2026-08-30: 49 bbox rows kept
+RESULT gdelt_events {"status": "ok", "days": 32, "missing_days": 0} 64s
+2026-11-27 20:29:10,609 WARNING src.ingest.gdelt: GDELT GEO 2.0 API answered HTTP 404 (endpoint retired); geo-tagged GDELT coverage comes from the Events exports instead
+RESULT gdelt_geo {"status": "unavailable", "http_status": 404} 10s
+2026-11-27 20:29:22,067 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 10s
+2026-11-27 20:30:05,476 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+2026-11-27 20:30:33,647 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 20s
+2026-11-27 20:31:34,647 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+2026-11-27 20:32:06,372 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 20s
+2026-11-27 20:33:03,582 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+2026-11-27 20:33:26,486 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 21s
+2026-11-27 20:34:00,221 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 41s
+2026-11-27 20:34:52,445 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 4/6) -> backing off 81s
+2026-11-27 20:36:48,546 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+2026-11-27 20:37:10,210 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 20s
+2026-11-27 20:37:41,417 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 40s
+2026-11-27 20:38:33,842 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 4/6) -> backing off 81s

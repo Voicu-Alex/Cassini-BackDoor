@@ -1,0 +1,43 @@
+21:01:35 INFO    pipeline: window 2026-07-30 -> 2026-11-27 (120 d); tier2={'gfw': False, 'acled': False} tier3=False
+21:01:35 INFO    pipeline: fetch navarea ...
+21:01:35 INFO    src.ingest.navarea: SeaLagom: 4 pages (0 new calls; free calls left today: None)
+21:01:35 INFO    pipeline: fetch asam ...
+21:01:38 WARNING src.net: nga_asam: HTTP 503 (attempt 1/4) -> backing off 5s
+21:01:46 WARNING src.net: nga_asam: HTTP 503 (attempt 2/4) -> backing off 11s
+21:02:00 WARNING src.net: nga_asam: HTTP 503 (attempt 3/4) -> backing off 21s
+21:02:23 WARNING src.ingest.asam: NGA ASAM unavailable: nga_asam: HTTP 503 after 4 attempts (https://msi.nga.mil/api/publications/asam) (pipeline continues without it)
+21:02:23 INFO    pipeline: fetch gpsjam ...
+21:02:24 INFO    src.ingest.gpsjam: GPSJam: 120/120 days cached (0 unavailable)
+21:02:24 INFO    pipeline: fetch gdelt_events ...
+21:02:24 INFO    pipeline: fetch gdelt_geo ...
+21:02:24 INFO    pipeline: fetch gdelt_doc ...
+21:02:37 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+21:03:00 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 20s
+21:03:34 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 40s
+21:04:31 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 4/6) -> backing off 80s
+21:06:10 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 5/6) -> backing off 161s
+21:09:03 WARNING src.ingest.gdelt: GDELT DOC slice danube-kinetic/2026112300_2026112700.json skipped: gdelt: HTTP 429 rate-limited after 6 attempts (https://api.gdeltproject.org/api/v2/doc/doc)
+21:10:45 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 10s
+21:12:27 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 21s
+21:14:08 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 40s
+21:17:22 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+21:25:34 WARNING src.net: gdelt: ConnectionError: HTTPSConnectionPool(host='api.gdeltproject.org', port=443): Max retries exceeded with url: /api/v2/doc/doc?query=%28Constanta+OR+Mangalia+OR+%22Neptun+Deep%22+OR+Varna+OR+Burgas+OR+Ka (attempt 2/6) -> backing off 21s
+21:28:46 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 10s
+21:32:17 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+21:34:03 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 21s
+21:35:45 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 40s
+21:37:28 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 4/6) -> backing off 80s
+21:39:09 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 5/6) -> backing off 161s
+21:42:01 WARNING src.ingest.gdelt: GDELT DOC slice odesa-kinetic/2026112300_2026112700.json skipped: gdelt: HTTP 429 rate-limited after 6 attempts (https://api.gdeltproject.org/api/v2/doc/doc)
+21:43:41 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+21:45:25 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 20s
+21:47:33 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 41s
+21:50:46 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 11s
+21:52:28 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 21s
+21:54:09 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 41s
+21:55:50 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 4/6) -> backing off 80s
+21:57:31 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 5/6) -> backing off 161s
+22:00:35 WARNING src.ingest.gdelt: GDELT DOC slice crimea-kinetic/2026112300_2026112700.json skipped: gdelt: HTTP 429 rate-limited after 6 attempts (https://api.gdeltproject.org/api/v2/doc/doc)
+22:03:52 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 1/6) -> backing off 10s
+22:05:34 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 2/6) -> backing off 21s
+22:07:16 WARNING src.net: gdelt: HTTP 429 rate-limited (attempt 3/6) -> backing off 41s

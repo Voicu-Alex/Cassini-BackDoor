@@ -1,0 +1,57 @@
+20:39:52 INFO    pipeline: window 2026-07-30 -> 2026-11-27 (120 d); tier2={'gfw': False, 'acled': False} tier3=False
+20:39:52 INFO    pipeline: fetch navarea ...
+20:39:52 INFO    src.ingest.navarea: SeaLagom: 4 pages (0 new calls; free calls left today: None)
+20:39:52 INFO    pipeline: fetch asam ...
+20:39:55 WARNING src.net: nga_asam: HTTP 503 (attempt 1/4) -> backing off 6s
+20:40:04 WARNING src.net: nga_asam: HTTP 503 (attempt 2/4) -> backing off 10s
+20:40:17 WARNING src.net: nga_asam: HTTP 503 (attempt 3/4) -> backing off 20s
+20:40:40 WARNING src.ingest.asam: NGA ASAM unavailable: nga_asam: HTTP 503 after 4 attempts (https://msi.nga.mil/api/publications/asam) (pipeline continues without it)
+20:40:40 INFO    pipeline: fetch gpsjam ...
+20:40:40 INFO    src.ingest.gpsjam: GPSJam: 120/120 days cached (0 unavailable)
+20:40:40 INFO    pipeline: fetch gdelt_events ...
+20:40:44 INFO    src.ingest.gdelt: GDELT Events 2026-08-31: 61 bbox rows kept
+20:40:47 INFO    src.ingest.gdelt: GDELT Events 2026-09-01: 101 bbox rows kept
+20:40:50 INFO    src.ingest.gdelt: GDELT Events 2026-09-02: 62 bbox rows kept
+20:40:53 INFO    src.ingest.gdelt: GDELT Events 2026-09-03: 73 bbox rows kept
+20:40:56 INFO    src.ingest.gdelt: GDELT Events 2026-09-04: 68 bbox rows kept
+20:40:58 INFO    src.ingest.gdelt: GDELT Events 2026-09-05: 64 bbox rows kept
+20:41:00 INFO    src.ingest.gdelt: GDELT Events 2026-09-06: 66 bbox rows kept
+20:41:02 INFO    src.ingest.gdelt: GDELT Events 2026-09-07: 37 bbox rows kept
+20:41:04 INFO    src.ingest.gdelt: GDELT Events 2026-09-08: 61 bbox rows kept
+20:41:06 INFO    src.ingest.gdelt: GDELT Events 2026-09-09: 163 bbox rows kept
+20:41:08 INFO    src.ingest.gdelt: GDELT Events 2026-09-10: 113 bbox rows kept
+20:41:11 INFO    src.ingest.gdelt: GDELT Events 2026-09-11: 82 bbox rows kept
+20:41:13 INFO    src.ingest.gdelt: GDELT Events 2026-09-12: 117 bbox rows kept
+20:41:14 INFO    src.ingest.gdelt: GDELT Events 2026-09-13: 93 bbox rows kept
+20:41:17 INFO    src.ingest.gdelt: GDELT Events 2026-09-14: 82 bbox rows kept
+20:41:19 INFO    src.ingest.gdelt: GDELT Events 2026-09-15: 92 bbox rows kept
+20:41:22 INFO    src.ingest.gdelt: GDELT Events 2026-09-16: 72 bbox rows kept
+20:41:25 INFO    src.ingest.gdelt: GDELT Events 2026-09-17: 104 bbox rows kept
+20:41:28 INFO    src.ingest.gdelt: GDELT Events 2026-09-18: 63 bbox rows kept
+20:41:30 INFO    src.ingest.gdelt: GDELT Events 2026-09-19: 67 bbox rows kept
+20:41:32 INFO    src.ingest.gdelt: GDELT Events 2026-09-20: 58 bbox rows kept
+20:41:35 INFO    src.ingest.gdelt: GDELT Events 2026-09-21: 51 bbox rows kept
+20:41:39 INFO    src.ingest.gdelt: GDELT Events 2026-09-22: 71 bbox rows kept
+20:41:44 INFO    src.ingest.gdelt: GDELT Events 2026-09-23: 62 bbox rows kept
+20:41:49 INFO    src.ingest.gdelt: GDELT Events 2026-09-24: 107 bbox rows kept
+20:41:53 INFO    src.ingest.gdelt: GDELT Events 2026-09-25: 59 bbox rows kept
+20:41:56 INFO    src.ingest.gdelt: GDELT Events 2026-09-26: 45 bbox rows kept
+20:41:59 INFO    src.ingest.gdelt: GDELT Events 2026-09-27: 47 bbox rows kept
+20:42:03 INFO    src.ingest.gdelt: GDELT Events 2026-09-28: 71 bbox rows kept
+20:42:08 INFO    src.ingest.gdelt: GDELT Events 2026-09-29: 66 bbox rows kept
+20:42:12 INFO    src.ingest.gdelt: GDELT Events 2026-09-30: 52 bbox rows kept
+20:42:17 INFO    src.ingest.gdelt: GDELT Events 2026-10-01: 56 bbox rows kept
+20:42:21 INFO    src.ingest.gdelt: GDELT Events 2026-10-02: 27 bbox rows kept
+20:42:24 INFO    src.ingest.gdelt: GDELT Events 2026-10-03: 56 bbox rows kept
+20:42:27 INFO    src.ingest.gdelt: GDELT Events 2026-10-04: 53 bbox rows kept
+20:42:30 INFO    src.ingest.gdelt: GDELT Events 2026-10-05: 85 bbox rows kept
+20:42:34 INFO    src.ingest.gdelt: GDELT Events 2026-10-06: 118 bbox rows kept
+20:42:39 INFO    src.ingest.gdelt: GDELT Events 2026-10-07: 148 bbox rows kept
+20:42:43 INFO    src.ingest.gdelt: GDELT Events 2026-10-08: 103 bbox rows kept
+20:42:49 INFO    src.ingest.gdelt: GDELT Events 2026-10-09: 47 bbox rows kept
+20:42:52 INFO    src.ingest.gdelt: GDELT Events 2026-10-10: 86 bbox rows kept
+20:42:56 INFO    src.ingest.gdelt: GDELT Events 2026-10-11: 44 bbox rows kept
+20:42:59 INFO    src.ingest.gdelt: GDELT Events 2026-10-12: 69 bbox rows kept
+20:43:03 INFO    src.ingest.gdelt: GDELT Events 2026-10-13: 86 bbox rows kept
+20:43:08 INFO    src.ingest.gdelt: GDELT Events 2026-10-14: 85 bbox rows kept
+20:43:12 INFO    src.ingest.gdelt: GDELT Events 2026-10-15: 88 bbox rows kept

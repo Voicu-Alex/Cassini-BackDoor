@@ -1,0 +1,6 @@
+# Optional: training-side and openEO extras (not needed for the data pipeline itself)
+-r requirements.txt
+torch>=2.3
+lightgbm>=4.3
+scikit-learn>=1.5
+openeo>=0.30

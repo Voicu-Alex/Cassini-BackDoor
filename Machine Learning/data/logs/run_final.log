@@ -1,0 +1,17 @@
+22:07:27 INFO    pipeline: window 2026-07-30 -> 2026-11-27 (120 d); tier2={'gfw': False, 'acled': False} tier3=False
+22:07:28 INFO    src.ingest.navarea: NAVAREA: 122 routine/administrative warnings filtered out
+22:07:29 INFO    pipeline: corpus: 9714 normalized records -> 8777 canonical rows (incidents_corpus.parquet)
+22:10:47 INFO    src.imagery.sampler: imagery plan: 80 samples (40 positive) -> data/ml/cv_chips_plan.parquet
+22:10:47 WARNING src.imagery.sampler: Tier 3 disabled: set CDSE_CLIENT_ID / CDSE_CLIENT_SECRET in .env to extract chips
+22:10:47 INFO    pipeline: outputs: black_sea_hotspots.png, h3_hotspots.csv, summary_report.md, weekly_trends.csv, zone_stats.csv
+
+Top zones by Composite Threat Index:
+ rank          named_zone  composite_threat_index  unique_incidents dominant_threat  gnss_severity_score
+    1  odesa_snake_island                   100.0                75   uav_usv_drone                38.72
+    2 danube_delta_border                    47.5                29   uav_usv_drone                18.49
+    3        crimea_kerch                    46.6                33   uav_usv_drone                29.24
+    4   eastern_black_sea                    39.3                47   uav_usv_drone                 8.06
+    5    constanta_ro_eez                    25.0                 5   uav_usv_drone                25.96
+    6  bulgaria_coast_eez                    23.8                18   uav_usv_drone                14.05
+    7    central_offshore                    17.6                11   uav_usv_drone                12.64
+    8     bosphorus_north                     0.0                 1   uav_usv_drone                 3.19
