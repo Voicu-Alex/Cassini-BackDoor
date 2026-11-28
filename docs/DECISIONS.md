@@ -31,3 +31,4 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0023](decisions/0023-threat-surface.md) | 2026-11-28 | omar + omar-claude | The threat term T is a smooth surface from incidents, C1 cells and distance to the border
 - [0024](decisions/0024-spillover-layer.md) | 2026-11-28 | omar + omar-claude | A separate spillover-exposure layer for settlements near the Danube border
 - [0025](decisions/0025-module-a-tooling.md) | 2026-11-28 | omar + omar-claude | Module A tooling: one script, its own venv, no GDAL stack
+- [0026](decisions/0026-map-basemap-tiles.md) | 2026-11-28 | omar + omar-claude | The Module A map uses CARTO light and Esri imagery tiles, not OSM's tile servers
