@@ -1,0 +1,26 @@
+# Decisions
+
+Index of decisions. Each decision is one file in [`decisions/`](decisions/); the template and the rules are in its [README](decisions/README.md).
+Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
+
+0001 to 0016 were written on 2026-11-28, after the fact, from `PROJECT_PLAN.md`, `Machine Learning/docs/TECHNICAL.md` and the git history. Each carries the date and the author of the commit that introduced the decision. Where those sources give no reason or no alternative, the file says so instead of guessing.
+
+## Decision files
+- [0001](decisions/0001-primary-user-infrastructure-operators.md) | 2026-11-27 | team | The primary user is the civilian critical-infrastructure operator
+- [0002](decisions/0002-detect-and-warn-no-neutralisation.md) | 2026-11-27 | team | Detect, predict, warn and recommend; neutralisation is out of scope
+- [0003](decisions/0003-threats-air-drones.md) | 2026-11-27 | team | Threats in scope are air drones; sea drones are a next step
+- [0004](decisions/0004-area-dobrogea.md) | 2026-11-27 | team | The area is Dobrogea: the Constanța–Tulcea coast and the Romanian bank of the Danube
+- [0005](decisions/0005-eu-space-backbone.md) | 2026-11-27 | team | EU space technology is the backbone: every module uses Copernicus, Galileo or EGNOS
+- [0006](decisions/0006-kalman-not-grover.md) | 2026-11-27 | team | Trajectory prediction uses a Kalman or particle filter, not Grover's algorithm
+- [0007](decisions/0007-h3-weekly-forecast-and-watchlist.md) | 2026-11-28 | flavius | The space layer forecasts next week per H3 cell; the watchlist takes the best method per target and its score is a rank
+- [0008](decisions/0008-vessel-detector-yolo11s-gfw-labels.md) | 2026-11-28 | flavius | The vessel detector is YOLO11s fine-tuned on Sentinel-1 chips labelled from Global Fishing Watch detections
+- [0009](decisions/0009-dark-vessel-rule-and-blinded-passes.md) | 2026-11-28 | flavius | A radar detection is "dark" when no AIS position lies within ±1 h and ±0.015°; blinded passes are logged, not counted as empty
+- [0010](decisions/0010-weaknesses-protocol.md) | 2026-11-28 | ciobo | Open design weaknesses live in WEAKNESSES.md and are resolved with a six-step protocol
+- [0011](decisions/0011-direct-pushes-to-main.md) | 2026-11-28 | ciobo | Everyone commits straight to main, without pull requests
+- [0012](decisions/0012-acoustic-nodes-23-byte-kineis-frame.md) | 2026-11-28 | ciobo | Ground nodes are acoustic and environmental only; they send a 23-byte feature frame over Kinéis and classification runs in the cloud
+- [0013](decisions/0013-five-noise-gates.md) | 2026-11-28 | ciobo | Noise is rejected in five gates: two on the node, two in the cloud, one in the tracker
+- [0014](decisions/0014-payload-assessment-weights-risk.md) | 2026-11-28 | ciobo | Each detection carries a payload assessment, and the risk score is weighted by it
+- [0015](decisions/0015-space-layer-joins-the-system.md) | 2026-11-28 | ciobo | The Machine Learning/ pipeline becomes the space layer of the system; AIS-dark vessels and radar blind spots enter the scope
+- [0016](decisions/0016-no-ground-cameras.md) | 2026-11-28 | ciobo | Ground cameras (Mod C4) are removed; YOLO11 runs only on Sentinel-1 radar
+- [0017](decisions/0017-contracts-file-and-decision-log.md) | 2026-11-28 | voicu + voicu-claude | Interfaces live in docs/CONTRACTS.md, each decision gets one file in docs/decisions/, and AGENTS.md makes both mandatory
+- [0018](decisions/0018-plan-links-to-contracts.md) | 2026-11-28 | voicu + voicu-claude | The plan and ARCHITECTURE_FLOW.md link to docs/CONTRACTS.md instead of repeating the contracts
