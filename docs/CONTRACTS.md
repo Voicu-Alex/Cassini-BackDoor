@@ -32,6 +32,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | 8 | A → E | [`spillover.geojson`](#spillovergeojson-hop-8) (proposed, open point 14) | file in the repo: `module_a/out/spillover.geojson` | the committed file |
 | 9 | A → E | [`zones_of_interest.geojson`](#zones_of_interestgeojson-hop-9) (proposed, open point 15) | file in the repo: `module_a/out/zones_of_interest.geojson` | the committed file |
 | 10 | D → E | [`replay.json`](#replayjson-hop-10) (proposed, open point 16) | files written by `python -m dtrack.replay [--scenario sea]` in `tracker/`: `tracker/out/replay/replay.json` and `replay_sea.json` | the same file is the fallback of hops 4 and 6 for the dashboard |
+| 11 | A → B (and C, E) | [`sea_nodes.geojson`](#sea_nodesgeojson-hop-11) (proposed, open point 19) | file in the repo: `module_a/out/sea_nodes.geojson` | the committed file |
 
 ## Conventions
 - Times are UTC, ISO-8601.
@@ -51,7 +52,7 @@ Only C1 reads any. All are optional and come from `Machine Learning/.env` (templ
 | `GDELT_SOURCE_LANG`, `GDELT_DOC_REQUEST_BUDGET`, `SEALAGOM_COASTAL_IDS`, `SH_CATALOG_URL` | C1 | Optional tuning. Defaults in `Machine Learning/src/config.py` |
 
 ## Entry points
-Run from `Machine Learning/` (C1). Module C2/C3 and Module B run from the repo root (tables below the C1 one). Module E has none yet. Module D runs from `tracker/` (table below Module C's). Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `zones_of_interest.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_map.json`, then redraws `out/map.html` (decisions 0049, 0054). `python module_a/build.py --map-only` redraws the map alone, without the Monte Carlo.
+Run from `Machine Learning/` (C1). Module C2/C3 and Module B run from the repo root (tables below the C1 one). Module E has none yet. Module D runs from `tracker/` (table below Module C's). Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites `sites.geojson`, `spillover.geojson`, `zones_of_interest.geojson`, `map.html` and `report.md` in `module_a/out/`. Then `python module_a/place_nodes.py` reads `out/sites.geojson`, fetches the Copernicus DEM GLO-90 tiles into `module_a/raw/dem/` and measures the node's detection curve with `module_c` (cached in `module_a/raw/pd_curve.json`, about 10 min) on the first run, and writes `out/nodes_plan.geojson`, `out/coverage_curve.png`, `out/nodes_report.md` and `out/nodes_map.json`, then redraws `out/map.html` (decisions 0049, 0054). `python module_a/build.py --map-only` redraws the map alone, without the Monte Carlo. Then `python module_a/place_sea.py` reads `out/sites.geojson` and `out/nodes_plan.geojson`, measures the Shahed-class curve once (cached in `module_a/raw/pd_shahed.json`, a few minutes), fetches offshore OSM features into `module_a/raw/osm_sea.json`, and writes `out/sea_nodes.geojson`, `out/sea_assets.geojson` and `out/sea_report.md`, then redraws `out/map.html` (decisions 0069, 0070).
 | Command | Does |
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
@@ -282,6 +283,22 @@ Proposed by Voicu (decision 0055). Waiting for Omar and the owner of Module E (o
 | `truth[]` | `{label, kind, armed, target_site, path[]}` | The simulated flights. `kind` is `shahed`, `decoy` or `multirotor`; `path[]` is `{t_utc, lat, lon, alt_m}` every 5 s. Present only in a simulated recording |
 | `messages[]` | `detection` \| `track` | Sorted by `t_utc` |
 
+### `sea_nodes.geojson` (hop 11)
+Proposed by Omar (decision 0069). Waiting for Ciobo, Flavius and the owner of Module E (open point 19). Maritime acoustic nodes, placed to confirm sea-side attacks on Tier 1 and critical coastal sites and on the offshore assets in `module_a/out/sea_assets.geojson` (platforms, subsea wells, the Constanța anchorage; decision 0070). Kept apart from `nodes_plan.geojson` so hop 1 doesn't change. Same Feature shape as hop 1 (`Point`, `[lon, lat]`), in plan order (most useful first). Properties:
+| Property | Type | Meaning |
+|---|---|---|
+| `node_id` | str | `SN-01` … in plan order. Same open point 7 as `AC-nn` |
+| `role` | str | `sea_detect`: placed so that 2 nodes (sea or land) confirm a sea-side attack at least 60 s before impact. `underwater_watch`: a hydrophone on subsea wells, not judged |
+| `mount` | str | `moored_buoy`, `platform` (on an offshore platform's deck) or `subsea_template` |
+| `sensors` | list of str | `air_mic`, `hydrophone` |
+| `lat`, `lon` | float | WGS84, 5 decimals. Equal to the geometry's coordinates |
+| `alt_m` | float or null | Microphone height above the water: 0.65 on a buoy (Module B spar buoy), null for `subsea_template` |
+| `acoustic_horizon_m` | number or null | As in hop 1, but on the curve measured with the background 10 dB louder (wind and waves on a buoy), Shahed-class at 500 m. Synthetic |
+| `offshore_m` | int | Distance to the hand-traced coast, metres |
+| `covered_sites`, `covered_site_names` | list of str | Sites with at least one sea-side attack this node alone can help confirm: `S-…` ids from the `sites.geojson` of the same commit, and `X-…` ids from `sea_assets.geojson` |
+
+The numbers behind the file are in `module_a/out/sea_report.md`.
+
 ### 23-byte frame (hop 3)
 Built (`module_b/Cassini_Drone_Node/Cassini_Drone_Node.ino`, `module_b/ABCL Converter.json`, and `module_c/frame.py: SPEC`; decision 0065). 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes (the Kinéis physical layer appends its own 32-bit CRC and 28-bit hardware `DEVICE_ID` header outside the 23-byte payload; decision 0066). A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
 | Byte | Field | Encoding | Range |
@@ -450,3 +467,4 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 | 16 | `replay.json` (hop 10) and the dashboard stack (hop 7) | Proposed by Module D (decision 0055): a React front end built with Lovable in its own repository, fed by `replay.json` or by a WebSocket that sends the same messages. Hop 7 says "FastAPI with a Leaflet or Streamlit UI". Is this the dashboard, who owns it, and are these fields enough? The WebSocket address stays under open point 1 | Omar, Voicu, owner of Module E |
 | 17 | `track.threatened_sites`, `track.last_heard_utc` | Added by Module D (decision 0060): `p_target`, the order of the list, and `last_heard_utc`. Does Module E alert on the first site of the list, on `p_reach_10min`, or on both? How does it show a track that is coasting, which Module D keeps publishing for up to 900 s? | the owner of Module E, Voicu |
 | 18 | `detection.t_utc` | Module C stamps the start of the one-second window, and the direction in the same message is that of the sound that arrived about 0.5 s later (decision 0061). Which instant is `t_utc`? Module D uses it as written; at 47 m/s the difference is about 25 m | Flavius, Voicu |
+| 19 | `sea_nodes.geojson` (hop 11) | Proposed by Module A (decision 0069). Can Module B's node work on a moored buoy (power, mooring, Kinéis from sea, wave noise on the mic)? Does Module C treat `SN-nn` frames like `AC-nn` ones? Does Module E show them and count them toward the 2-node confirmation? | Ciobo, Flavius, owner of Module E, Omar |

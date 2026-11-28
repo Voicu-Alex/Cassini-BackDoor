@@ -367,6 +367,14 @@ From the tier map, compute where acoustic nodes should go. Built in `module_a/pl
      - small multirotors, which perimeter nodes can't cover.
    - The warning assumes a terrestrial alert link. Kinéis alone waits 5–15 min for a pass (WEAKNESSES W1).
    - 199 nodes need an 8-bit `node_id`; the frame has 4 (CONTRACTS open point 7, Ciobo).
+6. **Maritime nodes on moored buoys** (`module_a/place_sea.py`, decision [0069](docs/decisions/0069-maritime-buoy-nodes.md); proposed file `out/sea_nodes.geojson`, [CONTRACTS hop 11](docs/CONTRACTS.md#sea_nodesgeojson-hop-11), open point 19):
+   - Protects every Tier 1 and critical site that an attack can approach from over the sea (27 sites). Candidates are open-water points; the same node is designed on the measured curve with the background 10 dB louder (reach 1,010 m).
+   - Greedy multi-cover, sparse to dense: each sea-side attack must be confirmable by k nodes, land nodes first. Judged by the same red team on sea-side attacks, with 0053's bar.
+   - Coastal sites: all 27 pass, including with any one buoy lost. With land nodes only, most of them stood at 8–57 %.
+   - **Offshore assets** (decision [0070](docs/decisions/0070-offshore-assets-and-platform-nodes.md)): Neptun Deep, the Ana platform, six OMV Petrom platforms and the Constanța anchorage are targets too. Every platform carries a node on its deck (air mic + hydrophone), and Domino's subsea wells get a hydrophone (not judged). Each goes from 0 % to 100 %. Neptun, Ana and the anchorage are at approximate third-party positions.
+   - **Final sea plan: 216 nodes (207 buoys, 8 on platforms, 1 subsea), 36 of 36 targets pass.**
+   - **Sulina is fixed:** 100 % over all directions with the buoys (82.0 % with land only).
+   - Not modelled: decoys, drone boats and mines at sea, depth, shipping lanes, moorings, power and permits. The open sea and the shipping corridor are left to C1's AIS/SAR layer and to ship-mounted sensors.
 
 ### 9.7 How we know the tiers are right (outside judge)
 
@@ -391,6 +399,7 @@ An ablation table in `report.md` shows what drives the ranking: dropping Reach c
 - `module_a/out/sites.geojson`: id, name, category, geometry, C1–C7, score, tier, rank interval. **Built** (229 sites from OSM, decisions [0021](docs/decisions/0021-site-list-from-osm.md), [0038](docs/decisions/0038-missing-ports-and-tuzla.md), [0039](docs/decisions/0039-extraction-fixes-after-results.md)).
 - `module_a/out/spillover.geojson`: settlements exposed to spillover near the Danube border. **Built; interface proposed** (CONTRACTS open point 14).
 - `module_a/out/nodes_plan.geojson`: proposed acoustic node locations, with `coverage_curve.png` (coverage vs. number of nodes) and `nodes_report.md`. **Built** (199 nodes in three layers; 23 of 24 focus sites pass the red team on land, Sulina port fails; decisions [0048](docs/decisions/0048-nodes-plan-contract.md), [0052](docs/decisions/0052-measured-sensor-model.md), [0053](docs/decisions/0053-red-team-confirmation-plan.md)).
+- `module_a/out/sea_nodes.geojson`, `sea_assets.geojson` and `sea_report.md`: 216 maritime nodes (buoys, platform decks, one subsea hydrophone) for the coastal sites and the offshore assets. **Built; interface proposed** (CONTRACTS open point 19, decisions [0069](docs/decisions/0069-maritime-buoy-nodes.md), [0070](docs/decisions/0070-offshore-assets-and-platform-nodes.md)).
 - `module_a/out/map.html`: the one Module A map: tiers, merged protection zones, zones of interest, the sensors and their reach, plus the threat surface, spillover and military context as layers. Drawn by `build.py`; `place_nodes.py` refreshes it. **Built** (decision [0054](docs/decisions/0054-one-module-a-map.md)). Corridors are not drawn yet.
 - `module_a/out/zones_of_interest.geojson`: sites with an incident nearby in the last 30 days. **Built; interface proposed** (CONTRACTS open point 15).
 - `module_a/out/report.md`: the outside-judge results.
