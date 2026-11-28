@@ -1,21 +1,21 @@
 rank,h3_res4,centroid_lat,centroid_lon,named_zone,nearest_landmark,landmark_dist_km,surface_type,hotspot_score,unique_incidents,weighted_incidents,media_mentions,dominant_threat,chronic_score,mean_bad_ratio,max_bad_ratio,pct_active_days_jammed,days_observed,coverage_class,cdse_s1_scenes,cdse_s2_scenes_cc20,last_incident_utc
-1,841e5ddffffffff,46.61227,30.77315,odesa_snake_island,Odesa,14.4,coastal_border,60.0,69,37.04,6394,uav_usv_drone,,0.3389,0.5,1.0,6.0,sparse,79,34,2026-11-26 00:00:00+00:00
-2,841e585ffffffff,45.36434,29.89738,danube_delta_border,Vylkove,24.8,open_sea,46.92,8,3.65,196,uav_usv_drone,26.04,0.2929,0.5,0.8889,9.0,covered,60,29,2026-11-03 00:00:00+00:00
-3,841e58bffffffff,45.80885,30.88007,odesa_snake_island,Zatoka,43.6,open_sea,42.9,1,1.0,2,sea_mine,37.98,0.3798,0.6667,1.0,7.0,covered,59,31,2026-11-16 00:00:00+00:00
-4,841e589ffffffff,45.99169,30.33212,odesa_snake_island,Zatoka,13.2,coastal_border,42.89,2,0.95,259,uav_usv_drone,38.48,0.3848,0.6667,1.0,12.0,covered,79,36,2026-09-23 00:00:00+00:00
-5,842d729ffffffff,44.83587,37.60096,eastern_black_sea,Novorossiysk,19.2,coastal_border,42.17,23,11.9,735,uav_usv_drone,,0.2667,0.3333,1.0,2.0,sparse,79,35,2026-11-23 00:00:00+00:00
-6,841e595ffffffff,45.21834,31.4743,odesa_snake_island,Cape Tarkhankut,81.1,open_sea,40.0,0,0.0,0,,48.28,0.4828,0.75,1.0,9.0,covered,79,16,
-7,841e5bbffffffff,44.81164,31.52351,central_offshore,Cape Tarkhankut,96.7,open_sea,38.82,0,0.0,0,,46.85,0.4685,0.75,1.0,23.0,covered,79,16,
-8,842d213ffffffff,43.80274,32.15003,central_offshore,Neptun Deep,128.0,open_sea,38.2,0,0.0,0,,46.11,0.4611,0.6667,1.0,36.0,covered,78,35,
-9,841e5b7ffffffff,44.18139,31.08748,constanta_ro_eez,Neptun Deep,42.5,open_sea,37.36,0,0.0,0,,45.09,0.4509,0.6667,1.0,14.0,covered,79,18,
-10,842d21bffffffff,43.9933,31.62045,central_offshore,Neptun Deep,82.8,open_sea,37.29,0,0.0,0,,45.01,0.4501,0.6667,1.0,57.0,covered,79,17,
-11,841e5b3ffffffff,44.40328,31.57222,central_offshore,Neptun Deep,87.8,open_sea,36.64,0,0.0,0,,44.23,0.4423,0.6667,1.0,29.0,covered,79,16,
-12,841e591ffffffff,45.43524,31.96561,crimea_kerch,Cape Tarkhankut,42.5,open_sea,36.59,0,0.0,0,,44.17,0.4417,0.6667,1.0,12.0,covered,59,19,
-13,841e5b9ffffffff,44.99848,30.98483,constanta_ro_eez,Snake Island,67.6,open_sea,35.51,0,0.0,0,,42.86,0.4286,0.5,1.0,8.0,covered,59,25,
-14,841e5d7ffffffff,46.02665,31.37437,odesa_snake_island,Kinburn Spit,59.8,open_sea,34.98,0,0.0,0,,42.22,0.4222,0.6667,1.0,15.0,covered,59,34,
-15,842d231ffffffff,42.5618,32.28357,central_offshore,Filyos,112.7,open_sea,34.1,0,0.0,0,,41.16,0.415,0.7,0.9917,120.0,covered,59,32,
-16,842d721ffffffff,44.62185,38.10635,eastern_black_sea,Gelendzhik,7.0,coastal_border,34.08,5,2.3,1610,uav_usv_drone,17.37,0.2106,0.4615,0.825,40.0,covered,79,33,2026-09-15 00:00:00+00:00
-17,842d217ffffffff,43.39062,32.19498,central_offshore,Neptun Deep,148.4,open_sea,34.08,0,0.0,0,,41.13,0.4255,0.6667,0.9667,30.0,covered,59,35,
-18,842d239ffffffff,42.75394,31.76226,central_offshore,Filyos,133.7,open_sea,33.79,0,0.0,0,,40.79,0.4219,0.6897,0.9667,120.0,covered,79,35,
-19,841e5d5ffffffff,46.21145,30.82689,odesa_snake_island,Chornomorsk,16.5,open_sea,32.99,1,0.25,1,other,35.38,0.3538,0.6667,1.0,17.0,covered,59,34,2026-09-14 00:00:00+00:00
-20,841ee99ffffffff,44.26651,28.50332,constanta_ro_eez,Constanta,14.9,coastal_border,32.45,2,1.1,75,uav_usv_drone,24.4,0.2481,0.4,0.9833,120.0,covered,40,12,2026-09-12 00:00:00+00:00
+1,841e5ddffffffff,46.61227,30.77315,odesa_snake_island,Odesa,14.4,coastal_border,89.32,168,91.48,18050,uav_usv_drone,36.0,0.36,0.6667,1.0,24.0,covered,258,79,2026-11-26 00:00:00+00:00
+2,841e5e7ffffffff,45.31464,28.86027,danube_delta_border,Izmail,4.4,coastal_border,51.49,40,17.62,1315,uav_usv_drone,15.63,0.2233,0.6667,0.7,30.0,covered,191,31,2026-11-15 00:00:00+00:00
+3,842d729ffffffff,44.83587,37.60096,eastern_black_sea,Novorossiysk,19.2,coastal_border,47.94,74,36.22,3665,uav_usv_drone,,0.3,0.3333,1.0,4.0,sparse,256,74,2026-11-23 00:00:00+00:00
+4,841e5d1ffffffff,46.42819,31.32363,odesa_snake_island,Kinburn Spit,20.6,open_sea,46.04,4,1.6,38,uav_usv_drone,40.98,0.4293,0.6667,0.9545,22.0,covered,196,70,2026-08-03 00:00:00+00:00
+5,841e58bffffffff,45.80885,30.88007,odesa_snake_island,Zatoka,43.6,open_sea,44.68,1,1.0,2,sea_mine,43.58,0.4358,0.6667,1.0,17.0,covered,196,83,2026-11-16 00:00:00+00:00
+6,841e585ffffffff,45.36434,29.89738,danube_delta_border,Vylkove,24.8,open_sea,44.66,13,6.25,1463,uav_usv_drone,22.59,0.2669,0.5,0.8462,13.0,covered,193,77,2026-11-03 00:00:00+00:00
+7,842d54dffffffff,44.18785,39.10447,eastern_black_sea,Tuapse,10.3,coastal_border,44.38,18,9.14,1502,uav_usv_drone,16.79,0.2272,0.6,0.7391,46.0,covered,194,47,2026-10-02 00:00:00+00:00
+8,841e59bffffffff,45.64916,32.45869,crimea_kerch,Cape Tarkhankut,33.8,open_sea,40.0,0,0.0,0,,49.11,0.4911,0.6667,1.0,8.0,covered,261,45,
+9,842d231ffffffff,42.5618,32.28357,central_offshore,Filyos,112.7,open_sea,39.96,0,0.0,0,,49.06,0.492,0.8378,0.9972,363.0,covered,194,73,
+10,842d2edffffffff,43.19714,32.71836,central_offshore,Sevastopol,170.5,open_sea,39.82,0,0.0,0,,48.89,0.4889,0.6667,1.0,15.0,covered,131,73,
+11,842d2e1ffffffff,43.41447,33.19879,central_offshore,Sevastopol,136.1,open_sea,39.74,0,0.0,0,,48.79,0.4879,0.6667,1.0,11.0,covered,260,34,
+12,842d239ffffffff,42.75394,31.76226,central_offshore,Filyos,133.7,open_sea,39.41,0,0.0,0,,48.38,0.4892,0.7949,0.989,363.0,covered,261,78,
+13,841e5e3ffffffff,45.54326,29.34875,danube_delta_border,Chilia,14.7,coastal_border,39.03,6,2.7,119,uav_usv_drone,26.63,0.3147,0.75,0.8462,13.0,covered,258,31,2026-11-03 00:00:00+00:00
+14,842d2c9ffffffff,44.62226,32.05875,crimea_kerch,Cape Tarkhankut,87.5,open_sea,38.89,0,0.0,0,,47.75,0.4775,0.75,1.0,23.0,covered,198,43,
+15,842d2d1ffffffff,45.26151,33.52842,crimea_kerch,Yevpatoria,14.9,coastal_border,38.18,2,0.8,6,uav_usv_drone,37.31,0.3731,0.6667,1.0,101.0,covered,260,71,2026-07-03 00:00:00+00:00
+16,841e595ffffffff,45.21834,31.4743,odesa_snake_island,Cape Tarkhankut,81.1,open_sea,37.92,0,0.0,0,,46.56,0.4656,1.0,1.0,35.0,covered,261,38,
+17,841e5e5ffffffff,45.48886,28.30837,danube_delta_border,Reni,4.0,coastal_border,37.7,9,4.5,194,uav_usv_drone,18.55,0.2183,0.5714,0.8496,359.0,covered,191,80,2026-10-20 00:00:00+00:00
+18,841e5bbffffffff,44.81164,31.52351,central_offshore,Cape Tarkhankut,96.7,open_sea,37.61,0,0.0,0,,46.18,0.4618,0.8,1.0,56.0,covered,262,39,
+19,842d213ffffffff,43.80274,32.15003,central_offshore,Neptun Deep,128.0,open_sea,37.54,0,0.0,0,,46.09,0.4609,0.75,1.0,66.0,covered,202,79,
+20,842d2c5ffffffff,44.02088,32.63354,crimea_kerch,Sevastopol,97.0,open_sea,37.33,0,0.0,0,,45.83,0.4583,0.6667,1.0,8.0,covered,130,79,

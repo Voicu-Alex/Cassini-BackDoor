@@ -9,3 +9,4 @@ pyproj>=3.6
 scipy>=1.13
 matplotlib>=3.9
 tifffile>=2024.5
+scikit-learn>=1.5

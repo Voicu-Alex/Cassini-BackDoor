@@ -2,10 +2,13 @@
 
 `POST https://gateway.api.globalfishingwatch.org/v3/events?offset=..&limit=..` with a JSON body
 {datasets, startDate, endDate (exclusive), geometry (Black Sea GeoJSON polygon), gapIntentionalDisabling}.
-Pages follow `nextOffset`. Mapping to the corpus:
+The endpoint answers HTTP 201 on success; pages follow `nextOffset`. Mapping to the corpus:
   public-global-gaps-events       -> gfw_gap        -> dark_vessel_ais   (intentional AIS disabling only)
-  public-global-encounters-events -> gfw_encounter  -> smuggling_illicit (potential ship-to-ship transfer)
-  public-global-loitering-events  -> gfw_loitering  -> other (tag `loitering`; kept separately in the panel)
+  public-global-encounters-events -> gfw_encounter  -> smuggling_illicit (low confidence, tag `transshipment`;
+                                                       routine fishing-fishing pair trawling is dropped)
+  public-global-loitering-events  -> gfw_loitering  -> other: cargo/carrier/bunker/tanker/support vessels
+                                                       loitering >= 20 km offshore only. A behavioural indicator
+                                                       (panel feature + zone column), not counted as an incident.
 These are behavioural weak labels, not proof of wrongdoing.
 """
 from __future__ import annotations
@@ -24,6 +27,11 @@ from src.schema import RawRecord
 
 log = logging.getLogger(__name__)
 CATEGORY = {"gfw_gap": "dark_vessel_ais", "gfw_encounter": "smuggling_illicit", "gfw_loitering": "other"}
+# Calibrated on live Black Sea data (Oct-Nov 2026): 116/128 encounters were fishing-fishing pair trawling and
+# 591/808 loitering events were drilling rigs / research vessels, so both are filtered to the suspicious subset.
+ENCOUNTER_ROUTINE = frozenset({"fishing-fishing"})
+LOITERING_TYPES = frozenset({"cargo", "carrier", "bunker", "tanker", "support"})
+LOITERING_MIN_OFFSHORE_KM = 20.0
 
 
 def _geometry() -> dict[str, Any]:
@@ -61,7 +69,7 @@ def fetch(cfg: RunConfig) -> dict:
                         log.info("GFW dataset %s rejected (HTTP %s); trying alias", dataset, resp.status_code)
                         ok = False
                         break
-                    if resp.status_code != 200:
+                    if resp.status_code not in (200, 201):        # the POST events endpoint answers 201
                         log.warning("GFW %s: HTTP %s %s", dataset, resp.status_code, resp.text[:200])
                         ok = False
                         break
@@ -107,18 +115,26 @@ def load(cfg: RunConfig) -> Iterator[RawRecord]:
                         "vessel_name": vessel.get("name"), "ssvid": vessel.get("ssvid"), "flag": vessel.get("flag"),
                         "vessel_type": vessel.get("type"), "start": e.get("start"), "end": e.get("end"),
                         "duration_hours": duration}
+                confidence = "high" if source == "gfw_gap" else "medium"
                 if source == "gfw_gap":
                     meta.update(gap_duration_hours=duration, gap_distance_km=sub.get("distanceKm"),
                                 intentional_disabling=sub.get("intentionalDisabling", True))
                 elif source == "gfw_encounter":
+                    if sub.get("type") in ENCOUNTER_ROUTINE:
+                        continue                  # pair trawling: normal Black Sea fishing practice
                     other = sub.get("vessel") or sub.get("encounteredVessel") or {}
-                    meta.update(encountered_vessel_id=other.get("id"), encountered_flag=other.get("flag"),
-                                median_distance_km=sub.get("medianDistanceKilometers"),
-                                median_speed_knots=sub.get("medianSpeedKnots"))
+                    risk = bool(sub.get("potentialRisk"))
+                    confidence = "medium" if risk else "low"
+                    meta.update(encounter_type=sub.get("type"), potential_risk=risk,
+                                encountered_vessel_id=other.get("id"), encountered_flag=other.get("flag"),
+                                encountered_type=other.get("type"), median_distance_km=sub.get("medianDistanceKilometers"),
+                                median_speed_knots=sub.get("medianSpeedKnots"), behaviour="transshipment")
                 else:
+                    offshore = sub.get("averageDistanceFromShoreKm") or 0
+                    if vessel.get("type") not in LOITERING_TYPES or offshore < LOITERING_MIN_OFFSHORE_KM:
+                        continue                  # rigs, research, fishing, port anchorages
                     meta.update(loitering_hours=sub.get("totalTimeHours") or duration,
-                                avg_speed_knots=sub.get("averageSpeedKnots"),
-                                dist_from_shore_km=sub.get("averageDistanceFromShoreKm"))
+                                avg_speed_knots=sub.get("averageSpeedKnots"), dist_from_shore_km=offshore)
                 label = {"gfw_gap": "AIS gap (intentional disabling)", "gfw_encounter": "Vessel encounter",
                          "gfw_loitering": "Loitering"}[source]
                 name = vessel.get("name") or vessel.get("ssvid") or "unknown vessel"
@@ -126,7 +142,6 @@ def load(cfg: RunConfig) -> Iterator[RawRecord]:
                     source=source, native_id=str(e.get("id")), timestamp=e.get("start"),
                     title=f"{label}: {name} ({vessel.get('flag') or '?'}), {duration or '?'} h",
                     source_url=f"{C.GFW_EVENTS_URL}/{e.get('id')}?dataset={data.get('_dataset')}",
-                    lat=lat, lon=lon, geo_precision="exact",
-                    confidence="high" if source == "gfw_gap" else "medium",
+                    lat=lat, lon=lon, geo_precision="exact", confidence=confidence,
                     threat_hint=CATEGORY[source], raw_metadata={k: v for k, v in meta.items() if v is not None},
                 )

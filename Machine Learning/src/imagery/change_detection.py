@@ -37,9 +37,14 @@ def valid_ratio(mask: np.ndarray) -> float:
     return float(mask.mean()) if mask.size else 0.0
 
 
-def cfar_bright_targets(s1: np.ndarray, k: float = 5.0, guard: int = 15, background: int = 51,
-                        min_pixels: int = 2, min_db: float = -18.0) -> tuple[int, np.ndarray]:
-    """Two-parameter cell-averaging CFAR on VV intensity (linear). Returns (n_targets, mask)."""
+def cfar_bright_targets(s1: np.ndarray, k: float = 6.0, guard: int = 15, background: int = 51,
+                        min_pixels: int = 3, min_db: float = -12.0, sea_bg_db: float = -13.0) -> tuple[int, np.ndarray]:
+    """Two-parameter cell-averaging CFAR on VV intensity (linear). Returns (n_targets, mask).
+
+    Only pixels whose local background is sea-dark (mean VV < `sea_bg_db`) are tested, so quays,
+    buildings and other bright land in coastal chips are not counted as vessels. A target must also be
+    absolutely bright (VV >= `min_db`) and span >= `min_pixels` connected pixels: on calm sea (~ -25 dB)
+    single-look speckle peaks otherwise pass a relative test (calibrated on real Black Sea chips, 2026-11)."""
     valid = s1_valid(s1)
     if valid.mean() < 0.2:
         return 0, np.zeros(valid.shape, dtype=bool)
@@ -52,7 +57,8 @@ def cfar_bright_targets(s1: np.ndarray, k: float = 5.0, guard: int = 15, backgro
     n = background ** 2 - guard ** 2
     mu = (box_sum(x, background) - box_sum(x, guard)) / n
     var = np.maximum((box_sum(x * x, background) - box_sum(x * x, guard)) / n - mu ** 2, 1e-12)
-    det = valid & ((x - mu) / np.sqrt(var) > k) & (np.nan_to_num(s1[0], nan=-99) > min_db)
+    sea_like = 10.0 * np.log10(np.maximum(mu, 1e-12)) < sea_bg_db
+    det = valid & sea_like & ((x - mu) / np.sqrt(var) > k) & (np.nan_to_num(s1[0], nan=-99) > min_db)
     labels, n_obj = ndimage.label(det)
     if n_obj == 0:
         return 0, det
@@ -72,11 +78,14 @@ def multilook_db(db: np.ndarray, size: int = 5) -> np.ndarray:
 
 
 def s1_change_score(before: np.ndarray, after: np.ndarray, db_threshold: float = 3.0) -> float:
-    """Share of jointly valid pixels whose 5x5-multilooked VV backscatter changed by > 3 dB (log-ratio test)."""
+    """Share of jointly valid pixels whose 5x5-multilooked VV changed by > 3 dB *relative to each chip's
+    median*. Normalising removes whole-scene shifts from wind / sea state (often > 6 dB between passes),
+    so the score reflects local change (vessels, slicks, new structures) rather than weather."""
     both = s1_valid(before) & s1_valid(after)
     if both.mean() < 0.2:
         return float("nan")
-    diff = multilook_db(after[0]) - multilook_db(before[0])
+    lb, la = multilook_db(before[0]), multilook_db(after[0])
+    diff = (la - np.nanmedian(la[both])) - (lb - np.nanmedian(lb[both]))
     return float((np.abs(diff)[both] > db_threshold).mean())
 
 

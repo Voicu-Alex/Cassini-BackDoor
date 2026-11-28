@@ -23,14 +23,15 @@ from src import geo
 from src.analyze import report, stats, visualize
 from src.config import RunConfig
 from src.imagery import sampler
-from src.ingest import acled, asam, cdse_catalog, gdelt, gfw, gpsjam, navarea
+from src.ml import forecast
+from src.ingest import acled, asam, cdse_catalog, gdelt, gfw, gfw_sar, gpsjam, navarea, s1_rfi
 from src.net import RunStatus
 from src.transform.build_panel import build_panel
 from src.transform.dedupe import dedupe
 from src.transform.normalize import normalize, write_corpus
 
 log = logging.getLogger("pipeline")
-FETCH_ORDER = ("navarea", "asam", "gpsjam", "gdelt_events", "gdelt_geo", "gdelt_doc", "gfw", "acled")
+FETCH_ORDER = ("navarea", "asam", "gpsjam", "gdelt_events", "gdelt_geo", "gdelt_doc", "gfw", "gfw_sar", "acled", "s1_rfi")
 STATUS_KEY = {"navarea": "navarea_iii", "asam": "nga_asam", "gfw": "gfw", "acled": "acled"}
 
 
@@ -48,6 +49,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--max-pos-chips", type=int, default=40)
     ap.add_argument("--neg-ratio", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--no-forecast", action="store_true", help="skip the next-week forecaster + watchlist")
     ap.add_argument("--log-level", default="INFO")
     return ap.parse_args(argv)
 
@@ -58,7 +60,8 @@ def run_fetch(cfg: RunConfig, selected: list[str], status: RunStatus) -> None:
         "navarea": lambda: navarea.fetch(cfg), "asam": lambda: asam.fetch(cfg), "gpsjam": lambda: gpsjam.fetch(cfg),
         "gdelt_events": lambda: gdelt.fetch_events(cfg, cfg.gdelt_events_mode),
         "gdelt_geo": lambda: gdelt.fetch_geo(cfg), "gdelt_doc": lambda: gdelt.fetch_doc(cfg),
-        "gfw": lambda: gfw.fetch(cfg), "acled": lambda: acled.fetch(cfg),
+        "gfw": lambda: gfw.fetch(cfg), "gfw_sar": lambda: gfw_sar.fetch(cfg), "acled": lambda: acled.fetch(cfg),
+        "s1_rfi": lambda: s1_rfi.fetch(cfg),
     }
     for name in FETCH_ORDER:
         if name not in selected:
@@ -98,6 +101,10 @@ def main(argv: list[str] | None = None) -> int:
     # ---- corpus
     hex_daily = gpsjam.build_hex_daily(cfg)
     hex_daily.to_parquet(C.PROCESSED_DIR / "gpsjam_hex_daily.parquet", index=False)
+    sar = gfw_sar.load(cfg)                     # GFW Sentinel-1 vessel detections (empty without GFW token)
+    sar.to_parquet(C.PROCESSED_DIR / "gfw_sar_detections.parquet", index=False)
+    rfi = s1_rfi.load(cfg)                      # Sentinel-1 interference per cell-day (empty without CDSE mosaics)
+    rfi.to_parquet(C.PROCESSED_DIR / "s1_rfi_cell_daily.parquet", index=False)
     records = chain(gdelt.load_doc(cfg), gdelt.load_geo(cfg), gdelt.load_events(cfg), navarea.load(cfg),
                     asam.load(cfg), gfw.load(cfg), acled.load(cfg), gpsjam.interference_records(hex_daily))
     pre, norm_stats = normalize(records, cfg)
@@ -133,9 +140,15 @@ def main(argv: list[str] | None = None) -> int:
         plan = pd.read_parquet(C.ML_DIR / "cv_chips_plan.parquet")
 
     # ---- ML panel + analytics outputs
-    panel = build_panel(corpus, hex_daily, cfg, manifest)
+    panel = build_panel(corpus, hex_daily, cfg, manifest, sar=sar, rfi=rfi)
     panel.to_parquet(C.ML_DIR / "h3_weekly_panel.parquet", index=False)
-    zones = stats.zone_stats(corpus, gnss_zones, manifest)
+    forecast_eval = watch = None
+    if not args.no_forecast:
+        try:
+            forecast_eval, watch = forecast.run(panel)
+        except Exception:  # noqa: BLE001 - the forecaster must not block the analytics outputs
+            log.exception("forecaster failed")
+    zones = stats.zone_stats(corpus, gnss_zones, manifest, sar=sar, rfi=rfi)
     trends = stats.weekly_trends(corpus, hex_daily, cfg)
     zones.to_csv(C.OUTPUTS_DIR / "zone_stats.csv", index=False)
     hotspots.to_csv(C.OUTPUTS_DIR / "h3_hotspots.csv", index=False)
@@ -143,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
     visualize.hotspot_map(cells, hotspots, C.OUTPUTS_DIR / "black_sea_hotspots.png",
                           f"{cfg.start:%Y-%m-%d} to {cfg.end:%Y-%m-%d}")
     visualize.quicklook_sheet(manifest, C.ROOT, C.OUTPUTS_DIR / "eo_quicklook_samples.png")
+    if not rfi.empty:
+        visualize.rfi_map(s1_rfi.cell_metrics(rfi), C.OUTPUTS_DIR / "s1_rfi_map.png", f"{cfg.start:%Y-%m-%d} to {cfg.end:%Y-%m-%d}")
     doc_cov = gdelt.doc_coverage(cfg)              # from the cache, so it is right even after an interrupted crawl
     status.set("gdelt_doc", coverage_pct=doc_cov,
                **({} if status.data.get("gdelt_doc", {}).get("status") else
@@ -150,7 +165,8 @@ def main(argv: list[str] | None = None) -> int:
     status.set("pipeline", status="ok", window_start=f"{cfg.start:%Y-%m-%d}", window_end=f"{cfg.end:%Y-%m-%d}",
                corpus_rows=len(corpus))
     status.save()
-    md = report.build(cfg, status.data, norm_stats, dedupe_stats, corpus, zones, hotspots, trends, panel, manifest, plan)
+    md = report.build(cfg, status.data, norm_stats, dedupe_stats, corpus, zones, hotspots, trends, panel, manifest, plan,
+                      forecast_eval=forecast_eval, watch=watch)
     (C.OUTPUTS_DIR / "summary_report.md").write_text(md, encoding="utf-8")
 
     log.info("outputs: %s", ", ".join(p.name for p in sorted(C.OUTPUTS_DIR.glob("*")) if p.is_file()))

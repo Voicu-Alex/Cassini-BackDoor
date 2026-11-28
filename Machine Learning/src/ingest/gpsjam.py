@@ -67,27 +67,41 @@ def fetch(cfg: RunConfig) -> dict:
             missing += 1
             continue
         body = resp.content
+        if not body.strip():               # GPSJam serves empty files on some suspect days: do not cache them
+            missing += 1
+            continue
         cache.write_bytes(key, body if body[:2] == b"\x1f\x8b" else gzip.compress(body))
         got += 1
     log.info("GPSJam: %d/%d days cached (%d unavailable)", got, len(wanted), missing)
     return {"status": "ok" if got else "empty", "days": got, "missing_days": missing}
 
 
-def load_observations(cfg: RunConfig) -> pd.DataFrame:
-    """Raw hex-day rows for hexes intersecting the bbox: date, h3_res4, good, bad."""
-    cache, keep, frames = RawCache(SOURCE), geo.bbox_cells(), []
+def _load(cfg: RunConfig) -> tuple[pd.DataFrame, set[str]]:
+    """Raw hex-day rows for hexes intersecting the bbox, plus the set of days with a readable file.
+    Empty / unparseable files (GPSJam publishes some on suspect days) count as missing days."""
+    cache, keep, frames, days = RawCache(SOURCE), geo.bbox_cells(), [], set()
     for d in cfg.days_in_window():
         key = f"{d:%Y-%m-%d}-h3_4.csv.gz"
         if not cache.has(key):
             continue
-        df = pd.read_csv(io.BytesIO(gzip.decompress(cache.read_bytes(key))), dtype={"hex": str})
+        try:
+            df = pd.read_csv(io.BytesIO(gzip.decompress(cache.read_bytes(key))), dtype={"hex": str})
+        except (pd.errors.EmptyDataError, pd.errors.ParserError, OSError, EOFError):
+            log.warning("GPSJam %s: empty or unreadable cached file, treated as a missing day", d.date())
+            continue
+        days.add(f"{d:%Y-%m-%d}")
         df = df[df["hex"].isin(keep)]
         frames.append(pd.DataFrame({"date": f"{d:%Y-%m-%d}", "h3_res4": df["hex"],
                                     "good": df["count_good_aircraft"].astype(int),
                                     "bad": df["count_bad_aircraft"].astype(int)}))
     if not frames:
-        return pd.DataFrame(columns=["date", "h3_res4", "good", "bad"])
-    return pd.concat(frames, ignore_index=True)
+        return pd.DataFrame(columns=["date", "h3_res4", "good", "bad"]), days
+    return pd.concat(frames, ignore_index=True), days
+
+
+def load_observations(cfg: RunConfig) -> pd.DataFrame:
+    """Raw hex-day rows for hexes intersecting the bbox: date, h3_res4, good, bad."""
+    return _load(cfg)[0]
 
 
 def build_hex_daily(cfg: RunConfig) -> pd.DataFrame:
@@ -96,9 +110,9 @@ def build_hex_daily(cfg: RunConfig) -> pd.DataFrame:
     manifest = _manifest(cache)
     suspect = set(manifest.loc[manifest["suspect"], "date"])
     days = [f"{d:%Y-%m-%d}" for d in cfg.days_in_window()]
-    have = {d for d in days if cache.has(f"{d}-h3_4.csv.gz")}
+    obs, have = _load(cfg)
     grid = pd.MultiIndex.from_product([geo.h3_universe(), days], names=["h3_res4", "date"]).to_frame(index=False)
-    grid = grid.merge(load_observations(cfg), on=["h3_res4", "date"], how="left")
+    grid = grid.merge(obs, on=["h3_res4", "date"], how="left")
     total = grid["good"].fillna(0) + grid["bad"].fillna(0)
     grid["status"] = np.select(
         [~grid["date"].isin(have), grid["date"].isin(suspect), grid["good"].isna(), total < C.GPSJAM_MIN_AIRCRAFT],

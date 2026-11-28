@@ -23,11 +23,14 @@ from src.config import RunConfig
 from src.schema import THREAT_CATEGORIES
 
 CAT_COLS = [f"n_{c}" for c in THREAT_CATEGORIES]
+# Context layers, not incidents: GPSJam hex-days (GNSS metrics) and GFW offshore loitering (behaviour).
+NON_INCIDENT_SOURCES = frozenset({"gpsjam", "gfw_loitering"})
+GFW_SOURCES = ("gfw_gap", "gfw_encounter", "gfw_loitering")
 
 
 def incidents_only(corpus: pd.DataFrame) -> pd.DataFrame:
-    """Unique incidents used for counting: every source except GPSJam daily cells, mapped only."""
-    return corpus[(corpus["source"] != "gpsjam") & corpus["named_zone"].notna()].copy()
+    """Unique incidents used for counting: mapped records of every source except the context layers."""
+    return corpus[~corpus["source"].isin(NON_INCIDENT_SOURCES) & corpus["named_zone"].notna()].copy()
 
 
 def incident_weight(df: pd.DataFrame) -> pd.Series:
@@ -108,7 +111,8 @@ def _dominant(row: pd.Series) -> tuple[str, float]:
     return pick[2:], round(100 * counts[pick] / total, 1)
 
 
-def zone_stats(corpus: pd.DataFrame, gnss_zones: pd.DataFrame, cv_manifest: pd.DataFrame | None = None) -> pd.DataFrame:
+def zone_stats(corpus: pd.DataFrame, gnss_zones: pd.DataFrame, cv_manifest: pd.DataFrame | None = None,
+               sar: pd.DataFrame | None = None, rfi: pd.DataFrame | None = None) -> pd.DataFrame:
     inc = incidents_only(corpus)
     inc["w"] = incident_weight(inc)
     z = pd.DataFrame(index=pd.Index(geo.ZONE_IDS, name="named_zone"))
@@ -127,6 +131,21 @@ def zone_stats(corpus: pd.DataFrame, gnss_zones: pd.DataFrame, cv_manifest: pd.D
     z["weighted_incidents"] = z["weighted_incidents"].round(2)
     z["incidents_per_10k_km2"] = (z["weighted_incidents"] / (z["area_km2_in_mask"] / 1e4)).round(3)
     z = z.join(gnss_zones.set_index("named_zone"))
+    if sar is not None and not sar.empty:          # GFW Sentinel-1 detections: radar-seen vessels, with / without AIS
+        g = sar.groupby(["named_zone", "matched"])["detections"].sum().unstack(fill_value=0)
+        z["sar_vessel_detections"] = g.sum(axis=1)
+        z["sar_dark_detections"] = g[False] if False in g else 0
+        z[["sar_vessel_detections", "sar_dark_detections"]] = z[["sar_vessel_detections", "sar_dark_detections"]].fillna(0).astype(int)
+        z["sar_dark_pct"] = (100 * z["sar_dark_detections"] / z["sar_vessel_detections"].replace(0, np.nan)).round(1)
+    if rfi is not None and not rfi.empty:          # Sentinel-1 radio interference (electronic-warfare indicator)
+        g = rfi.groupby("named_zone")
+        z["rfi_observed_cell_days"] = g.size()
+        z["rfi_cell_days"] = g["rfi"].sum()
+        z[["rfi_observed_cell_days", "rfi_cell_days"]] = z[["rfi_observed_cell_days", "rfi_cell_days"]].fillna(0).astype(int)
+        z["rfi_pct"] = (100 * z["rfi_cell_days"] / z["rfi_observed_cell_days"].replace(0, np.nan)).round(2)
+    for src in GFW_SOURCES:                          # GFW behaviour counts (0 when the token is not set)
+        z[f"{src}_events"] = corpus[corpus["source"] == src].groupby("named_zone").size()
+        z[f"{src}_events"] = z[f"{src}_events"].fillna(0).astype(int)
     if cv_manifest is not None and not cv_manifest.empty and "eo_change_score" in cv_manifest:
         z["mean_eo_change_score"] = cv_manifest[cv_manifest["label"] == 1].groupby("named_zone")["eo_change_score"].mean().round(4)
     else:

@@ -304,6 +304,24 @@ def extract(specs: list[Spec], sh: SentinelHub) -> pd.DataFrame:
     return df
 
 
+def rescore(manifest: pd.DataFrame) -> pd.DataFrame:
+    """Recompute CFAR / change scores and quick-looks from the saved .npy chips (no API calls)."""
+    m = manifest.copy()
+    for i, r in m[m["status"] == "ok"].iterrows():
+        b1, a1 = np.load(C.ROOT / r["s1_before_npy"]), np.load(C.ROOT / r["s1_after_npy"])
+        b2 = np.load(C.ROOT / r["s2_before_npy"]) if isinstance(r["s2_before_npy"], str) else None
+        a2 = np.load(C.ROOT / r["s2_after_npy"]) if isinstance(r["s2_after_npy"], str) else None
+        (n_b, m_b), (n_a, m_a) = cd.cfar_bright_targets(b1), cd.cfar_bright_targets(a1)
+        s1c = cd.s1_change_score(b1, a1)
+        s2c = cd.s2_change_score(b2, a2) if b2 is not None and a2 is not None else np.nan
+        scores = [x for x in (s1c, s2c) if not math.isnan(x)]
+        cd.quicklook(C.ROOT / r["quicklook_png"], f"{r['sample_id']} | label={r['label']} {r['negative_type']} | "
+                     f"{r['named_zone']} | {r['threat_category'] or '-'}", b1, a1, (m_b, m_a), b2, a2)
+        m.loc[i, ["sar_bright_targets_before", "sar_bright_targets_after", "s1_change_score", "s2_change_score",
+                  "eo_change_score"]] = [n_b, n_a, s1c, s2c, float(np.mean(scores)) if scores else np.nan]
+    return m
+
+
 def plan_frame(specs: list[Spec]) -> pd.DataFrame:
     df = pd.DataFrame([asdict(s) for s in specs])
     for col in ("t_event", "before_lo", "before_hi", "after_lo", "after_hi", "after_target"):

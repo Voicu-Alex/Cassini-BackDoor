@@ -162,8 +162,17 @@ def h3_universe() -> tuple[str, ...]:
 
 @lru_cache(maxsize=None)
 def cell_zone(cell: str) -> str:
+    """Zone of an H3 cell by centroid. A *land* centroid that falls outside every named polygon (edge
+    cells of the coastal strip, e.g. inland of Galati) takes the nearest named zone within ~0.5 deg
+    instead of the `central_offshore` sea fallback."""
     lat, lon = cell_center(cell)
-    return zone_of_point(lat, lon, require_mask=False) or "central_offshore"
+    zone = zone_of_point(lat, lon, require_mask=False) or "central_offshore"
+    if zone == "central_offshore" and not shapely.intersects_xy(SEA, lon, lat):
+        pt = Point(lon, lat)
+        name, dist = min(((z, poly.distance(pt)) for z, poly in NAMED_ZONES.items()), key=lambda t: t[1])
+        if dist <= 0.5:
+            return name
+    return zone
 
 
 def neighbors(cell: str, k: int = 1) -> set[str]:

@@ -77,13 +77,13 @@ def utm_epsg(lat: float, lon: float) -> int:
     return (32600 if lat >= 0 else 32700) + int((lon + 180) // 6) + 1
 
 
-def chip_geometry(lat: float, lon: float) -> tuple[int, list[float], list[float]]:
+def chip_geometry(lat: float, lon: float, size_px: int = C.CHIP_SIZE_PX) -> tuple[int, list[float], list[float]]:
     """(epsg, utm_bbox[minx,miny,maxx,maxy], wgs84_bbox[minlon,minlat,maxlon,maxlat]) for one chip."""
     epsg = utm_epsg(lat, lon)
     fwd = Transformer.from_crs(4326, epsg, always_xy=True)
     inv = Transformer.from_crs(epsg, 4326, always_xy=True)
     x, y = fwd.transform(lon, lat)
-    res, half = C.CHIP_RES_M, C.CHIP_SIZE_PX * C.CHIP_RES_M / 2
+    res, half = C.CHIP_RES_M, size_px * C.CHIP_RES_M / 2
     x, y = round(x / res) * res, round(y / res) * res
     bbox = [x - half, y - half, x + half, y + half]
     lons, lats = inv.transform([bbox[0], bbox[2], bbox[0], bbox[2]], [bbox[1], bbox[1], bbox[3], bbox[3]])
@@ -118,7 +118,7 @@ class SentinelHub:
             return self.cache.read_json(key)
         feats: list[dict] = []
         while True:
-            resp = self._post(C.SH_CATALOG_URL, body, "application/json")
+            resp = self._post(C.SH_CATALOG_URL, body, "application/geo+json")   # STAC search: 406 on application/json
             if resp.status_code != 200:
                 log.warning("SH catalog %s: HTTP %s %s", sensor, resp.status_code, resp.text[:200])
                 return []
@@ -132,9 +132,53 @@ class SentinelHub:
         self.cache.write_json(key, feats)
         return feats
 
-    def process(self, sensor: str, lat: float, lon: float, day: datetime) -> np.ndarray | None:
+    def land_mask(self, lat: float, lon: float, size_px: int, ref: datetime, lookback_days: int = 120,
+                  max_scenes: int = 3) -> np.ndarray:
+        """Boolean land mask (True = land) at 10 m from Sentinel-2 L2A SCL (20 m): water = class 6,
+        land = vegetation / bare-built-up / dark area / unclassified / snow. Cloudy pixels of the least-cloudy
+        scene are filled from up to `max_scenes` other scenes; still-unknown pixels count as water."""
+        epsg, bbox, wbox = chip_geometry(lat, lon, size_px)
+        scenes = sorted(self.search("s2", wbox, ref - timedelta(days=lookback_days), ref, max_cloud=30.0),
+                        key=lambda f: f["cloud"] if f["cloud"] is not None else 100)
+        land = np.zeros((size_px, size_px), bool)
+        known = np.zeros((size_px, size_px), bool)
+        script = ("//VERSION=3\nfunction setup(){return {input:['SCL','dataMask'], output:{bands:1, sampleType:'UINT8'}};}"
+                  "\nfunction evaluatePixel(s){return [s.dataMask === 1 ? s.SCL : 0];}")
+        seen: set[str] = set()
+        for f in scenes:
+            day = f["datetime"][:10]
+            if day in seen:
+                continue
+            seen.add(day)
+            t0 = datetime.fromisoformat(day).replace(tzinfo=timezone.utc)
+            body = {"input": {"bounds": {"bbox": bbox, "properties": {"crs": f"http://www.opengis.net/def/crs/EPSG/0/{epsg}"}},
+                              "data": [{"type": COLLECTION["s2"], "dataFilter": {"timeRange": {"from": _iso(t0),
+                                        "to": _iso(t0 + timedelta(days=1))}, "mosaickingOrder": "leastCC"}}]},
+                    "output": {"width": size_px, "height": size_px,
+                               "responses": [{"identifier": "default", "format": {"type": "image/tiff"}}]},
+                    "evalscript": script}
+            key = f"landmask/{sha256_id(json.dumps(body, sort_keys=True))[:32]}.tif"
+            if self.cache.has(key):
+                blob = self.cache.read_bytes(key)
+            else:
+                resp = self._post(C.SH_PROCESS_URL, body, "image/tiff")
+                self.process_calls += 1
+                if resp.status_code != 200:
+                    continue
+                blob = resp.content
+                self.cache.write_bytes(key, blob)
+            scl = np.asarray(tifffile.imread(io.BytesIO(blob))).astype(int)
+            fill = ~known & np.isin(scl, (2, 4, 5, 6, 7, 11))
+            land[fill] = np.isin(scl[fill], (2, 4, 5, 7, 11))
+            known |= fill
+            if known.mean() > 0.98 or len(seen) >= max_scenes:
+                break
+        return land
+
+    def process(self, sensor: str, lat: float, lon: float, day: datetime,
+                size_px: int = C.CHIP_SIZE_PX) -> np.ndarray | None:
         """One acquisition day -> float32 array (bands, 256, 256) incl. the trailing mask band."""
-        epsg, bbox, _ = chip_geometry(lat, lon)
+        epsg, bbox, _ = chip_geometry(lat, lon, size_px)
         t0 = day.replace(hour=0, minute=0, second=0, microsecond=0)
         data_filter: dict = {"timeRange": {"from": _iso(t0), "to": _iso(t0 + timedelta(days=1))}}
         if sensor == "s1":
@@ -148,7 +192,7 @@ class SentinelHub:
             script, n_bands = EVALSCRIPT_S2, 8
         body = {"input": {"bounds": {"bbox": bbox, "properties": {"crs": f"http://www.opengis.net/def/crs/EPSG/0/{epsg}"}},
                           "data": [source]},
-                "output": {"width": C.CHIP_SIZE_PX, "height": C.CHIP_SIZE_PX,
+                "output": {"width": size_px, "height": size_px,
                            "responses": [{"identifier": "default", "format": {"type": "image/tiff"}}]},
                 "evalscript": script}
         key = f"process/{sensor}/{sha256_id(json.dumps(body, sort_keys=True))[:32]}.tif"
@@ -166,4 +210,4 @@ class SentinelHub:
         arr = np.asarray(tifffile.imread(io.BytesIO(blob)), dtype=np.float32)
         if arr.ndim == 3 and arr.shape[-1] == n_bands:
             arr = np.moveaxis(arr, -1, 0)
-        return arr if arr.shape == (n_bands, C.CHIP_SIZE_PX, C.CHIP_SIZE_PX) else None
+        return arr if arr.shape == (n_bands, size_px, size_px) else None

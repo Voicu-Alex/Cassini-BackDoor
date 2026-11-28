@@ -9,7 +9,7 @@ import pandas as pd
 
 from src import config as C
 from src import geo
-from src.analyze.stats import incidents_only
+from src.analyze.stats import NON_INCIDENT_SOURCES, incidents_only
 from src.config import RunConfig
 from src.schema import GDELT_FAMILY
 
@@ -50,9 +50,10 @@ def _source_table(status: dict, norm: dict, dd: dict, corpus: pd.DataFrame) -> p
 
 def build(cfg: RunConfig, status: dict, norm_stats: dict, dedupe_stats: dict, corpus: pd.DataFrame,
           zones: pd.DataFrame, hotspots: pd.DataFrame, trends: pd.DataFrame, panel: pd.DataFrame,
-          manifest: pd.DataFrame | None, plan: pd.DataFrame | None) -> str:
+          manifest: pd.DataFrame | None, plan: pd.DataFrame | None, *, forecast_eval: pd.DataFrame | None = None,
+          watch: pd.DataFrame | None = None) -> str:
     inc = incidents_only(corpus)
-    all_inc = corpus[corpus["source"] != "gpsjam"]
+    all_inc = corpus[~corpus["source"].isin(NON_INCIDENT_SOURCES)]
     unmapped = all_inc[all_inc["named_zone"].isna()]
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     out: list[str] = [
@@ -88,6 +89,29 @@ def build(cfg: RunConfig, status: dict, norm_stats: dict, dedupe_stats: dict, co
         out.append(f"- `{r.named_zone}` ({geo.ZONE_LABELS[r.named_zone]}): " + (
             f"`{r.dominant_threat}` - {r.dominant_threat_pct:.0f}% of {r.unique_incidents} incidents"
             if r.unique_incidents else "no mapped incidents"))
+    if "gfw_loitering_events" in zones and zones[["gfw_gap_events", "gfw_encounter_events", "gfw_loitering_events"]].to_numpy().sum():
+        out += ["", "### Vessel behaviour (Global Fishing Watch, AIS-based)", "",
+                "Intentional AIS gaps count as `dark_vessel_ais` incidents; non-fishing encounters as low-confidence "
+                "`smuggling_illicit` (possible transshipment); cargo/carrier/bunker/tanker/support loitering >= 20 km "
+                "offshore is context only (not an incident).", "",
+                _table(zones, ["named_zone", "gfw_gap_events", "gfw_encounter_events", "gfw_loitering_events"],
+                       ["zone", "intentional AIS gaps", "non-fishing encounters", "offshore loitering"])]
+    if "sar_vessel_detections" in zones and zones["sar_vessel_detections"].sum():
+        sz = zones.sort_values("sar_dark_pct", ascending=False)
+        tot, dark = int(zones["sar_vessel_detections"].sum()), int(zones["sar_dark_detections"].sum())
+        out += ["", "### Radar-detected vessels without AIS (GFW Sentinel-1 detections)", "",
+                f"{tot:,} vessel detections by Sentinel-1 SAR in the window, **{dark:,} ({100 * dark / tot:.0f}%) not "
+                "matched to any AIS transmission** - dark vessels or small craft without a transponder. Radar sees "
+                "through clouds, so this layer is weather-independent.", "",
+                _table(sz, ["named_zone", "sar_vessel_detections", "sar_dark_detections", "sar_dark_pct"],
+                       ["zone", "SAR detections", "without AIS", "% without AIS"])]
+    if "rfi_pct" in zones and zones["rfi_observed_cell_days"].sum():
+        rz = zones.sort_values("rfi_pct", ascending=False)
+        out += ["", "### Sentinel-1 radio interference (electronic-warfare indicator)", "",
+                "Share of observed cell-days where >= 5 % of offshore sea pixels exceed VH -15 dB in the daily Sentinel-1 "
+                "mosaic (normal open water: -30 to -36 dB). Emitters (military radars, jammers) blind the radar there.", "",
+                _table(rz, ["named_zone", "rfi_observed_cell_days", "rfi_cell_days", "rfi_pct"],
+                       ["zone", "observed cell-days", "cell-days with RFI", "% with RFI"])]
     out += ["", "## Top H3 hotspots (res 4)", "",
             _table(hotspots.head(10), ["rank", "h3_res4", "named_zone", "nearest_landmark", "landmark_dist_km",
                                        "hotspot_score", "unique_incidents", "dominant_threat", "chronic_score",
@@ -123,8 +147,9 @@ def build(cfg: RunConfig, status: dict, norm_stats: dict, dedupe_stats: dict, co
             "re-running resumes from cache. Weekly news counts are only comparable across fully covered weeks.")
     gd = corpus[corpus["source"].isin(GDELT_FAMILY)]
     out += ["",
-            f"- Corpus: **{len(corpus):,}** records ({len(all_inc):,} incidents excl. GPSJam hex-days; "
-            f"{int((corpus['source'] == 'gpsjam').sum()):,} jammed GPSJam hex-days).",
+            f"- Corpus: **{len(corpus):,}** records ({len(all_inc):,} incidents; context layers: "
+            f"{int((corpus['source'] == 'gpsjam').sum()):,} jammed GPSJam hex-days, "
+            f"{int((corpus['source'] == 'gfw_loitering').sum()):,} GFW offshore-loitering events).",
             f"- Unmapped (no resolvable location): **{len(unmapped):,}** "
             f"({100 * len(unmapped) / max(len(all_inc), 1):.1f}% of incidents); "
             f"{int(unmapped['raw_metadata'].map(lambda m: m.get('unmapped_reason') == 'generic_black_sea').sum()):,} "
@@ -185,6 +210,23 @@ def build(cfg: RunConfig, status: dict, norm_stats: dict, dedupe_stats: dict, co
                    "Add CDSE_CLIENT_ID/CDSE_CLIENT_SECRET to `.env` and re-run with `--with-imagery`.")
     else:
         out.append("Not generated (run with `--with-imagery`).")
+    if forecast_eval is not None and not forecast_eval.empty:
+        test = forecast_eval[forecast_eval["split"] == "test"]
+        out += ["", "### Next-week forecaster - does it beat simple rules? (`data/outputs/forecast_eval.csv`)", "",
+                "Test weeks only (chronologically last). precision@20 = share of the 20 flagged cells that had the event "
+                "the following week; recall@20 = share of that week's events caught.", "",
+                _table(test, ["target", "method", "precision_at_20", "recall_at_20", "pr_auc", "base_rate", "positives",
+                              "weeks"],
+                       ["target", "method", "precision@20", "recall@20", "PR-AUC", "base rate", "positives", "weeks"])]
+    if watch is not None and not watch.empty:
+        out += ["", f"### Watchlist for the week of {watch['forecast_week_utc'].iloc[0]} "
+                    f"(features from week {watch['features_week_utc'].iloc[0]}, "
+                    f"{int(watch['week_days_in_window'].iloc[0])} days observed)", ""]
+        for name, g in watch.groupby("target", sort=False):
+            out += [f"**{name}** (top 10 of 20, `data/outputs/next_week_watchlist.csv`)", "",
+                    _table(g.head(10), ["rank", "h3_res4", "named_zone", "nearest_landmark", "probability",
+                                        "persistence_rank"],
+                           ["#", "cell", "zone", "landmark", "probability", "rank by last week"]), ""]
     out += ["", "Recommended CV baselines: Siamese ResNet-18/ConvNeXt-T (shared weights, |f(before) - f(after)| head) "
             "on 3-channel SAR; DINOv2-S frozen features + logistic head for few-shot; CFAR counts and change "
             "scores as a non-learned baseline. 256 px at 10 m resolves medium/large vessels (>~20-30 m) only.",

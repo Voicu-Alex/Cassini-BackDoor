@@ -21,11 +21,13 @@ CATEGORY_FEATURES = {"uav_usv_drone": "drone_incidents_t0", "vessel_attack": "ve
                      "terrorism_sabotage": "sabotage_t0", "dark_vessel_ais": "dark_vessel_t0"}
 SOURCE_FEATURES = {"gfw_gap": "gfw_gaps_t0", "gfw_loitering": "gfw_loitering_t0",
                    "gfw_encounter": "gfw_encounters_t0", "navarea_iii": "navarea_warnings_t0"}
+SAR_FEATURES = ["sar_vessels_t0", "sar_dark_t0", "sar_dark_lag1", "neighbor_sar_dark_t0"]
+RFI_FEATURES = ["rfi_frac_t0", "rfi_days_t0", "rfi_frac_lag1", "neighbor_rfi_frac_t0"]
 PANEL_FEATURES = [
     "centroid_lat", "centroid_lon", "is_coastal", "dist_to_coast_km", "dist_to_nearest_port_km", "zone_code",
     "week_of_window", "week_days_in_window", "incidents_t0", "incidents_lag1", "incidents_lag2", "incidents_lag4",
     "incidents_roll4w", "neighbor_incidents_lag1", "media_mentions_t0", *CATEGORY_FEATURES.values(),
-    *SOURCE_FEATURES.values(), "jamming_ratio_t0", "jamming_observed_days_t0", "jamming_days_t0",
+    *SOURCE_FEATURES.values(), *SAR_FEATURES, *RFI_FEATURES, "jamming_ratio_t0", "jamming_observed_days_t0", "jamming_days_t0",
     "jamming_ratio_lag1", "jamming_delta_lag1", "jamming_roll4w_mean", "neighbor_jamming_ratio_t0",
     "mean_eo_change_score",
 ]
@@ -68,7 +70,8 @@ def _neighbor_sum(p: pd.DataFrame, col: str, cells: list[str], how: str = "sum")
 
 
 def build_panel(corpus: pd.DataFrame, hex_daily: pd.DataFrame, cfg: RunConfig,
-                cv_manifest: pd.DataFrame | None = None) -> pd.DataFrame:
+                cv_manifest: pd.DataFrame | None = None, sar: pd.DataFrame | None = None,
+                rfi: pd.DataFrame | None = None) -> pd.DataFrame:
     cells, weeks = list(geo.h3_universe()), window_weeks(cfg)
     p = pd.DataFrame(index=pd.MultiIndex.from_product([cells, weeks], names=["h3_res4", "week_start_utc"]))
 
@@ -90,6 +93,19 @@ def build_panel(corpus: pd.DataFrame, hex_daily: pd.DataFrame, cfg: RunConfig,
     p["jamming_observed_days_t0"] = go.size()
     p["jamming_days_t0"] = go["jammed"].sum()
 
+    if sar is not None and not sar.empty:          # GFW Sentinel-1 vessel detections per cell-week
+        sw = sar.assign(week_start_utc=week_start(sar["date"]))
+        p["sar_vessels_t0"] = sw.groupby(["h3_res4", "week_start_utc"])["detections"].sum()
+        p["sar_dark_t0"] = sw[~sw["matched"]].groupby(["h3_res4", "week_start_utc"])["detections"].sum()
+    else:
+        p["sar_vessels_t0"] = p["sar_dark_t0"] = np.nan
+    if rfi is not None and not rfi.empty:          # Sentinel-1 interference: weekly mean share + days affected
+        rw = rfi.assign(week_start_utc=week_start(pd.to_datetime(rfi["date"], utc=True)))
+        gr = rw.groupby(["h3_res4", "week_start_utc"])
+        p["rfi_frac_t0"] = gr["rfi_frac"].mean()
+        p["rfi_days_t0"] = gr["rfi"].sum()
+    else:
+        p["rfi_frac_t0"] = p["rfi_days_t0"] = np.nan
     p["mean_eo_change_score"] = np.nan
     if cv_manifest is not None and not cv_manifest.empty and cv_manifest["eo_change_score"].notna().any():
         cv = cv_manifest.dropna(subset=["eo_change_score", "t_after_utc"]).copy()
@@ -97,6 +113,7 @@ def build_panel(corpus: pd.DataFrame, hex_daily: pd.DataFrame, cfg: RunConfig,
         p["mean_eo_change_score"] = cv.groupby(["h3_res4", "week_start_utc"])["eo_change_score"].mean()
 
     counts = ["incidents_t0", "media_mentions_t0", *CATEGORY_FEATURES.values(), *SOURCE_FEATURES.values(),
+              *([] if sar is None or sar.empty else ["sar_vessels_t0", "sar_dark_t0"]),
               "jamming_observed_days_t0", "jamming_days_t0"]
     p[counts] = p[counts].fillna(0).astype(int)
     p = p.reset_index().sort_values(["h3_res4", "week_start_utc"]).reset_index(drop=True)
@@ -106,12 +123,16 @@ def build_panel(corpus: pd.DataFrame, hex_daily: pd.DataFrame, cfg: RunConfig,
         p[f"incidents_lag{lag}"] = grp["incidents_t0"].shift(lag)
     p["incidents_roll4w"] = grp["incidents_t0"].transform(lambda s: s.rolling(4, min_periods=1).sum())  # t-3..t
     p["jamming_ratio_lag1"] = grp["jamming_ratio_t0"].shift(1)
+    p["sar_dark_lag1"] = grp["sar_dark_t0"].shift(1)
+    p["rfi_frac_lag1"] = grp["rfi_frac_t0"].shift(1)
     p["jamming_delta_lag1"] = p["jamming_ratio_t0"] - p["jamming_ratio_lag1"]
     p["jamming_roll4w_mean"] = grp["jamming_ratio_t0"].transform(lambda s: s.rolling(4, min_periods=1).mean())
     key = ["h3_res4", "week_start_utc"]
     p = p.set_index(key)
     p["neighbor_incidents_lag1"] = _neighbor_sum(p.reset_index(), "incidents_lag1", cells)
     p["neighbor_jamming_ratio_t0"] = _neighbor_sum(p.reset_index(), "jamming_ratio_t0", cells, how="mean")
+    p["neighbor_sar_dark_t0"] = _neighbor_sum(p.reset_index(), "sar_dark_t0", cells)
+    p["neighbor_rfi_frac_t0"] = _neighbor_sum(p.reset_index(), "rfi_frac_t0", cells, how="mean")
     p = p.reset_index()
 
     start, end = pd.Timestamp(cfg.start), pd.Timestamp(cfg.end)

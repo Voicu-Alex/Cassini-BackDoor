@@ -115,3 +115,22 @@ def quicklook_sheet(manifest: pd.DataFrame | None, root: Path, path: Path, n: in
     fig.savefig(path, dpi=100, facecolor=SURFACE)
     plt.close(fig)
     return path
+
+
+VIOLET = LinearSegmentedColormap.from_list("violet_seq", ["#ece8fc", "#b9acf4", "#7d63e6", "#5338c9", "#2e1a7a"])
+
+
+def rfi_map(cells: pd.DataFrame, path: Path, window_label: str, min_days: int = 20) -> Path:
+    """H3 cells coloured by the share of observed days with Sentinel-1 radio interference (RFI)."""
+    plt.rcParams["font.family"] = ["Helvetica", "Arial", "DejaVu Sans"]
+    fig, ax = plt.subplots(figsize=(11, 6.2), facecolor=SURFACE, layout="constrained")
+    _draw_base(ax)
+    shown = cells.assign(rate_plot=cells["rfi_rate"].where(cells["rfi_observed_days"] >= min_days))
+    _hexes(ax, shown, "rate_plot", VIOLET, "share of observed days with Sentinel-1 interference", fig, True)
+    ax.set_title(f"Where Sentinel-1 radar is blinded by radio interference (electronic warfare) - {window_label}\n"
+                 f"daily VH mosaics at ~1 km; cell-day affected when >= 5 % of sea pixels (Sentinel-2 water mask) exceed -15 dB; "
+                 f"hatched = fewer than {min_days} observed days", fontsize=10, color=INK, loc="left")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(path, dpi=130, facecolor=SURFACE)
+    plt.close(fig)
+    return path
