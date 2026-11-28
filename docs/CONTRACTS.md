@@ -14,7 +14,7 @@ Each contract is **built** (a producer exists in the repo) or **planned** (writt
 | C1 Space layer (`Machine Learning/`) | Flavius | C1 files | Copernicus, Global Fishing Watch, GPSJam, GDELT, NAVAREA III | built |
 | A Site map and tiers | Omar | `sites.geojson`, `spillover.geojson` (proposed), `nodes_plan.geojson` | C1 files, `incidents_corpus.jsonl`, OSM, GHSL | `sites.geojson` built (first pass); `nodes_plan.geojson` planned |
 | B Edge node and Kinéis uplink | Ciobo | 23-byte frame | `nodes_plan.geojson`, Galileo PPS, EGNOS, OSNMA | planned |
-| C2/C3 Acoustic ML | Flavius | `detection` | 23-byte frame, velocity feedback | planned |
+| C2/C3 Acoustic ML (`module_c/`) | Flavius | `detection` | 23-byte frame, velocity feedback | built (v0: trained on synthetic and public recordings, `module_c/README.md`) |
 | D Tracker | Voicu | `track`, velocity feedback | `detection`, `sites.geojson`, `sar_vessel_scan.csv` | planned |
 | E Fusion, alerts, dashboard | not assigned (plan §22.4; the plan suggests Omar for the map UI and Voicu for the server) | alerts, dashboard, damage report | `track`, `sites.geojson`, C1 files | planned |
 
@@ -49,17 +49,27 @@ Only C1 reads any. All are optional and come from `Machine Learning/.env` (templ
 | `GDELT_SOURCE_LANG`, `GDELT_DOC_REQUEST_BUDGET`, `SEALAGOM_COASTAL_IDS`, `SH_CATALOG_URL` | C1 | Optional tuning. Defaults in `Machine Learning/src/config.py` |
 
 ## Entry points
-Run from `Machine Learning/` (C1). Modules B, D and E have none yet. Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites everything in `module_a/out/`.
+Run from `Machine Learning/` (C1). Module C2/C3 runs from the repo root (table below the C1 one). Modules B, D and E have none yet. Module A: `python module_a/build.py` from the repo root (setup in `module_a/README.md`). It fetches OSM and the GHSL tile into `module_a/raw/` on the first run, reads the C1 files, and rewrites everything in `module_a/out/`.
 | Command | Does |
 |---|---|
 | `python run_pipeline.py --days 365` | Fetches the sources and builds the incident corpus, the zone and cell rankings, the weekly panel, the forecast and the report |
 | `python run_pipeline.py --days 365 --end-date 2026-11-27 --skip-fetch` | Rebuilds every output from `data/raw` with no network calls |
-| `python -m src.cv.detect --top-hotspots 10 --days 14` | Scans recent Sentinel-1 passes and writes `sar_vessel_scan.csv` and `sar_scan_tiles.csv`. `--detector auto\|yolo\|cfar` |
+| `python -m src.cv.detect --top-hotspots 10 --days 14` | Scans recent Sentinel-1 passes and writes `sar_vessel_scan.csv` and `sar_scan_tiles.csv`. `--detector auto\|yolo\|cfar`, `--conf` (default 0.35) |
+| `python -m src.cv.evaluate --model models/blacksea_vessel_yolo11s.onnx` | Box and chip metrics of one or more ONNX detectors on the same test chips |
 | `python -m src.ingest.s1_rfi --days 365` | Builds the daily Sentinel-1 interference mosaics |
 | `python -m src.cv.build_dataset --positives 600 --negatives 400` | Builds the YOLO training set |
-| `python docs/make_figures.py --gallery` | Rebuilds the figures in `Machine Learning/docs/img/` |
+| `python docs/make_figures.py --gallery --cv` | Rebuilds the figures in `Machine Learning/docs/img/` (`--cv`: training labels and the Kaggle plots in `runs_plots/`) |
 
 Other `run_pipeline.py` flags: `--sources`, `--gdelt-events off|backfill|full`, `--no-catalog`, `--with-imagery`, `--max-pos-chips`, `--neg-ratio`, `--seed`, `--no-forecast`, `--log-level`.
+
+Module C2/C3, from the repo root (setup in `module_c/README.md`):
+| Command | Does |
+|---|---|
+| `python -I module_c/service.py --replay <frames.jsonl> [--out <detections.jsonl>] [--feedback <tracks.jsonl>]` | Frames in (hop 3), one `detection` JSON per line out (hop 4) |
+| `cat <serial port> \| python -I module_c/service.py --stdin` | The same from `AT+TX=<46 hex>` lines (USB serial fallback) |
+| `python -I module_c/demo.py` | Replays a Gerbera-class decoy and a Shahed-class pass over node AC-03 (`module_c/demo/`, `module_c/out/`) |
+| `python -I module_c/build.py` | Trains and evaluates heads 1 and 2 from the recordings in `module_c/raw/` (download steps in `module_c/README.md`); writes `module_c/models/` and `module_c/out/eval/` |
+| `python -I module_c/selftest.py` | Codec, physics, node DSP, time rule, TDOA and service checks |
 
 The plan names two Module B deliverables that are not in the repo yet: the firmware `Cassini_Drone_Node.ino` and an updated `ABCL Converter.json` (§10.8).
 
@@ -72,6 +82,7 @@ TimeSource     = gnss_pps | ntp | free_running
 OsnmaStatus    = authenticated | not_available | failed
 GnssHealth     = ok | degraded | suspected_jamming | suspected_spoofing
 FrameMode      = Snapshot | Pass-By S-Curve | Swarm Batch      # 2 bits; only 01 = Pass-By S-Curve is stated
+LoadCategory   = heavy_warhead_40_50kg | none_decoy | light_payload_0_3_3kg | none | unknown   # detection.extra (decision 0034)
 AlertLevel     = Watch | Warning | Alert
 Tier           = 1 | 2 | 3
 NamedZone      = danube_delta_border | constanta_ro_eez | bulgaria_coast_eez | odesa_snake_island
@@ -130,7 +141,7 @@ In the committed file the `incident` and `drone` rows come from the `history` ru
 | `cdse_s1_scenes`, `cdse_s2_scenes_cc20` | int | Sentinel-1 scenes; Sentinel-2 scenes under 20 % cloud |
 | `last_incident_utc` | timestamp | |
 
-`sar_vessel_scan.csv`: one row per vessel detection per Sentinel-1 pass, 67 rows over 5 scanned areas. Read by D (offshore launch priors) and E.
+`sar_vessel_scan.csv`: one row per vessel detection per Sentinel-1 pass, 97 rows over the 5 scanned areas that had detections (6 were scanned). A ship seen on several passes has several rows: count objects with `object_id`, not rows (decision 0029). Read by D (offshore launch priors) and E.
 | Column | Type | Meaning |
 |---|---|---|
 | `target` | str | Name of the scanned area |
@@ -138,11 +149,13 @@ In the committed file the `incident` and `drone` rows come from the `history` ru
 | `lat`, `lon` | float | Detection centre |
 | `h3_res4`, `named_zone` | | |
 | `length_m_est` | int | Length estimated from the box, at 10 m per pixel |
-| `score` | float 0–1 | Detector confidence. The YOLO detector drops detections under 0.25 |
+| `score` | float 0–1 | Detector confidence. The scan keeps detections of 0.35 and above (`--conf`, decision 0029) |
 | `ais_checked` | bool | False when no `GFW_API_TOKEN` was set |
 | `ais_matched` | bool | An AIS position within ±1 hour and ±0.015° in both latitude and longitude (decision 0009) |
+| `object_id` | int | Same object across passes: detections less than 60 m apart within one `target` (decision 0029). Unique within a `target` only |
+| `persistent` | bool | The object sits at the same spot on at least half of the usable passes (at least 3) on at least 3 days: a ship moored all week or a fixed structure such as a pier or boom. Radar alone cannot tell them apart |
 
-A dark vessel is a row with `ais_checked` true and `ais_matched` false.
+A dark vessel is an object whose rows have `ais_checked` true and `ais_matched` false.
 
 `sar_scan_tiles.csv`: one row per pass per scanned area, 24 rows. Read it next to the detections.
 | Column | Type | Meaning |
@@ -163,9 +176,9 @@ Other C1 outputs, not read by another module yet:
 | `data/outputs/forecast_eval.csv` | Model against the simple rules, per target and split |
 | `data/outputs/summary_report.md`, `data/outputs/black_sea_hotspots.png` | Report and map |
 | `data/reference/black_sea_zones.geojson` | Polygons of the 8 zones (`zone`, `label`, `area_km2_in_mask`) |
-| `models/blacksea_vessel_yolo11s.onnx` | Vessel detector, one class. Input `(1, 3, 512, 512)` float in [0, 1]: R = VV dB scaled from [−25, 0], G = VH dB from [−32, −5], B = VV − VH dB from [0, 15]. Output `(1, 5, N)` = cx, cy, w, h, score |
+| `models/blacksea_vessel_yolo11s.onnx` | Vessel detector, one class, retrained on 28 Nov 2026 (decision 0028; test numbers in `models/metrics.json`). Input `(1, 3, 512, 512)` float in [0, 1]: R = VV dB scaled from [−25, 0], G = VH dB from [−32, −5], B = VV − VH dB from [0, 15]. Output `(1, 5, N)` = cx, cy, w, h, score |
 
-Named in the plan or in the ML docs but not in the repo: `s1_rfi_map.png` (on the diagram in `ARCHITECTURE_FLOW.md` §2), `data/processed/s1_rfi_cell_daily.parquet`, `data/processed/gfw_sar_detections.parquet`. The interference figure that is committed is `Machine Learning/docs/img/rfi_frequency_map.png`.
+Named in the ML docs but not in the repo (rebuilt locally, git-ignored): `data/outputs/s1_rfi_map.png`, `data/processed/s1_rfi_cell_daily.parquet`, `data/processed/gfw_sar_detections.parquet`. The interference figure that is committed is `Machine Learning/docs/img/rfi_frequency_map.png`.
 
 ### `nodes_plan.geojson` (hop 1)
 Planned. GeoJSON, one feature per proposed node, with `node_id`, `lat`, `lon`, `alt_m`, `acoustic_horizon_m`, `covered_sites[]`. The plan has no example.
@@ -204,7 +217,7 @@ Proposed by Omar (decision 0024). Waiting for the owner of Module E (open point 
 | `border_km` | float | Distance to the border line |
 
 ### 23-byte frame (hop 3)
-Planned. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes. A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
+Planned (firmware). Module C decodes it with the placeholders of decision 0031, all in `module_c/frame.py: SPEC`. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéis KIM1. Every bit carries data: there is no padding and no checksum inside the 23 bytes. A node sends a frame only when the sound passes noise gates 1 and 2 (decision 0013).
 | Byte | Field | Encoding | Range |
 |---|---|---|---|
 | 0 | `node_id` · `osnma_status` · `gnss_health` | 4 bits · 2 bits · 2 bits | 16 nodes |
@@ -225,7 +238,7 @@ Planned. 184 bits, sent as 46 hex characters with `AT+TX=<46 hex>` on the Kinéi
 The frame does not carry an absolute time, the node position, the fix type, the EGNOS flag or the number of Galileo satellites. `detection` has all of them (open points 4 and 5).
 
 ### `detection` (hop 4)
-Planned. JSON, one message per classified frame.
+Built (v0, `module_c/service.py`). JSON, one message per classified frame, non-drone classes included.
 | Field | Type | Meaning | Comes from |
 |---|---|---|---|
 | `msg_type` | `"detection"` | | |
@@ -238,16 +251,16 @@ Planned. JSON, one message per classified frame.
 | `gnss_status.osnma` | OsnmaStatus | | frame byte 0 |
 | `gnss_status.health` | GnssHealth | | frame byte 0 |
 | `class`, `class_conf` | DroneClass, float 0–1 | | C2 (head 1) |
-| `bearing_deg`, `bearing_sigma_deg` | float | Direction of arrival and its standard deviation | frame bytes 18–20 |
-| `elevation_deg` | float | | frame bytes 18–19 |
+| `bearing_deg`, `bearing_sigma_deg` | float or null | Direction of arrival and its standard deviation. Null when the node has no direction finding (decision 0031) | frame bytes 18–20 |
+| `elevation_deg` | float or null | Null when the node has no direction finding | frame bytes 18–19 |
 | `tdoa_ref` | str, optional | Shared id of the same sound across nodes, when matched | frame byte 22 |
 | `extra.f0_obs_hz` | float | Observed fundamental | frame bytes 7–8 |
-| `extra.f0_dedoppler_hz`, `extra.est_rpm` | float | Fundamental after Doppler removal; engine speed | C3 |
+| `extra.f0_dedoppler_hz`, `extra.est_rpm` | float | Fundamental after Doppler removal (equal to `f0_obs_hz` until a pass-by fit or velocity feedback exists); engine speed = 60 x that frequency (decision 0035), which reads twice too high when only the blade rate is audible (most multirotor frames) | C3 |
 | `extra.c_sound_mps` | float | `331.3 + 0.606 × T` | frame byte 3 |
 | `extra.thd_ratio` | float | Total harmonic distortion | frame bytes 10–13 |
-| `extra.payload_assessment.status` | PayloadStatus | | C3 (head 2) |
-| `extra.payload_assessment.confidence`, `.decoy_probability` | float 0–1 | | C3 (head 2) |
-| `extra.payload_assessment.est_load_category` | str | Example: `heavy_warhead_40_50kg`. The value list is not written | C3 (head 2) |
+| `extra.payload_assessment.status` | PayloadStatus | `unknown` for non-drone classes and below 0.60 confidence (decision 0034) | C3 (head 2) |
+| `extra.payload_assessment.confidence`, `.decoy_probability` | float 0–1 | For non-drone classes: 0 and 0.5 | C3 (head 2) |
+| `extra.payload_assessment.est_load_category` | LoadCategory | | C3 (head 2) |
 
 ```json
 {
@@ -339,16 +352,16 @@ Not defined anywhere yet. Each needs an answer from the people named, written in
 | # | Contract | What is missing | Who settles it |
 |---|---|---|---|
 | 1 | Hops 4, 5, 6 | Transport. The plan says "WebSocket/HTTP" and "internal pub/sub" but gives no host, port, route or topic | Voicu, Flavius |
-| 2 | `detection` | No field carries a position, although hop 4 is labelled "bearing/TDOA" and plan §12.3 expects a "position from TDOA" when 3 or more nodes hear the sound. Either C sends a solved position with its uncertainty, or D works from bearings only. See WEAKNESSES W2 and W3 | Flavius, Ciobo, Voicu |
+| 2 | `detection` | No field carries a position, although hop 4 is labelled "bearing/TDOA" and plan §12.3 expects a "position from TDOA" when 3 or more nodes hear the sound. Either C sends a solved position with its uncertainty, or D works from bearings only. See WEAKNESSES W2 and W3. A least-squares TDOA solver with covariance exists in `module_c/tdoa.py`, not wired | Flavius, Ciobo, Voicu |
 | 3 | `bearing_deg`, `heading_deg`, `doa_az_el` | Zero direction and sense of the angles (true north, clockwise?), and whether a bearing points from the node to the source | Ciobo, Voicu |
-| 4 | Frame → `detection.t_utc` | The frame has only `toa_ms_offset`, which wraps after 65.535 s and has no stated reference instant. `t_utc` needs an absolute time, and the Kinéis delivery time cannot supply it: WEAKNESSES W1 puts the gaps between passes at 5 to 15+ minutes | Ciobo, Flavius |
-| 5 | `detection` | `node_pos`, `time_source`, `gnss_status.fix`, `.sbas_egnos` and `.galileo_sats` are not in the frame. They need a source, such as a node registry (`nodes_plan.geojson` goes only from A to B today), or must become optional | Ciobo, Flavius, Omar |
-| 6 | 23-byte frame | Byte order of the three uint16 fields. Bit order inside bytes 0, 17, 18–19, 20 and 22. The 2-bit codes of `osnma_status`, `gnss_health` and FrameMode. Scale and unit of `band_energy`, `bw_and_crest`, `spl_and_sigma` and `imu_vibration`. Reference level of `harmonics_db` | Ciobo |
-| 7 | `node_id`, `tdoa_ref` | A 4-bit and a 6-bit number in the frame, strings (`AC-03`, `evt-000123`) in `detection`. The mapping is not written | Ciobo, Flavius |
-| 8 | Feature vector for C2/C3 | Plan §10.3 says 17 statistics, §11.3 says a 19-dimensional vector. Neither lists them or their order | Flavius, Ciobo |
-| 9 | Velocity feedback | No timestamp, no altitude or vertical speed, and no link to the node or detection it should correct | Voicu, Flavius |
+| 4 | Frame → `detection.t_utc` | The frame has only `toa_ms_offset`, which wraps after 65.535 s and has no stated reference instant. `t_utc` needs an absolute time, and the Kinéis delivery time cannot supply it: WEAKNESSES W1 puts the gaps between passes at 5 to 15+ minutes. Flavius's proposal (decision 0031, used by Module C meanwhile): the offset is UTC milliseconds modulo 65,536, and C takes the latest matching instant before reception, which works for deliveries under 65.5 s only. Waiting for Ciobo | Ciobo, Flavius |
+| 5 | `detection` | `node_pos`, `time_source`, `gnss_status.fix`, `.sbas_egnos` and `.galileo_sats` are not in the frame. They need a source, such as a node registry (`nodes_plan.geojson` goes only from A to B today), or must become optional. Module C reads a placeholder registry, `module_c/nodes.json` (decision 0031); a node missing from it gets `hpe_m` 1000 and null GNSS details (decision 0035) | Ciobo, Flavius, Omar |
+| 6 | 23-byte frame | Byte order of the three uint16 fields. Bit order inside bytes 0, 17, 18–19, 20 and 22. The 2-bit codes of `osnma_status`, `gnss_health` and FrameMode. Scale and unit of `band_energy`, `bw_and_crest`, `spl_and_sigma` and `imu_vibration`. Reference level of `harmonics_db`. Which harmonic `f0` is: Flavius proposes the lowest fundamental of the comb (decision 0035), so H1..H4 are the same engine orders on every frame. Module C's decoder assumes the values listed in decisions 0031 and 0035 until Ciobo answers | Ciobo |
+| 7 | `node_id`, `tdoa_ref` | A 4-bit and a 6-bit number in the frame, strings (`AC-03`, `evt-000123`) in `detection`. The mapping is not written. Module C maps n to `AC-nn` and `evt-nnnnnn` meanwhile (decision 0031) | Ciobo, Flavius |
+| 8 | Feature vector for C2/C3 | Plan §10.3 says 17 statistics, §11.3 says a 19-dimensional vector. Neither lists them or their order. Flavius's proposal (decision 0034): the 19 are the physical measurements in the frame, and C derives its own features from them, so the frame is the only thing to agree. Waiting for Ciobo | Flavius, Ciobo |
+| 9 | Velocity feedback | No timestamp, no altitude or vertical speed, and no link to the node or detection it should correct. Flavius's proposal (decision 0035): add `t_utc`; Module C already uses it when present (latest message per track at most 10 s before the detection) | Voicu, Flavius |
 | 10 | `track.cov_m` | Units and axes. The example `[[400, 0], [0, 400]]` reads as m² in east and north | Voicu |
 | 11 | Risk and alert rules (plan §13.1) | The plan gives no value for `tier_weight(site)`, for `W(payload)` when the status is `unknown`, for the length of the confirmation window, or for the size of the GNSS penalty | owner of Module E |
 | 12 | `nodes_plan.geojson` | The geometry type of the node file. (The list of `category` values is settled: `SiteCategory`, decision 0021) | Omar |
-| 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold one unmatched detection, at the Constanța anchorage, which is a control area | Voicu, Flavius |
+| 13 | `sar_vessel_scan.csv` → D | The plan sends "offshore dark-ship launch priors" to the tracker without saying how they are used. In the committed scan the Romanian zones hold three unmatched objects, all at the Constanța anchorage, which is a control area | Voicu, Flavius |
 | 14 | `spillover.geojson` (hop 8) | Proposed by Module A (decision 0024). Does Module E show it, does ISU get it as a separate layer or alert, and are these fields enough? | owner of Module E, Omar |

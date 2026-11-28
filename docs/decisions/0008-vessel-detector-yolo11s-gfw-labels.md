@@ -2,7 +2,7 @@
 
 - Date: 2026-11-28
 - Who: flavius
-- Status: accepted
+- Status: accepted, extended by 0028
 - Supersedes: —
 - Affects: CONTRACTS (`sar_vessel_scan.csv`, the ONNX model), PROJECT_PLAN §11.2
 - Source: `Machine Learning/docs/TECHNICAL.md` §3, `src/cv/build_dataset.py`, `src/cv/detect.py`, `runs_plots/blacksea_s1/args.yaml` (commits 44895a9 to 338d0fa)

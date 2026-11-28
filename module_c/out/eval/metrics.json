@@ -1,0 +1,711 @@
+{
+ "windows": {
+  "synth/train": 17280,
+  "synth/test": 7200,
+  "esc50/train": 8000,
+  "esc50/test": 2000,
+  "svanstrom/train": 600,
+  "svanstrom/test": 300
+ },
+ "frames_sent": {
+  "synth/train": 11425,
+  "synth/test": 4515,
+  "esc50/train": 1039,
+  "esc50/test": 282,
+  "svanstrom/train": 162,
+  "svanstrom/test": 117
+ },
+ "real_weight_selection": {
+  "chosen": 3.0,
+  "table": [
+   {
+    "real_weight": 1.0,
+    "val_macro_f1": 0.489,
+    "val_drone_recall": 0.467,
+    "val_drone_frames": 30,
+    "val_false_drone_frames": 31,
+    "val_non_drone_frames": 316
+   },
+   {
+    "real_weight": 3.0,
+    "val_macro_f1": 0.491,
+    "val_drone_recall": 0.567,
+    "val_drone_frames": 30,
+    "val_false_drone_frames": 23,
+    "val_non_drone_frames": 316
+   },
+   {
+    "real_weight": 10.0,
+    "val_macro_f1": 0.448,
+    "val_drone_recall": 0.267,
+    "val_drone_frames": 30,
+    "val_false_drone_frames": 18,
+    "val_non_drone_frames": 316
+   },
+   {
+    "real_weight": 30.0,
+    "val_macro_f1": 0.478,
+    "val_drone_recall": 0.3,
+    "val_drone_frames": 30,
+    "val_false_drone_frames": 9,
+    "val_non_drone_frames": 316
+   }
+  ]
+ },
+ "real_test": {
+  "per_class": [
+   {
+    "class": "drone_fixed_wing",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   },
+   {
+    "class": "drone_multirotor",
+    "precision": 0.556,
+    "recall": 0.588,
+    "f1": 0.571,
+    "frames": 34
+   },
+   {
+    "class": "aircraft_helicopter",
+    "precision": 0.762,
+    "recall": 0.615,
+    "f1": 0.681,
+    "frames": 104
+   },
+   {
+    "class": "vehicle_road",
+    "precision": 0.448,
+    "recall": 0.206,
+    "f1": 0.283,
+    "frames": 63
+   },
+   {
+    "class": "background_wind",
+    "precision": 0.709,
+    "recall": 0.874,
+    "f1": 0.783,
+    "frames": 198
+   }
+  ],
+  "per_class_before_gates": [
+   {
+    "class": "drone_fixed_wing",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   },
+   {
+    "class": "drone_multirotor",
+    "precision": 0.556,
+    "recall": 0.588,
+    "f1": 0.571,
+    "frames": 34
+   },
+   {
+    "class": "aircraft_helicopter",
+    "precision": 0.762,
+    "recall": 0.615,
+    "f1": 0.681,
+    "frames": 104
+   },
+   {
+    "class": "vehicle_road",
+    "precision": 0.448,
+    "recall": 0.206,
+    "f1": 0.283,
+    "frames": 63
+   },
+   {
+    "class": "background_wind",
+    "precision": 0.709,
+    "recall": 0.874,
+    "f1": 0.783,
+    "frames": 198
+   }
+  ],
+  "confusion": [
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    20,
+    1,
+    3,
+    10
+   ],
+   [
+    4,
+    7,
+    64,
+    4,
+    25
+   ],
+   [
+    0,
+    3,
+    11,
+    13,
+    36
+   ],
+   [
+    2,
+    6,
+    8,
+    9,
+    173
+   ]
+  ],
+  "confusion_labels": [
+   "drone_fixed_wing",
+   "drone_multirotor",
+   "aircraft_helicopter",
+   "vehicle_road",
+   "background_wind"
+  ],
+  "macro_f1": 0.579,
+  "drone": {
+   "drone_frames": 34,
+   "drone_recall": 0.588,
+   "non_drone_frames": 365,
+   "drone_precision": 0.476,
+   "false_drone_frames": 22
+  },
+  "drone_before_gates": {
+   "drone_frames": 34,
+   "drone_recall": 0.588,
+   "non_drone_frames": 365,
+   "drone_precision": 0.476,
+   "false_drone_frames": 22
+  },
+  "gates_fired": {}
+ },
+ "synth_test": {
+  "per_class": [
+   {
+    "class": "drone_fixed_wing",
+    "precision": 0.998,
+    "recall": 0.949,
+    "f1": 0.973,
+    "frames": 927
+   },
+   {
+    "class": "drone_multirotor",
+    "precision": 0.872,
+    "recall": 0.854,
+    "f1": 0.863,
+    "frames": 453
+   },
+   {
+    "class": "aircraft_helicopter",
+    "precision": 0.972,
+    "recall": 0.977,
+    "f1": 0.975,
+    "frames": 1005
+   },
+   {
+    "class": "vehicle_road",
+    "precision": 0.968,
+    "recall": 0.98,
+    "f1": 0.974,
+    "frames": 2130
+   },
+   {
+    "class": "background_wind",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   }
+  ],
+  "per_class_before_gates": [
+   {
+    "class": "drone_fixed_wing",
+    "precision": 0.997,
+    "recall": 0.949,
+    "f1": 0.972,
+    "frames": 927
+   },
+   {
+    "class": "drone_multirotor",
+    "precision": 0.835,
+    "recall": 0.925,
+    "f1": 0.877,
+    "frames": 453
+   },
+   {
+    "class": "aircraft_helicopter",
+    "precision": 0.963,
+    "recall": 0.977,
+    "f1": 0.97,
+    "frames": 1005
+   },
+   {
+    "class": "vehicle_road",
+    "precision": 0.983,
+    "recall": 0.962,
+    "f1": 0.972,
+    "frames": 2130
+   },
+   {
+    "class": "background_wind",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   }
+  ],
+  "confusion": [
+   [
+    880,
+    24,
+    11,
+    8,
+    4
+   ],
+   [
+    2,
+    387,
+    3,
+    55,
+    6
+   ],
+   [
+    0,
+    18,
+    982,
+    5,
+    0
+   ],
+   [
+    0,
+    15,
+    14,
+    2087,
+    14
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  ],
+  "confusion_labels": [
+   "drone_fixed_wing",
+   "drone_multirotor",
+   "aircraft_helicopter",
+   "vehicle_road",
+   "background_wind"
+  ],
+  "macro_f1": 0.946,
+  "drone": {
+   "drone_frames": 1380,
+   "drone_recall": 0.937,
+   "non_drone_frames": 3135,
+   "drone_precision": 0.975,
+   "false_drone_frames": 33
+  },
+  "drone_before_gates": {
+   "drone_frames": 1380,
+   "drone_recall": 0.96,
+   "non_drone_frames": 3135,
+   "drone_precision": 0.957,
+   "false_drone_frames": 60
+  },
+  "gates_fired": {
+   "gate3a": 30,
+   "gate4b": 39
+  }
+ },
+ "real_test_svanstrom": {
+  "per_class": [
+   {
+    "class": "drone_fixed_wing",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   },
+   {
+    "class": "drone_multirotor",
+    "precision": 0.741,
+    "recall": 0.588,
+    "f1": 0.656,
+    "frames": 34
+   },
+   {
+    "class": "aircraft_helicopter",
+    "precision": 0.979,
+    "recall": 0.644,
+    "f1": 0.777,
+    "frames": 73
+   },
+   {
+    "class": "vehicle_road",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   },
+   {
+    "class": "background_wind",
+    "precision": 0.286,
+    "recall": 1.0,
+    "f1": 0.444,
+    "frames": 10
+   }
+  ],
+  "drone": {
+   "drone_frames": 34,
+   "drone_recall": 0.588,
+   "non_drone_frames": 83,
+   "drone_precision": 0.69,
+   "false_drone_frames": 9
+  }
+ },
+ "synth_only_on_real": {
+  "per_class": [
+   {
+    "class": "drone_fixed_wing",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 0
+   },
+   {
+    "class": "drone_multirotor",
+    "precision": 0.159,
+    "recall": 0.794,
+    "f1": 0.265,
+    "frames": 34
+   },
+   {
+    "class": "aircraft_helicopter",
+    "precision": 0.643,
+    "recall": 0.346,
+    "f1": 0.45,
+    "frames": 104
+   },
+   {
+    "class": "vehicle_road",
+    "precision": 0.319,
+    "recall": 0.476,
+    "f1": 0.382,
+    "frames": 63
+   },
+   {
+    "class": "background_wind",
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "frames": 198
+   }
+  ],
+  "drone": {
+   "drone_frames": 34,
+   "drone_recall": 0.794,
+   "non_drone_frames": 365,
+   "drone_precision": 0.108,
+   "false_drone_frames": 222
+  }
+ },
+ "false_alarms": {
+  "audio_hours": 2.78,
+  "clips": 2000,
+  "drone_frames": 79,
+  "drone_frames_per_hour": 28.4,
+  "clips_with_a_drone_frame": 61,
+  "clips_with_2plus_drone_frames": 12,
+  "clips_with_3plus_drone_frames": 3,
+  "clips_per_hour_2plus": 4.3,
+  "clips_per_hour_3plus": 1.1,
+  "categories": {
+   "church_bells": 11,
+   "washing_machine": 6,
+   "chainsaw": 6,
+   "cow": 6,
+   "helicopter": 6,
+   "insects": 6,
+   "airplane": 5,
+   "engine": 3,
+   "vacuum_cleaner": 3,
+   "sheep": 2
+  }
+ },
+ "payload": {
+  "with_true_class": {
+   "frames": 1380,
+   "accuracy": 0.956,
+   "roc_auc": 0.993,
+   "decided_share": 0.987,
+   "accuracy_when_decided": 0.961
+  },
+  "with_head1_class": {
+   "frames": 1380,
+   "accuracy": 0.939,
+   "roc_auc": 0.99,
+   "decided_share": 0.987,
+   "accuracy_when_decided": 0.945
+  },
+  "fixed_wing": {
+   "frames": 927,
+   "accuracy": 0.976,
+   "roc_auc": 1.0,
+   "decided_share": 0.988,
+   "accuracy_when_decided": 0.983
+  },
+  "multirotor": {
+   "frames": 453,
+   "accuracy": 0.914,
+   "roc_auc": 0.965,
+   "decided_share": 0.985,
+   "accuracy_when_decided": 0.917
+  }
+ },
+ "payload_by_snr": {
+  "labels": [
+   "< 0 dB",
+   "0-5 dB",
+   "5-10 dB",
+   "10-20 dB",
+   "> 20 dB"
+  ],
+  "fixed_wing": [
+   0.982,
+   0.971,
+   0.993,
+   0.956,
+   null
+  ],
+  "fixed_wing_n": [
+   227,
+   174,
+   149,
+   275,
+   102
+  ],
+  "multirotor": [
+   0.923,
+   0.941,
+   0.873,
+   0.891,
+   null
+  ],
+  "multirotor_n": [
+   169,
+   135,
+   79,
+   64,
+   6
+  ]
+ },
+ "payload_fixed_wing_by_radial_speed": [
+  {
+   "radial_speed_mps": "0-10",
+   "frames": 225,
+   "accuracy": 0.969
+  },
+  {
+   "radial_speed_mps": "10-25",
+   "frames": 300,
+   "accuracy": 0.96
+  },
+  {
+   "radial_speed_mps": "25-40",
+   "frames": 254,
+   "accuracy": 0.992
+  },
+  {
+   "radial_speed_mps": "40-60",
+   "frames": 148,
+   "accuracy": 0.993
+  }
+ ],
+ "payload_fixed_wing_by_distance": [
+  {
+   "distance_m": "0-300",
+   "frames": 121,
+   "accuracy": 1.0,
+   "accuracy_with_distance_known": 1.0
+  },
+  {
+   "distance_m": "300-800",
+   "frames": 489,
+   "accuracy": 0.98,
+   "accuracy_with_distance_known": 0.986
+  },
+  {
+   "distance_m": "800-3000",
+   "frames": 317,
+   "accuracy": 0.962,
+   "accuracy_with_distance_known": 0.968
+  }
+ ],
+ "ablation": {
+  "23-byte frame": {
+   "real_test": 0.579,
+   "synth_test": 0.948,
+   "payload_accuracy": 0.956
+  },
+  "same features, not quantised": {
+   "real_test": 0.595,
+   "synth_test": 0.955,
+   "payload_accuracy": 0.948
+  },
+  "full audio (log-mel, 128 values)": {
+   "real_test": 0.572,
+   "synth_test": 0.988,
+   "payload_accuracy": 0.947
+  }
+ },
+ "detection_by_distance": {
+  "shahed": {
+   "centers_m": [
+    17,
+    55,
+    173,
+    548,
+    1732
+   ],
+   "windows": [
+    0,
+    0,
+    68,
+    385,
+    147
+   ],
+   "detected": [
+    null,
+    null,
+    0.956,
+    0.961,
+    0.83
+   ]
+  },
+  "gerbera": {
+   "centers_m": [
+    17,
+    55,
+    173,
+    548,
+    1732
+   ],
+   "windows": [
+    0,
+    0,
+    60,
+    471,
+    69
+   ],
+   "detected": [
+    null,
+    null,
+    0.833,
+    0.552,
+    0.536
+   ]
+  },
+  "multirotor": {
+   "centers_m": [
+    17,
+    55,
+    173,
+    548,
+    1732
+   ],
+   "windows": [
+    82,
+    549,
+    549,
+    14,
+    0
+   ],
+   "detected": [
+    0.671,
+    0.437,
+    0.164,
+    0.0,
+    null
+   ]
+  }
+ },
+ "gate_coverage_real_test": {
+  "events_with_sent_frames": 132,
+  "events_with_4plus_frames_gate3a": 43,
+  "events_spanning_5s_gate3b": 15
+ },
+ "est_rpm_accuracy": {
+  "shahed": {
+   "frames": 571,
+   "within_10pct": 0.692,
+   "twice_too_high": 0.026
+  },
+  "gerbera": {
+   "frames": 356,
+   "within_10pct": 0.817,
+   "twice_too_high": 0.025
+  },
+  "multirotor_loaded": {
+   "frames": 275,
+   "within_10pct": 0.364,
+   "twice_too_high": 0.607
+  },
+  "multirotor_empty": {
+   "frames": 178,
+   "within_10pct": 0.315,
+   "twice_too_high": 0.68
+  }
+ },
+ "meta": {
+  "features": [
+   "f0_obs_hz",
+   "f0_src_hz",
+   "f0_src_norm_hz",
+   "doppler_slope_hz_s",
+   "rel_doppler_slope",
+   "hr21_db",
+   "hr31_db",
+   "hr41_db",
+   "hr42_db",
+   "thd_log",
+   "harm_slope_db",
+   "e_low_mid_db",
+   "e_high_mid_db",
+   "tonality_db",
+   "bw_hz",
+   "crest_db"
+  ],
+  "head2_extra_feature": "is_fixed_wing",
+  "head1_classes": [
+   "aircraft_helicopter",
+   "background_wind",
+   "drone_fixed_wing",
+   "drone_multirotor",
+   "vehicle_road"
+  ],
+  "real_sample_weight": 3.0,
+  "payload_min_conf": 0.6,
+  "sklearn": "1.9.1",
+  "trained_utc": "2026-11-28T14:53:46Z",
+  "training_frames": {
+   "synthetic": 11425,
+   "real": 1201,
+   "head2_synthetic_drones": 3733
+  },
+  "synthetic_events_per_kind": {
+   "train": 60,
+   "test": 25
+  }
+ },
+ "runtime_s": 111
+}

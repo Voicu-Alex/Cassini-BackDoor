@@ -15,7 +15,7 @@ Throughout all diagrams and data-flow specifications in this document, each team
 | :--- | :--- | :--- | :--- |
 | 🟦 **`[OMAR :: MOD-A]`** | **Omar** | **Module A** (+ Map UI & Post-Impact EO) | Copernicus Sentinel-2/CLMS/DEM + OSM critical-site mapping, AHP/MCDA importance scoring (Tiers 1–3, ingesting H3 forecast & dark-vessel exposure), Monte Carlo sensitivity, MCLP acoustic sensor placement (`sites.geojson`, `nodes_plan.geojson`). |
 | 🟧 **`[CIOBO :: MOD-B]`** | **Ciobo** | **Module B** (Edge Hardware Node, Sensor Gathering & Kinéis Satellite Uplink) | Hardware node configuration (Grove Beginner Kit + Kinéis KIM1 + mic/sensors), Galileo PPS microsecond sync, EGNOS position & OSNMA spoofing/jamming detection, environmental gathering (`DHT20` temp/humidity, `BMP280` pressure, `LIS3DHTR` vibration), 5-Gate Edge Noise Filtering (Gates 1–2) + FFT feature extraction + DOA/ToA, and **23-byte (184-bit) compression & uplink via Kinéis KIM1 to Kinéis LEO satellites**. |
-| 🟩 **`[FLAVIUS :: MOD-C]`** | **Flavius** | **Module C** (Spaceborne Sentinel-1 SAR YOLO11 + Post-Satellite Acoustic Payload ML) | **C1 (Macro Space Intelligence — `Machine Learning/`):** Ultralytics `YOLO11s` Sentinel-1 SAR Dark-Vessel Detector (`mAP50=0.88`, `96.6%` recall, `0%` FP), C-Band Radar RFI Jamming Map, and LightGBM H3 GNSS Jamming/Drone Hotspot Forecaster (`next_week_watchlist.csv`).<br/>**C2 & C3 (Post-Satellite Acoustic ML):** Unpacks 23-byte Kinéis packets, applies Cloud Noise Gates 3–4, classifies **drone type** (fixed-wing Shahed vs. multirotor vs. non-drone) and **payload status (`armed_or_loaded` with explosive warhead vs. `unloaded_or_decoy`)** using de-Dopplerized BPF & harmonic ratios. |
+| 🟩 **`[FLAVIUS :: MOD-C]`** | **Flavius** | **Module C** (Spaceborne Sentinel-1 SAR YOLO11 + Post-Satellite Acoustic Payload ML) | **C1 (Macro Space Intelligence — `Machine Learning/`):** Ultralytics `YOLO11s` Sentinel-1 SAR Dark-Vessel Detector (`mAP50=0.94`, `100%` chip recall, `0%` FP on empty sea), C-Band Radar RFI Jamming Map, and gradient-boosted (scikit-learn HGB) H3 GNSS Jamming/Drone Hotspot Forecaster (`next_week_watchlist.csv`).<br/>**C2 & C3 (Post-Satellite Acoustic ML):** Unpacks 23-byte Kinéis packets, applies Cloud Noise Gates 3–4, classifies **drone type** (fixed-wing Shahed vs. multirotor vs. non-drone) and **payload status (`armed_or_loaded` with explosive warhead vs. `unloaded_or_decoy`)** using de-Dopplerized BPF & harmonic ratios. |
 | 🟪 **`[VOICU :: MOD-D]`** | **Voicu** | **Module D** (Trajectory Prediction) | EKF/UKF/IMM & Particle Filter state estimation from multi-node acoustic detections (with offshore dark-ship launch priors), zig-zag/loiter handling, GNN/JPDA data association, Monte Carlo 1–10 min probability cones, Bayesian tier-weighted target-site & ETA prediction, velocity vector feedback for Doppler correction. |
 | 🟥 **`[SHARED :: MOD-E]`** | **Shared** *(Omar UI / Voicu Backend)* | **Module E** (Fusion, Alerting & Damage) | Multi-node acoustic confirmation rule ($\ge 2$ nodes), payload-weighted risk scoring (`P(threat) × W(payload) × P(reach) × tier`), Watch/Warning/Alert dispatch (Operator, MApN, STS, ISU), unified Aircraft (`GPSJam`) + Ground (`Galileo OSNMA`) + Radar (`S1 RFI`) interference map, Sentinel-1/2 post-impact damage report. |
 | 🛰️ **`[EU-SPACE]`** | **External** | **EU Space & Satellite Backbone** | Copernicus (Sentinel-1 SAR, Sentinel-2 L2A/SCL, CLMS, DEM, EMS), Galileo (PPS Timing, OSNMA Authentication, PRS roadmap), EGNOS (1–3 m accuracy & integrity), **Kinéis LEO Satellite Constellation** (23-byte UHF 401 MHz sensor uplink to Verhaert Connect MQTT). |
@@ -45,8 +45,8 @@ flowchart TB
 
     %% ================= LAYER 1: MACRO SPACE ML (FLAVIUS) =================
     subgraph MOD_C_SPACE["🟩 [FLAVIUS :: MOD-C1] Macro Space Intelligence (Machine Learning/)"]
-        C_S1_YOLO["🟩 [FLAVIUS] Ultralytics YOLO11s Sentinel-1 SAR Detector<br/>(blacksea_vessel_yolo11s.onnx: mAP50=0.88, 96.6% Recall, 0% FP)<br/>→ Flags AIS-Dark Vessels & C-Band Radar RFI Blind Spots"]:::flavius
-        C_H3_FCST["🟩 [FLAVIUS] H3 Hexagonal LightGBM Next-Week Forecaster<br/>(GDELT 179 Drone Incidents + GPSJam + NAVAREA)<br/>→ next_week_watchlist.csv (#2 Neptun Deep, #4 Danube Delta)"]:::flavius
+        C_S1_YOLO["🟩 [FLAVIUS] Ultralytics YOLO11s Sentinel-1 SAR Detector<br/>(blacksea_vessel_yolo11s.onnx: mAP50=0.94, 100% Chip Recall, 0% FP)<br/>→ Flags AIS-Dark Vessels & C-Band Radar RFI Blind Spots"]:::flavius
+        C_H3_FCST["🟩 [FLAVIUS] H3 Hexagonal Gradient-Boosted Next-Week Forecaster<br/>(GDELT + GPSJam + NAVAREA, 1 year, 368 cells)<br/>→ next_week_watchlist.csv (#2 Neptun Deep, #4 Danube Delta)"]:::flavius
     end
 
     %% ================= MODULE A (OMAR) =================
@@ -95,7 +95,7 @@ flowchart TB
     %% ================= DATA FLOWS =================
     COP_SAR_S1 -->|"Sentinel-1 VV/VH Tiles + GFW AIS"| C_S1_YOLO
     COP_EO -->|"Sentinel-2 SCL Water Mask"| C_S1_YOLO
-    C_S1_YOLO -->|"sar_vessel_scan.csv & s1_rfi_map.png"| C_H3_FCST
+    C_S1_YOLO -->|"S1 RFI cell-days + radar vessel counts (panel features)"| C_H3_FCST
     C_H3_FCST -->|"next_week_watchlist.csv & h3_hotspots.csv (Threat Exposure C5)"| A_MCDA
     C_S1_YOLO -->|"Offshore Dark-Ship Launch Priors"| D_ASSOC
 
@@ -154,7 +154,7 @@ sequenceDiagram
 
     Note over EO,A: PHASE 1 — Macro Space Intelligence & Sensor Placement
     EO->>C1: Sentinel-1 VV/VH SAR + Sentinel-2 SCL + GFW AIS + GPSJam + GDELT
-    C1->>C1: Run YOLO11s ONNX (dark vessels + C-band RFI) & LightGBM H3 Forecaster
+    C1->>C1: Run YOLO11s ONNX (dark vessels + C-band RFI) & gradient-boosted H3 Forecaster
     C1->>A: Publish next_week_watchlist.csv (#2 Neptun Deep, #4 Danube Delta) & sar_vessel_scan.csv
     EO->>A: Sentinel-2 L2A, CLMS, GHSL population, GLO-30 DEM, OSM
     A->>A: Compute C1–C7, AHP weights, 10k Monte Carlo sensitivity, MCLP acoustic placement
