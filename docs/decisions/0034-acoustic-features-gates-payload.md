@@ -2,7 +2,7 @@
 
 - Date: 2026-11-28
 - Who: flavius + flavius-claude
-- Status: accepted
+- Status: accepted, est_rpm rule superseded by 0035
 - Supersedes: —
 - Affects: PROJECT_PLAN §10.4, §11.3, §11.4; CONTRACTS (`detection.extra`, new enum LoadCategory, open point 8); WEAKNESSES W4; Modules C, D and E
 

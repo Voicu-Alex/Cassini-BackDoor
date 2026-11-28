@@ -2,7 +2,7 @@
 
 - Date: 2026-11-28
 - Who: flavius + flavius-claude
-- Status: accepted
+- Status: accepted, extended by 0035
 - Supersedes: —
 - Affects: PROJECT_PLAN §10.4, §11.4; Modules B and C
 

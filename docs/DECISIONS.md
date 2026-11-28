@@ -40,3 +40,4 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0032](decisions/0032-reference-node-dsp.md) | 2026-11-28 | flavius + flavius-claude | Module C trains on frames from a Python reference of the node DSP, with gates 1-2 calibrated on training recordings
 - [0033](decisions/0033-acoustic-training-data.md) | 2026-11-28 | flavius + flavius-claude | Acoustic training data: a physics synthesiser, ESC-50 and the Svanström recordings; the Al-Emadi dataset is excluded
 - [0034](decisions/0034-acoustic-features-gates-payload.md) | 2026-11-28 | flavius + flavius-claude | Module C features, cloud gates 3-4 and payload output as built
+- [0035](decisions/0035-module-c-review-fixes.md) | 2026-11-28 | flavius + flavius-claude | Module C after review: lowest-fundamental f0, weighted real recordings, odd multirotor orders, safer service
