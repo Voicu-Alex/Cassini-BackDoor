@@ -527,9 +527,9 @@ Flavius's ML service unpacks the 23-byte Kinéis satellite frame into a **19-dim
 ### 11.4 Model Architecture (Flavius)
 
 As built in `module_c/` (decisions 0030-0034; method in one screen in `module_c/README.md`):
-- **Node reference (`edge.py`).** A Python version of the node DSP of §10.4 turns audio into the exact 23-byte frames the cloud receives, so the heads train on what nodes send. Gates 1-2 are calibrated on training recordings (decision 0032).
+- **Node reference (`edge.py`).** A Python version of the node DSP of §10.4 turns audio into the exact 23-byte frames the cloud receives, so the heads train on what nodes send. Gates 1-2 are calibrated on training recordings (decision 0032). f0 is the lowest fundamental of the harmonic comb, so H1..H4 are the shaft orders on every frame (H4 = the 4-cylinder firing of a Shahed-class engine) and `est_rpm` = 60 f0 (decision 0035).
 - **Features (`features.py`).** The 19 physical measurements of the frame are unpacked; the heads read 16 derived features that depend neither on loudness nor on geometry (harmonic ratios, THD, harmonic slope, band shape, tonality, peak width, crest, f0 and df0/dt). Doppler: invariant ratios, a straight-flight pass-by fit once the closest approach is past, or velocity feedback from Module D.
-- **Head 1 (DroneClass)** and **Head 2 (PayloadStatus)**: scikit-learn `HistGradientBoostingClassifier` (the GBDT family of LightGBM, without its OpenMP dependency), balanced class weights. Head 2 runs on drone classes only and says `unknown` below 0.60 confidence.
+- **Head 1 (DroneClass)** and **Head 2 (PayloadStatus)**: scikit-learn `HistGradientBoostingClassifier` (the GBDT family of LightGBM, without its OpenMP dependency), balanced class weights; head 1 weights the real recordings x3 against the synthetic frames, a value chosen on a validation split of the training recordings (decision 0035). Head 2 runs on drone classes only and says `unknown` below 0.60 confidence.
 - **Gates 3-4 (`gates.py`)** after head 1: RPM jitter (3a), stationary source for fixed-wing only (3b), ISO 9613-1 compensation when the distance is known (4a), elevation below 5° for nodes with direction finding (4b). The OSM road mask of 4b needs Module A's map and is not built.
 - **Mode B (full-audio check).** The same GBDT on 128 log-mel statistics of the full 1-s audio measures what the 23-byte frame loses; no CNN or YAMNet was trained.
 
@@ -552,11 +552,11 @@ As built in `module_c/` (decisions 0030-0034; method in one screen in `module_c/
 
 | Check | Result | Target |
 |---|---|---|
-| Drone recall, real recordings never seen in training (34 frames) | 0.53 | ≥ 0.90: **missed** |
-| Drone recall, synthetic test passes | 0.95 | ≥ 0.90 |
-| False drone frames on real non-drone audio (ESC-50, 5-fold, 2.8 h) | 33 per hour; 2.5 per hour when 3 frames of one clip must agree | < 1 per node per day: **missed**; needs Module E's multi-node rule |
-| Armed or loaded vs decoy or empty (synthetic only) | 0.942 (fixed-wing 0.960, multirotor 0.905) | ≥ 0.85 (on synthetic data) |
-| 23-byte frame vs full 1-s audio, head 1 macro-F1 | real 0.59 vs 0.59; synthetic 0.95 vs 0.99 | < 3 % drop: met on real, **missed on synthetic** (3.9 points) |
+| Drone recall, real recordings never seen in training (34 frames) | 0.59 | ≥ 0.90: **missed** |
+| Drone recall, synthetic test passes | 0.94 | ≥ 0.90 |
+| False drone frames on real non-drone audio (ESC-50, 5-fold, 2.8 h) | 28 per hour; 1.1 per hour when 3 frames of one clip must agree | < 1 per node per day: **missed**; needs Module E's multi-node rule |
+| Armed or loaded vs decoy or empty (synthetic only) | 0.956 (fixed-wing 0.976, multirotor 0.914) | ≥ 0.85 (on synthetic data) |
+| 23-byte frame vs full 1-s audio, head 1 macro-F1 | real 0.579 vs 0.572; synthetic 0.948 vs 0.988 | < 3 % drop: met on real, **missed on synthetic** (4.0 points) |
 
 The payload numbers test the model against the physics that generated its data; no recording of a real Shahed, Gerbera or loaded drone was available to test against.
 
