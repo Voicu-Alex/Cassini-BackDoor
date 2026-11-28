@@ -1,0 +1,68 @@
+target,acq_utc,lat,lon,h3_res4,named_zone,length_m_est,score,ais_checked,ais_matched
+Odesa approaches,2026-11-24T04:04:12Z,46.44404,30.78883,841e5ddffffffff,odesa_snake_island,130,0.487,True,False
+Odesa approaches,2026-11-24T04:04:12Z,46.43371,30.79011,841e5ddffffffff,odesa_snake_island,148,0.453,True,False
+Odesa approaches,2026-11-24T04:04:12Z,46.43222,30.79434,841e5ddffffffff,odesa_snake_island,132,0.449,True,False
+Odesa approaches,2026-11-24T04:04:12Z,46.45671,30.78793,841e5ddffffffff,odesa_snake_island,193,0.417,True,False
+Odesa approaches,2026-11-24T04:04:12Z,46.45236,30.79131,841e5ddffffffff,odesa_snake_island,150,0.386,True,False
+Novorossiysk / CPC,2026-11-21T03:40:09Z,44.62965,37.61206,842d72dffffffff,eastern_black_sea,120,0.606,True,False
+Novorossiysk / CPC,2026-11-21T03:40:09Z,44.62241,37.66115,842d72dffffffff,eastern_black_sea,137,0.571,True,False
+Novorossiysk / CPC,2026-11-21T03:40:09Z,44.66549,37.64296,842d729ffffffff,eastern_black_sea,144,0.54,True,True
+Novorossiysk / CPC,2026-11-21T03:40:09Z,44.63002,37.6379,842d72dffffffff,eastern_black_sea,144,0.447,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.62896,37.61197,842d72dffffffff,eastern_black_sea,106,0.66,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.62983,37.63022,842d72dffffffff,eastern_black_sea,113,0.605,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.62332,37.65398,842d72dffffffff,eastern_black_sea,115,0.525,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.6569,37.68663,842d729ffffffff,eastern_black_sea,182,0.456,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.66285,37.6771,842d729ffffffff,eastern_black_sea,151,0.407,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.62951,37.63519,842d72dffffffff,eastern_black_sea,314,0.402,True,False
+Novorossiysk / CPC,2026-11-22T03:31:41Z,44.6573,37.68899,842d729ffffffff,eastern_black_sea,147,0.38,True,False
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.65702,37.63087,842d729ffffffff,eastern_black_sea,136,0.684,True,False
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.63045,37.6397,842d72dffffffff,eastern_black_sea,330,0.658,True,False
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.59951,37.58744,842d72dffffffff,eastern_black_sea,239,0.636,True,False
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.62329,37.66295,842d72dffffffff,eastern_black_sea,313,0.633,True,True
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.62503,37.66742,842d72dffffffff,eastern_black_sea,149,0.612,True,True
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.62928,37.61199,842d72dffffffff,eastern_black_sea,129,0.539,True,False
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.63248,37.64394,842d72dffffffff,eastern_black_sea,177,0.397,True,False
+Novorossiysk / CPC,2026-11-22T15:27:00Z,44.65728,37.68882,842d729ffffffff,eastern_black_sea,128,0.393,True,False
+Novorossiysk / CPC,2026-11-23T15:18:44Z,44.62858,37.61213,842d72dffffffff,eastern_black_sea,114,0.563,True,False
+Sevastopol approaches,2026-11-20T03:47:54Z,44.58517,33.40412,842d289ffffffff,crimea_kerch,145,0.44,True,False
+Sevastopol approaches,2026-11-20T03:47:54Z,44.5925,33.4169,842d289ffffffff,crimea_kerch,98,0.401,True,False
+Sevastopol approaches,2026-11-20T15:43:45Z,44.58769,33.40241,842d289ffffffff,crimea_kerch,118,0.467,True,False
+Sevastopol approaches,2026-11-20T15:43:45Z,44.58511,33.40336,842d289ffffffff,crimea_kerch,296,0.398,True,False
+Sevastopol approaches,2026-11-21T15:35:06Z,44.60371,33.44906,842d289ffffffff,crimea_kerch,104,0.498,True,False
+Sevastopol approaches,2026-11-21T15:35:06Z,44.58777,33.40232,842d289ffffffff,crimea_kerch,106,0.423,True,False
+Sevastopol approaches,2026-11-21T15:35:06Z,44.58519,33.4034,842d289ffffffff,crimea_kerch,261,0.402,True,False
+Sevastopol approaches,2026-11-25T03:56:23Z,44.58511,33.40462,842d289ffffffff,crimea_kerch,100,0.56,True,False
+Sevastopol approaches,2026-11-26T03:48:06Z,44.59252,33.41694,842d289ffffffff,crimea_kerch,124,0.611,True,False
+Sevastopol approaches,2026-11-26T03:48:06Z,44.58516,33.40397,842d289ffffffff,crimea_kerch,160,0.602,True,False
+Sevastopol approaches,2026-11-26T15:43:29Z,44.58518,33.40336,842d289ffffffff,crimea_kerch,294,0.625,True,False
+Sevastopol approaches,2026-11-26T15:43:29Z,44.58754,33.40246,842d289ffffffff,crimea_kerch,151,0.598,True,False
+Sevastopol approaches,2026-11-26T15:43:29Z,44.60372,33.44861,842d289ffffffff,crimea_kerch,202,0.494,True,False
+Sevastopol approaches,2026-11-26T15:43:29Z,44.5938,33.4219,842d289ffffffff,crimea_kerch,135,0.385,True,False
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.08279,28.79407,841ee9bffffffff,constanta_ro_eez,129,0.646,True,False
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.13251,28.74306,841ee99ffffffff,constanta_ro_eez,136,0.635,True,True
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.12408,28.74886,841ee9bffffffff,constanta_ro_eez,140,0.588,True,True
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.12312,28.73839,841ee99ffffffff,constanta_ro_eez,173,0.546,True,True
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.11315,28.75105,841ee9bffffffff,constanta_ro_eez,193,0.537,True,True
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.08457,28.84203,841ee9bffffffff,constanta_ro_eez,102,0.487,True,True
+Constanta anchorage (control),2026-11-23T04:12:44Z,44.1261,28.76619,841ee9bffffffff,constanta_ro_eez,97,0.472,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.135,28.78631,841ee9bffffffff,constanta_ro_eez,201,0.68,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.11889,28.80254,841ee9bffffffff,constanta_ro_eez,171,0.661,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.13139,28.79755,841ee9bffffffff,constanta_ro_eez,185,0.659,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.12132,28.78628,841ee9bffffffff,constanta_ro_eez,225,0.656,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.1123,28.77347,841ee9bffffffff,constanta_ro_eez,115,0.653,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.14346,28.79481,841ee9bffffffff,constanta_ro_eez,163,0.643,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.14554,28.78392,841ee9bffffffff,constanta_ro_eez,208,0.637,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.12304,28.74983,841ee9bffffffff,constanta_ro_eez,131,0.633,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.1328,28.77466,841ee9bffffffff,constanta_ro_eez,146,0.629,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.13816,28.80934,841ee9bffffffff,constanta_ro_eez,135,0.619,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.12132,28.74085,841ee9bffffffff,constanta_ro_eez,126,0.617,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.13046,28.74502,841ee9bffffffff,constanta_ro_eez,135,0.599,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.12536,28.76799,841ee9bffffffff,constanta_ro_eez,138,0.598,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.10666,28.79537,841ee9bffffffff,constanta_ro_eez,140,0.562,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.1423,28.74844,841ee99ffffffff,constanta_ro_eez,171,0.561,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.10914,28.78469,841ee9bffffffff,constanta_ro_eez,234,0.544,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.13244,28.75827,841ee9bffffffff,constanta_ro_eez,123,0.543,True,True
+Constanta anchorage (control),2026-11-24T15:59:32Z,44.14439,28.7659,841ee9bffffffff,constanta_ro_eez,116,0.513,True,True
+Bosphorus N anchorage (control),2026-11-23T04:13:34Z,41.29727,29.14345,841ec99ffffffff,bosphorus_north,136,0.507,True,False
+Bosphorus N anchorage (control),2026-11-23T04:13:34Z,41.34518,29.16427,841ec99ffffffff,bosphorus_north,306,0.395,True,False
+Bosphorus N anchorage (control),2026-11-24T15:59:07Z,41.2992,29.11025,841ec99ffffffff,bosphorus_north,95,0.518,True,False
