@@ -59,3 +59,4 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0051](decisions/0051-node-preview-map-display.md) | 2026-11-28 | omar + omar-claude | The node map merges rings, hides Tier 2 rings inside Tier 1, merges sensor reach, numbers only the first 18
 - [0052](decisions/0052-measured-sensor-model.md) | 2026-11-28 | omar + omar-claude | Node reach comes from a detection curve measured with Module C's node DSP (Shahed ≥ 50 % of seconds to 2.4 km), not a 2 km disc
 - [0053](decisions/0053-red-team-confirmation-plan.md) | 2026-11-28 | omar + omar-claude | The plan is judged by a red team and confirmation needs 2 nodes: 199 nodes, 23 of 24 focus sites pass on land
+- [0054](decisions/0054-one-module-a-map.md) | 2026-11-28 | omar + omar-claude | One Module A map: build.py draws sites, risk context and sensors into map.html; nodes_preview.html dropped; one colour per meaning

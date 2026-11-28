@@ -2,7 +2,7 @@
 
 - Date: 2026-11-28
 - Who: omar + omar-claude
-- Status: accepted
+- Status: superseded in part by [0054](0054-one-module-a-map.md) (the separate preview file)
 - Supersedes: —
 - Affects: `module_a/out/nodes_preview.html`; later the nodes layer of `module_a/out/map.html`; Module A
 

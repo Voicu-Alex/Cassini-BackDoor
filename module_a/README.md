@@ -7,6 +7,8 @@ Turns OSM, GHSL population and the C1 space-layer outputs into `out/sites.geojso
 py -3.13 -m venv module_a/.venv
 module_a/.venv/Scripts/python -m pip install -r module_a/requirements.txt
 module_a/.venv/Scripts/python module_a/build.py      # from the repo root
+module_a/.venv/Scripts/python module_a/place_nodes.py  # sensors; redraws map.html at the end
+module_a/.venv/Scripts/python module_a/build.py --map-only  # redraw map.html only (seconds)
 ```
 The first run downloads into `raw/` (git-ignored) the OSM sites, harbours, settlements, the Ukrainian-bank assets for check 5, and the GHSL 2025 tile R4_C21 (37 MB). Overpass is often busy, and the script retries with backoff. To refetch, delete the matching `raw/*.json`.
 
@@ -16,7 +18,9 @@ The first run downloads into `raw/` (git-ignored) the OSM sites, harbours, settl
 | `sites.geojson` | 229 sites, exactly to `docs/CONTRACTS.md` (hop 2) |
 | `spillover.geojson` | Settlements within 20 km of the Danube border: population × Spillover (hop 8, proposed) |
 | `zones_of_interest.geojson` | Sites with an incident within 15 km in the last 30 days. Doesn't change the tier (hop 9, proposed) |
-| `map.html` | Tiers with a "why" line in each tooltip, threat surface, spillover, zones, rings, legend |
+| `map.html` | The one Module A map (decision 0054): tiers with a "why" line in each tooltip, merged protection zones, zones of interest, sensors and their reach; threat surface, spillover, military and ring points as layers that start off |
+| `nodes_plan.geojson`, `coverage_curve.png`, `nodes_report.md` | Sensor placement, from `place_nodes.py` |
+| `why.json`, `nodes_map.json` | Internal: what `build.py --map-only` needs to redraw the map without rerunning everything |
 | `report.md` | Checks 1–6 with 95% CIs, the ablation table and the top 20 |
 
 ## Method in one screen
