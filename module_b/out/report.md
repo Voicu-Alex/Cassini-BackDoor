@@ -24,3 +24,8 @@ Hardware architecture and BOM are specified in [`module_b/HARDWARE_DEVICE_PLAN.m
 | **3. Cellular NTP Sync ($15$ ms Jitter, No Galileo 1PPS)** | **4.82 m** | 6.07 m | 9.37 m |
 | **4. Uncalibrated Temperature ($\Delta T = 15^\circ$C, No `DHT20`/`BME280`)** | **32.92 m** | 33.54 m | 45.48 m |
 | **5. 1-Hour Total L-Band GNSS Jamming (Stock $\pm 50$ ppm Ceramic Resonator)** | **57.22 m** | 69.4 m | 107.18 m |
+
+> **Scope of the TDOA Monte Carlo vs. Real-World Continuous-Wave Tracking (`WEAKNESSES W1, W3, W5` & Decision 0061):**
+> - The table above isolates the **clock-synchronization ($\sigma_t$) and thermal speed-of-sound ($\Delta T$) error floor** on an **impulsive or phase-matched wavefront ($\sigma_{\text{ToA}} = 1$ ms) in still air** across a 4-node ($5.5$ km) cluster.
+> - For a **continuous-wave drone hum without sharp onset landmarks (`W3`) in $8\text{–}15$ m/s coastal wind (`W5`)**, 3-node CPA/TDOA+DOA localization accuracy is **$15\text{–}45$ m**, while Module D's directions-only particle filter (`tracker/dtrack`, `--sensor module_c`, Decision 0061) achieves **$102\text{–}259$ m median track error** across multi-kilometer approaches.
+> - **Alert Latency (`W1`):** On-node edge DSP + Kinéis RF burst air-time is **$1.8\text{–}3.2$ s** ($2.0\text{–}3.5$ s end-to-end over primary terrestrial LoRa/4G/serial or when a Kinéis LEO satellite is in pass view; **$5\text{–}15$ min orbital store-and-forward wait** between passes when terrestrial links are jammed).

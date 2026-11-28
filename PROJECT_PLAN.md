@@ -498,6 +498,9 @@ Each pair gives a hyperbola; intersect them (least squares via `module_c/tdoa.py
 | **4. Uncalibrated Temperature ($\Delta T = 15^\circ\text{C}$, No `DHT20`/`BME280`)** | $\Delta c \approx 9.1\text{ m/s}$ ($2.7\%$) | **32.92 m** | **33.54 m** | 45.48 m |
 | **5. 1-Hour Total L-Band GNSS Jamming (Stock $\pm 50\text{ ppm}$ Ceramic Resonator)** | $\sigma_t = 104\text{ ms}$ after 1 hr blackout | **57.22 m** | **69.40 m** | 107.18 m |
 
+- **Impulsive Clock/Thermal Floor vs. Continuous-Wave Field Regime (`WEAKNESSES W3, W5` & Decision 0061):** The $0.73\text{–}0.95\text{ m}$ median numbers above isolate the **clock-synchronization ($\sigma_t$) and thermal speed-of-sound ($\Delta T$) error floor** on an impulsive/matched wavefront ($\sigma_{\text{ToA}} = 1\text{ ms}$) in still air. For a continuous-wave cruising drone hum (`W3`) in $8\text{–}15\text{ m/s}$ coastal winds (`W5`), 3-node CPA/TDOA+DOA accuracy is **$15\text{–}45\text{ m}$**, and Module D's directions-only particle filter (`--sensor module_c`, $\sigma_\theta = 9^\circ\text{–}15^\circ$) achieves **$102\text{–}259\text{ m}$ median track error** (decision 0061) — well inside a $1\text{–}3\text{ km}$ site protection ring.
+- **On-Node Burst Latency vs. Kinéis Orbital Pass Wait (`WEAKNESSES W1`):** On-node edge DSP + `AT+TX` burst air-time is **$1.8\text{–}3.2\text{ s}$** ($2.0\text{–}3.5\text{ s}$ end-to-end over primary terrestrial LoRa/4G/serial or an active overhead Kinéis pass; **$5\text{–}15\text{ min}$ orbital store-and-forward wait** between LEO passes when terrestrial links are jammed).
+
 > **Pitch line:** *"Galileo turns a hundred €230 boxes into one instrument. Even after an hour of total Russian L-band GPS jamming, a €1.80 PPS-disciplined TCXO keeps TDOA accuracy under 1.2 metres while Kinéis 401 MHz satellites carry the 23-byte acoustic fingerprints out of the jammed zone."*
 
 ### 10.7 Outside judge for Module B (Ciobo) — Measured Verification (`module_b/out/report.md`)

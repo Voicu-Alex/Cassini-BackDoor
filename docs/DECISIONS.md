@@ -73,3 +73,4 @@ Append-only. Newest at the bottom. Format: `- NNNN | YYYY-MM-DD | who | title`.
 - [0065](decisions/0065-lock-23-byte-frame-spec-and-abcl.md) | 2026-11-28 | ciobo + ciobo-antigravity | Lock the 23-byte Kinéis frame encoding to Module C's SPEC and update ABCL Converter.json (open points 6 and 8)
 - [0066](decisions/0066-node-id-kineis-header-and-registry.md) | 2026-11-28 | ciobo + ciobo-antigravity | Address 199 nodes via the 28-bit Kinéis hardware ID header + sector slot and read node metadata from the registry (open points 5 and 7)
 - [0067](decisions/0067-toa-ms-offset-and-angle-conventions.md) | 2026-11-28 | ciobo + ciobo-antigravity | Settle toa_ms_offset epoch reconstruction and true-north clockwise array bearing conventions (open points 3 and 4)
+- [0068](decisions/0068-reconcile-module-b-range-latency-and-tdoa-claims.md) | 2026-11-28 | ciobo + ciobo-antigravity | Reconcile Module B hardware plan specs with Module A/C/D measurements and WEAKNESSES W1/W3/W5
