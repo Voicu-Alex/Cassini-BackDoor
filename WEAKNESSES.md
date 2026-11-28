@@ -30,7 +30,9 @@ Whenever an AI agent or team member is tasked with solving any weakness listed i
   $$S^* = \arg\max_{S_i} J(S_i)$$
 
 ### Step 4 — Mitigate the Weakness in `PROJECT_PLAN.md`
-- Edit [`PROJECT_PLAN.md`](./PROJECT_PLAN.md) directly to integrate $S^*$ into the relevant module sections (`§7`, `§8`, `§10–§16`, `§20–§21`) and data contracts (`§14`).
+- Edit [`PROJECT_PLAN.md`](./PROJECT_PLAN.md) directly to integrate $S^*$ into the relevant module sections (`§7`, `§8`, `§10–§16`, `§20–§21`).
+- **Data contracts are not in the plan any more: they are defined only in [`docs/CONTRACTS.md`](./docs/CONTRACTS.md)** (`§14` and the byte layout in `§10.3` link to it). If $S^*$ adds or changes a message field, the 23-byte frame layout, a shared enum, a file column or a transport, edit `docs/CONTRACTS.md` in the same commit. Never write a contract back into `PROJECT_PLAN.md`.
+- Record $S^*$, its $J$ scores and the rejected candidates as a decision file (`docs/decisions/NNNN-slug.md`, plus one line in [`docs/DECISIONS.md`](./docs/DECISIONS.md)). Step 5 deletes the weakness entry, so that file is where the reasoning survives. Rules: [`AGENTS.md`](./AGENTS.md).
 
 ### Step 5 — Remove the Resolved Weakness from `WEAKNESSES.md`
 - Once $S^*$ is written into `PROJECT_PLAN.md`, **delete the resolved weakness section (`W#`) from this file** so `WEAKNESSES.md` only tracks open, unmitigated issues.
@@ -40,6 +42,8 @@ Because all 4 team members and their agents commit and push directly to `origin/
 1. **Stage Only Your Target File(s):** Never run `git add .` or `git add -A` (which can pick up teammates' binary datasets or uncommitted experiments). Always stage explicit paths:
    ```bash
    git add WEAKNESSES.md PROJECT_PLAN.md
+   # plus, when Step 4 touched them:
+   git add docs/CONTRACTS.md docs/DECISIONS.md docs/decisions/<NNNN-slug>.md
    ```
 2. **Keep Markdown Edits Section-Scoped:** When editing `PROJECT_PLAN.md`, modify only the specific `###` subsection block affected by the weakness so Git's 3-way line merge cleanly combines concurrent edits made to other sections.
 3. **Commit Locally, Then Pull-Rebase with Autostash & Patience Diff Before Pushing:**

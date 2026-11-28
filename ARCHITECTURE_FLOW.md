@@ -2,6 +2,8 @@
 
 > [!IMPORTANT]
 > **Mandatory Context File:** This document represents the fundamental architectural perspective of **Dobrogea Shield** (correlated with [PROJECT_PLAN.md](file:///e:/Side%20Projects/Cassini/Cassini-BackDoor/PROJECT_PLAN.md)). Analyze this file before each prompt to keep all design, hardware, and software decisions aligned with the team's module boundaries and data contracts.
+>
+> **Where the contracts are:** the exact fields, types, byte layout and enums of every interface are defined only in [docs/CONTRACTS.md](docs/CONTRACTS.md). The diagrams below show who sends what to whom; their edge labels name a few fields as a reminder. The rules for every agent session are in [AGENTS.md](AGENTS.md).
 
 ---
 
@@ -191,13 +193,10 @@ sequenceDiagram
 
 ## 4. Module-by-Module Data Flow & Interface Matrix
 
-| Hop | Producer | Consumer | Format / Protocol | Key Fields Transferred | Failure / Fallback Mode |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **0** | 🟩 **Flavius (Mod C1 — `Machine Learning/`)** | 🟦 **Omar (Mod A)**, 🟪 **Voicu (Mod D)**, 🟥 **Mod E** | `next_week_watchlist.csv`, `sar_vessel_scan.csv`, `s1_rfi_map.png` | H3 cell rank, `risk_score`, `expected_hit_rate`, YOLO11 dark-vessel coords (`ais_matched=False`), C-band RFI blind spots | Pre-computed 1-year artifacts already committed in `Machine Learning/data/outputs/`. |
-| **1** | 🟦 **Omar (Mod A)** | 🟧 **Ciobo (Mod B)** | `nodes_plan.geojson` (Static file) | `node_id`, `lat`, `lon`, `alt_m`, `acoustic_horizon_m`, `covered_sites[]` | Manual coordinates around demo pilot site (e.g., Constanța Port / Petromidia / Neptun Deep). |
-| **2** | 🟦 **Omar (Mod A)** | 🟪 **Voicu (Mod D)** & 🟥 **Module E** | `sites.geojson` (§14.3 GeoJSON) | `site_id`, `name`, `category`, `C1..C7`, `score` (0–100), `tier` (1–3), `p_tier1`, `ring_m`, `geometry` | Pre-baked `sites.geojson` committed to repo at H8. |
-| **3** | 🟧 **Ciobo (Mod B)** | 🛰️ **Kinéis Satellite** $\rightarrow$ 🟩 **Flavius (Mod C2/C3)** | **23-Byte (184-Bit) Binary Frame** (`AT+TX` $\rightarrow$ Verhaert Connect MQTT + `ABCL Converter.json`) | `node_id`, `osnma`, `gnss_health`, `toa_ms_offset`, `temp_half_deg`, `humidity_pct`, `pressure_mbar`, `f0_tenths_hz`, `doppler_slope`, `harmonics_db[4]`, `band_energy[3]`, `bw_and_crest`, `doa_az_el`, `spl_and_sigma`, `imu_vibration`, `mode_and_ref` | Direct USB Serial / local JSON bridge from Arduino/laptop to Flavius's ML service during indoor stage demo. |
-| **4** | 🟩 **Flavius (Mod C2/C3)** | 🟪 **Voicu (Mod D)** & 🟥 **Module E** | `detection` JSON (§14.1 over WebSocket/HTTP) | `node_id`, `sensor: "acoustic"`, `t_utc`, `node_pos`, `gnss_status`, `class`, `class_conf`, `bearing_deg`, `bearing_sigma_deg`, `tdoa_ref`, `extra.payload_assessment` | Pre-recorded 23-byte satellite packet replay feeding live ML inference. |
-| **5** | 🟪 **Voicu (Mod D)** | 🟩 **Flavius (Mod C2/C3)** | Velocity Feedback JSON (Internal pub/sub) | `track_id`, `lat`, `lon`, `speed_mps`, `heading_deg` | Flavius's ML model uses single-node `doppler_slope` (Byte 9) + Doppler-invariant harmonic ratios ($H_2-H_1$, $H_4-H_2$). |
-| **6** | 🟪 **Voicu (Mod D)** | 🟥 **Module E** | `track` JSON (§14.2 over WebSocket/HTTP) | `track_id`, `state`, `cov_m`, `class`, `p_real`, `payload_status`, `confirmations[]`, `prediction[]` (60s, 300s, 600s cones), `threatened_sites[]` | Constant-velocity Kalman baseline if IMM/Particle filter diverges. |
-| **7** | 🟥 **Module E** | 🎯 **Operators, MApN, STS, ISU, Insurers** | FastAPI + Leaflet/Streamlit UI + PDF/GeoJSON Report | Live map (H3 forecast + dark ships + sites + tracks), 🟢/🟡/🔴 alert cards, unified EW jamming heatmap, Sentinel-1/2 damage polygon | Recorded backup video of full scripted incursion replay (§17). |
+**The interface matrix now lives in [docs/CONTRACTS.md](docs/CONTRACTS.md), and only there.** It moved on 28 Nov 2026 so that every interface has one definition (decision [0018](docs/decisions/0018-plan-links-to-contracts.md)); no row and no field was dropped.
+
+- The eight hops (0 to 7), each with its producer, consumer, transport and fallback: [docs/CONTRACTS.md → Hops](docs/CONTRACTS.md#hops).
+- The fields of every file, frame and message: [docs/CONTRACTS.md → Data schemas](docs/CONTRACTS.md#data-schemas).
+- What is not settled yet: [docs/CONTRACTS.md → Open points](docs/CONTRACTS.md#open-points).
+
+To change an interface, edit that file. Do not rebuild the matrix here. If an edge label in the diagrams of §2 or §3 disagrees with `docs/CONTRACTS.md`, the contracts file is right and the label needs fixing.

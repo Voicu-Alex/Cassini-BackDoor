@@ -8,6 +8,8 @@
 
 ---
 
+> **Rules and interfaces:** every agent session in this repo follows [`AGENTS.md`](AGENTS.md). The interfaces between modules (the 23-byte frame, the messages, the shared files and enums) are defined only in [`docs/CONTRACTS.md`](docs/CONTRACTS.md), and §14 links to it. Decisions and their reasons are logged in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
 ## Table of contents
 
 1. [One-paragraph pitch](#1-one-paragraph-pitch)
@@ -375,21 +377,7 @@ A simple microcontroller node (e.g. Seeeduino Lotus / Arduino Uno Rev3 `ATmega32
 **Ciobo's Split-Compute Pipeline on the Node:**
 1. **Gather Raw Sensor Data:** Sample acoustic waveform/loudness (`A2` / mic array), temperature & humidity (`DHT20`), barometric pressure (`BMP280`), mast vibration (`LIS3DHTR`), and GNSS/OSNMA status (or simulated jamming via Potentiometer `A0`).
 2. **Lightweight Edge DSP (No ML on Chip):** Run a fast fixed-point FFT / Goertzel harmonic extractor in RAM to pull the **17 sufficient spectral & environmental statistics** needed by Flavius's cloud ML model.
-3. **Optimal 23-Byte (184-Bit) Kinéis Packet Encoding (100% utilisation, 0 padding bytes):**
-   - **Byte `0`:** `node_id` (4 bits) + `osnma_status` (2 bits) + `gnss_health` (2 bits)
-   - **Bytes `1–2`:** `toa_ms_offset` (`uint16`, Galileo-PPS-disciplined millisecond offset for TDOA)
-   - **Byte `3`:** `temp_half_deg` (`uint8`, $(T + 40) \times 2$, $0.5^\circ\text{C}$ resolution)
-   - **Byte `4`:** `humidity_pct` (`uint8`, `0–100%`)
-   - **Bytes `5–6`:** `pressure_mbar` (`uint16`, `0–2000 mbar`)
-   - **Bytes `7–8`:** `f0_tenths_hz` (`uint16`, fundamental frequency $f_0 \times 10$ in $0.1\text{ Hz}$ units)
-   - **Byte `9`:** `doppler_slope` (`int8`, frequency drift rate $\Delta f_0 / \Delta t$ in $0.5\text{ Hz/s}$ steps)
-   - **Bytes `10–13`:** `harmonics_db[4]` (`4 × uint8`, amplitudes $A(f_0), A(2f_0), A(3f_0), A(4f_0)$ in $0.5\text{ dB}$ steps)
-   - **Bytes `14–16`:** `band_energy[3]` (`3 × uint8`, log-energy in $50\text{–}250\text{ Hz}$, $250\text{–}1000\text{ Hz}$, $1\text{–}4\text{ kHz}$)
-   - **Byte `17`:** `bw_and_crest` (4-bit $-3\text{ dB}$ peak width $\Delta B$ + 4-bit crest factor)
-   - **Bytes `18–19`:** `doa_az_el` (9-bit azimuth `0–359°` + 7-bit elevation `0–90°` from GCC-PHAT DOA)
-   - **Byte `20`:** `spl_and_sigma` (4-bit peak SPL + 4-bit bearing $\sigma$)
-   - **Byte `21`:** `imu_vibration` (`uint8`, peak accelerometer vibration magnitude)
-   - **Byte `22`:** `mode_and_ref` (2-bit frame mode: Snapshot / Pass-By S-Curve / Swarm Batch + 6-bit `tdoa_ref`)
+3. **Optimal 23-Byte (184-Bit) Kinéis Packet Encoding (100% utilisation, 0 padding bytes):** the byte-by-byte layout (Bytes `0–22`, from `node_id` to `mode_and_ref`) is defined in [`docs/CONTRACTS.md` → 23-byte frame](docs/CONTRACTS.md#23-byte-frame-hop-3), and only there. The `Byte` numbers quoted in §10.4, §10.6, §10.7, §11.3 and §21 refer to that table. To change the layout, edit that file, not this section (see §14).
 4. **Transmit via Kinéis KIM1 (`AT+TX=<46_hex_chars>`):** Relayed by Kinéis LEO satellites to **Verhaert Connect (AllThingsTalk MQTT)** and decoded via `ABCL Converter.json` (with a direct USB Serial / local JSON fallback for indoor stage demos).
 
 ### 10.4 Multi-Stage Acoustic Noise Bypass & Post-Fourier Filtering (Edge + Cloud Integrity Pipeline)
@@ -653,86 +641,19 @@ Tech: Python backend (FastAPI) + WebSocket; front-end with Leaflet/MapLibre or `
 
 Agree these **on day one** so modules plug together.
 
-### 14.1 Edge-to-Satellite Packet (B → Kinéis → C) & Detection Message (C → D)
+**The contracts are defined in [`docs/CONTRACTS.md`](docs/CONTRACTS.md), and only there.** This section held the message examples until 28 Nov 2026. They moved to that file so that every interface has one definition (decision [0018](docs/decisions/0018-plan-links-to-contracts.md)); nothing was dropped in the move.
 
-**Step 14.1a — 23-Byte (184-Bit) Kinéis Satellite Frame (Ciobo's Hardware Node → Flavius's Cloud ML):**
-Transmitted as 46 hex characters via `AT+TX` on the Kinéis KIM1 shield (see §10.3 for byte layout) and unpacked via `ABCL Converter.json` on Verhaert Connect MQTT.
+| Was here as | Contract | Defined in |
+|---|---|---|
+| §14.1a | 23-byte Kinéis frame (B → Kinéis → C) | [`docs/CONTRACTS.md` → 23-byte frame](docs/CONTRACTS.md#23-byte-frame-hop-3) |
+| §14.1b | `detection` message (C → D, E) | [`docs/CONTRACTS.md` → `detection`](docs/CONTRACTS.md#detection-hop-4) |
+| §14.2 | `track` message (D → E) | [`docs/CONTRACTS.md` → `track`](docs/CONTRACTS.md#track-hop-6) |
+| §14.3 | Site record in `sites.geojson` (A → D, E) | [`docs/CONTRACTS.md` → `sites.geojson`](docs/CONTRACTS.md#sitesgeojson-hop-2) |
+| Conventions | Time, coordinates, units, IDs | [`docs/CONTRACTS.md` → Conventions](docs/CONTRACTS.md#conventions) |
 
-**Step 14.1b — Classified Detection JSON (Flavius's Module C → Voicu's Module D):**
+The same file also defines what this section never held: the files produced by the space layer (`Machine Learning/`), `nodes_plan.geojson`, the velocity feedback from D to C, the shared enums, the transport and fallback of every hop, and the open points that are not settled yet.
 
-```json
-{
-  "msg_type": "detection",
-  "node_id": "AC-03",
-  "sensor": "acoustic",
-  "t_utc": "2026-11-28T03:14:15.123456Z",
-  "time_source": "gnss_pps",       // "gnss_pps" | "ntp" | "free_running"
-  "node_pos": {"lat": 44.1733, "lon": 28.6383, "alt_m": 12.0, "hpe_m": 1.5},
-  "gnss_status": {
-    "fix": "3d", "sbas_egnos": true, "galileo_sats": 8,
-    "osnma": "authenticated",      // "authenticated" | "not_available" | "failed"
-    "health": "ok"                 // "ok" | "degraded" | "suspected_jamming" | "suspected_spoofing"
-  },
-  "class": "drone_fixed_wing",     // "drone_fixed_wing" | "drone_multirotor" | "aircraft_helicopter" | "vehicle_road" | "background_wind"
-  "class_conf": 0.87,
-  "bearing_deg": 312.5, "bearing_sigma_deg": 4.0,
-  "elevation_deg": 8.0,
-  "tdoa_ref": "evt-000123",        // shared id for the same sound across nodes, if matched
-  "extra": {
-    "f0_obs_hz": 224.5,
-    "f0_dedoppler_hz": 200.2,
-    "est_rpm": 6006,
-    "c_sound_mps": 340.4,
-    "thd_ratio": 0.64,
-    "payload_assessment": {
-      "status": "armed_or_loaded", // "armed_or_loaded" | "unloaded_or_decoy" | "unknown"
-      "confidence": 0.84,
-      "est_load_category": "heavy_warhead_40_50kg",
-      "decoy_probability": 0.16
-    }
-  }
-}
-```
-
-### 14.2 Track message (D → E)
-
-```json
-{
-  "msg_type": "track",
-  "track_id": "TRK-0042",
-  "t_utc": "2026-11-28T03:14:20Z",
-  "state": {"lat": 45.10, "lon": 28.50, "alt_m": 150, "speed_mps": 48, "heading_deg": 150},
-  "cov_m": [[400, 0], [0, 400]],
-  "class": "drone_fixed_wing", "p_real": 0.78,
-  "payload_status": "armed_or_loaded",
-  "payload_conf": 0.84,
-  "confirmations": ["AC-03", "AC-05", "AC-07"],
-  "prediction": [
-    {"dt_s": 60,  "lat": 45.07, "lon": 28.54, "radius90_m": 600},
-    {"dt_s": 300, "lat": 44.95, "lon": 28.70, "radius90_m": 3500}
-  ],
-  "threatened_sites": [
-    {"site_id": "S-017", "p_reach_10min": 0.41, "eta_s": 420, "tier": 1}
-  ]
-}
-```
-
-### 14.3 Site record (A → D, E)
-
-```json
-{
-  "type": "Feature",
-  "properties": {
-    "site_id": "S-017", "name": "…", "category": "fuel_storage",
-    "C": {"C1": 0.6, "C2": 0.9, "C3": 0.8, "C4": 0.7, "C5": 0.5, "C6": 0.9, "C7": 0.4},
-    "score": 72.5, "tier": 1, "rank_p05": 3, "rank_p95": 9, "p_tier1": 0.93,
-    "ring_m": 3000
-  },
-  "geometry": {"type": "Polygon", "coordinates": [[…]]}
-}
-```
-
-**Conventions:** times in UTC ISO-8601; coordinates WGS84 (EPSG:4326) for exchange, a metric projection (e.g. UTM 35N, EPSG:32635) for computations; distances in metres.
+**To change an interface** (a field, a type, an enum value, the byte layout, a file column, a transport), edit `docs/CONTRACTS.md` in the same commit as the code or plan text that needs the change, and record the reason in `docs/decisions/` (rules: [`AGENTS.md`](AGENTS.md)). Do not put message examples, field lists or byte layouts back into this plan. If a merge brings one back, move it into `docs/CONTRACTS.md` and delete it here.
 
 ---
 
