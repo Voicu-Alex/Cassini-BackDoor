@@ -1,0 +1,236 @@
+{
+  "sense": [
+    {
+      "asset": "node_id",
+      "value": {
+        "byte": 0,
+        "bits": "4-7",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "osnma_code",
+      "value": {
+        "byte": 0,
+        "bits": "2-3",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "gnss_health_code",
+      "value": {
+        "byte": 0,
+        "bits": "0-1",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "toa_ms_offset",
+      "value": {
+        "byte": 1,
+        "bytelength": 2,
+        "byteorder": "big",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "temperature",
+      "value": {
+        "byte": 3,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-40"
+      }
+    },
+    {
+      "asset": "humidity",
+      "value": {
+        "byte": 4,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "pressure",
+      "value": {
+        "byte": 5,
+        "bytelength": 2,
+        "byteorder": "big",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "f0_hz",
+      "value": {
+        "byte": 7,
+        "bytelength": 2,
+        "byteorder": "big",
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/10"
+      }
+    },
+    {
+      "asset": "doppler_slope_hz_s",
+      "value": {
+        "byte": 9,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": true,
+        "calculation": "val/2"
+      }
+    },
+    {
+      "asset": "h1_dbfs",
+      "value": {
+        "byte": 10,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "h2_dbfs",
+      "value": {
+        "byte": 11,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "h3_dbfs",
+      "value": {
+        "byte": 12,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "h4_dbfs",
+      "value": {
+        "byte": 13,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "band_low_dbfs",
+      "value": {
+        "byte": 14,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "band_mid_dbfs",
+      "value": {
+        "byte": 15,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "band_high_dbfs",
+      "value": {
+        "byte": 16,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/2-120"
+      }
+    },
+    {
+      "asset": "bw_hz",
+      "value": {
+        "byte": 17,
+        "bits": "4-7",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "crest_db",
+      "value": {
+        "byte": 17,
+        "bits": "0-3",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "doa_az_el_packed",
+      "value": {
+        "byte": 18,
+        "bytelength": 2,
+        "byteorder": "big",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "spl_db",
+      "value": {
+        "byte": 20,
+        "bits": "4-7",
+        "type": "integer",
+        "signed": false,
+        "calculation": "val*6+30"
+      }
+    },
+    {
+      "asset": "bearing_sigma_deg",
+      "value": {
+        "byte": 20,
+        "bits": "0-3",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "imu_vibration_g",
+      "value": {
+        "byte": 21,
+        "bytelength": 1,
+        "type": "integer",
+        "signed": false,
+        "calculation": "val/100"
+      }
+    },
+    {
+      "asset": "frame_mode",
+      "value": {
+        "byte": 22,
+        "bits": "6-7",
+        "type": "integer",
+        "signed": false
+      }
+    },
+    {
+      "asset": "tdoa_ref",
+      "value": {
+        "byte": 22,
+        "bits": "0-5",
+        "type": "integer",
+        "signed": false
+      }
+    }
+  ]
+}

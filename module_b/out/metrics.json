@@ -1,0 +1,110 @@
+{
+  "judge1_payload_fidelity": {
+    "frame_bytes": 23,
+    "frame_bits": 184,
+    "padding_bits": 0,
+    "utilization_pct": 100.0,
+    "firmware_parity_rate": 1.0,
+    "f0_rmse_hz": 0.029,
+    "f0_max_err_hz": 0.05,
+    "harmonics_rmse_db": 0.1438,
+    "harmonics_max_err_db": 0.2499,
+    "temp_rmse_c": 0.1438,
+    "slope_rmse_hz_s": 0.1441,
+    "pass": true
+  },
+  "judge2_edge_noise_gates": {
+    "broadband_wind": {
+      "windows": 40,
+      "frames_sent": 0,
+      "pass_rate_pct": 0.0,
+      "median_hps_db": 18.2
+    },
+    "mast_vibration_gust": {
+      "windows": 40,
+      "frames_sent": 0,
+      "pass_rate_pct": 0.0,
+      "median_hps_db": 18.3
+    },
+    "hydrokeel_submerged_22hz": {
+      "windows": 40,
+      "frames_sent": 0,
+      "pass_rate_pct": 0.0,
+      "median_hps_db": 18.9
+    },
+    "hydrokeel_wave_modulated": {
+      "windows": 40,
+      "frames_sent": 0,
+      "pass_rate_pct": 0.0,
+      "median_hps_db": 18.1
+    },
+    "shahed_136_comb": {
+      "windows": 40,
+      "frames_sent": 40,
+      "pass_rate_pct": 100.0,
+      "median_hps_db": 89.3
+    },
+    "gerbera_decoy_comb": {
+      "windows": 40,
+      "frames_sent": 38,
+      "pass_rate_pct": 95.0,
+      "median_hps_db": 75.1
+    },
+    "pass": true
+  },
+  "judge3_4_localization_and_sync": {
+    "loudspeaker_300m_pps_median_m": 0.23,
+    "loudspeaker_300m_pps_p90_m": 0.46,
+    "loudspeaker_300m_ntp_median_m": 4.13,
+    "pps_two_node_sync_jitter_ms": 0.0001,
+    "ntp_two_node_sync_jitter_ms": 12.0,
+    "cluster_5500m_regimes": {
+      "1_nominal_galileo_pps_dht20": {
+        "median_m": 0.73,
+        "rmse_m": 0.89,
+        "p90_m": 1.37
+      },
+      "2_uncompensated_temp_no_dht20": {
+        "median_m": 32.92,
+        "rmse_m": 33.54,
+        "p90_m": 45.48
+      },
+      "3_jammed_1hr_tcxo_05ppm": {
+        "median_m": 0.95,
+        "rmse_m": 1.16,
+        "p90_m": 1.76
+      },
+      "4_jammed_1hr_stock_50ppm": {
+        "median_m": 57.22,
+        "rmse_m": 69.4,
+        "p90_m": 107.18
+      },
+      "5_cellular_ntp_15ms": {
+        "median_m": 4.82,
+        "rmse_m": 6.07,
+        "p90_m": 9.37
+      }
+    },
+    "pass_judge3": true,
+    "pass_judge4": true
+  },
+  "judge5_serial_handoff": {
+    "frames_emitted": 3,
+    "hex_lines": [
+      "AT+TX=3037286D4803F703C7FDC0CDB8CFD1C4A6299C0A93024C",
+      "AT+TX=3063386D4803F70500FCC4CCB2A9CEC9AE28938C84024D",
+      "AT+TX=56393A6D4903F703C5FEBECCB7CED0C3A5298C0994034C"
+    ],
+    "decoded_f0_hz": [
+      96.7,
+      128.0,
+      96.5
+    ],
+    "decoded_gnss_health": [
+      "ok",
+      "ok",
+      "suspected_jamming"
+    ],
+    "pass": true
+  }
+}
