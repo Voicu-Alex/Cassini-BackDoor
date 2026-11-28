@@ -17,7 +17,7 @@ pipeline - no web app, server or database - that answers three operational quest
 | Most affected zone (Composite Threat Index) | Odesa - Snake Island corridor, CTI 100, 179 unique incidents, dominant threat drones |
 | Vessels seen by Sentinel-1 radar (GFW detections) | 68,584, of which **50.5 % had no AIS** |
 | No-AIS share by zone | Crimea/Kerch 83 %, Odesa 83 %, eastern ports 71 % vs Romania 20 %, Bulgaria 15 % |
-| Next-week GNSS jamming-spike forecast | **42 %** of the 20 flagged cells hit (chance 14 %), vs 33 % for the best fair rule (rebound). An earlier 71 % was inflated by a partial last week - corrected, see section 2 |
+| Next-week GNSS jamming-spike forecast | **42 %** of the 20 flagged cells hit (chance 14 %), vs 33 % for the best fair rule (rebound) |
 | Our Sentinel-1 vessel detector (YOLO11) | mAP50 0.88 on held-out months, 96.6 % of vessel chips found, 0 false alarms on empty sea |
 | Sentinel-1 blinded by radio interference (electronic warfare) | Kerch Strait **49 % of days**; eastern basin 10.6 %, Crimea/Azov 9.3 % of cell-days vs Romania/Odesa ~0.1 % |
 | Interference is predictable | a cell with interference this week has it again next week in 60 % of cases (base rate 11 %) |
@@ -139,9 +139,9 @@ spike by definition, so ranking by current level puts the least eligible cells f
 - **Incidents and drones: a simple rule wins.** The cell's own history or the 4-week average beat the model, so the
   watchlist uses the rule for these targets (picked on the validation weeks). Labels come from news: the honest
   message is "where activity recurs", not "where the next attack will be".
-- **Correction:** an earlier version reported 71 % for spikes. Calendar weeks left a 4-day last week whose low counts
-  looked like a quiet week and inflated "rebound" spikes; the old comparison also used the unfair "same as this
-  week" rule. Both are fixed.
+- **Why complete weeks matter:** a partial last week (e.g. 4 days of a calendar week) has low counts, looks like a
+  quiet week and makes the following week look like a spike. Counting weeks back from the end of the data keeps
+  every week the forecast starts from at 7 days.
 - **Scores are rankings, not probabilities.** Class weighting pushes raw model scores to 0.9+ even when few flagged
   cells hit. The watchlist reports `risk_score` (ordering only) and `expected_hit_rate`, the hit rate of that rank
   band on the test weeks (ranks 1-5 / 6-10 / 11-20).

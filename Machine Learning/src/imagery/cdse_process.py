@@ -228,7 +228,7 @@ class SentinelHub:
             resp = self._post(C.SH_PROCESS_URL, body, "image/tiff")
             self.process_calls += 1
             if resp.status_code != 200:
-                log.warning("SH process %s %.3f,%.3f %s: HTTP %s %s", sensor, lat, lon, t0.date(),
+                log.warning("SH process %s %.3f,%.3f %s: HTTP %s %s", sensor, lat, lon, _iso(when),
                             resp.status_code, resp.text[:200])
                 return None
             blob = resp.content

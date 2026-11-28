@@ -2,6 +2,7 @@
 
     python docs/make_figures.py            # forecast skill + forecast map + map copies
     python docs/make_figures.py --gallery  # also the Sentinel-1 scan gallery (Sentinel Hub cache; free when cached)
+    python docs/make_figures.py --cv       # also the CV images: label sheet from data/cv + Kaggle plots from runs_plots/
 """
 from __future__ import annotations
 
@@ -127,7 +128,7 @@ def gallery() -> None:
         ok = t[t.status == "ok"]
         rfi = t[t.status == "rfi_suspected"]
         if len(rfi) and len(rfi) >= len(ok):
-            row = rfi.iloc[0]
+            row = rfi.sort_values(["valid_share", "sea_vv_median_db"], ascending=False).iloc[0]   # fullest image, no swath edge
         else:
             counts = d_all.groupby("acq_utc").size()
             row = ok.assign(n=ok.acq_utc.map(counts).fillna(0)).sort_values("n").iloc[-1]
@@ -169,9 +170,40 @@ def gallery() -> None:
     plt.close(fig)
 
 
+def cv_images() -> None:
+    """Label QA sheet from the current dataset + training/test plots downloaded from Kaggle (runs_plots/)."""
+    from PIL import Image, ImageDraw
+    root = ROOT / "data" / "cv" / "blacksea_s1_vessels"
+    md = pd.read_csv(root / "metadata.csv")
+    ok = md[md.status == "ok"]
+    sample = pd.concat([ok[(ok.kind == "pos") & (ok.split == "train")].sample(8, random_state=1),
+                        ok[(ok.kind == "pos") & (ok.split == "test")].sample(6, random_state=2),
+                        ok[ok.kind == "neg"].sample(2, random_state=3)])
+    sheet = Image.new("RGB", (263 * 4, 263 * 4), "white")
+    for k, r in enumerate(sample.itertuples()):
+        im = Image.open(root / "images" / r.split / f"{r.sample_id}.png").convert("RGB")
+        d = ImageDraw.Draw(im)
+        for line in (root / "labels" / r.split / f"{r.sample_id}.txt").read_text().splitlines():
+            _, cx, cy, w, h = map(float, line.split())
+            d.rectangle([(cx - w / 2) * 256, (cy - h / 2) * 256, (cx + w / 2) * 256, (cy + h / 2) * 256],
+                        outline=(255, 140, 0), width=2)
+        d.text((4, 4), f"{r.split} {r.kind} {r.named_zone[:12]}", fill=(255, 255, 255))
+        sheet.paste(im, ((k % 4) * 263, (k // 4) * 263))
+    sheet.save(root.parent / "qa_sample.png")
+    shutil.copy(root.parent / "qa_sample.png", IMG / "cv_training_labels.png")
+    plots = ROOT / "runs_plots"
+    for src, dst in (("test/val_batch0_pred.jpg", "cv_test_predictions.jpg"), ("test/val_batch0_labels.jpg", "cv_test_labels.jpg"),
+                     ("blacksea_s1/results.png", "cv_training_curves.png")):
+        if (plots / src).exists():
+            shutil.copy(plots / src, IMG / dst)
+        else:
+            print("missing", plots / src)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--gallery", action="store_true")
+    ap.add_argument("--cv", action="store_true")
     args = ap.parse_args()
     IMG.mkdir(parents=True, exist_ok=True)
     forecast_skill()
@@ -180,6 +212,8 @@ def main() -> None:
     shutil.copy(OUT / "black_sea_hotspots.png", IMG / "hotspots_map.png")
     if args.gallery:
         gallery()
+    if args.cv:
+        cv_images()
     print("figures written to", IMG)
 
 

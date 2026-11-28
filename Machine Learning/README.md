@@ -64,8 +64,7 @@ aircraft GNSS reports, Global Fishing Watch ship data) to answer three questions
 
 **How much to trust it** (tested on the 8 most recent weeks, which were never used for training or tuning):
 - **GNSS jamming spikes: about 4 out of 10** flagged areas really had a spike the next week. Pure chance gives about
-  1 in 7, the best simple rule about 3 in 10. *(An earlier version of this page said 7 in 10. That number was
-  inflated by a counting mistake - the last week of data had only 4 days - and is now fixed.)*
+  1 in 7, the best simple rule about 3 in 10.
 - **Incidents: about 1 in 5** flagged areas had an incident the next week, and **1 in 2 of the top 5** (pure chance:
   1 in 50). Here a simple rule - "where incidents happened before" - is as good as the model, so the incident list
   uses that rule. It tells you where activity keeps recurring, not where the next attack will be.
