@@ -17,6 +17,38 @@ aircraft GNSS reports, Global Fishing Watch ship data) to answer three questions
 
 ![Where to look next week](docs/img/next_week_forecast_map.png)
 
+**How to read this map**
+- The sea is cut into **hexagons of about 1,800 km2** (roughly 45 km across). Every area gets the same size of cell,
+  so places can be compared fairly.
+- **Blue hexagon = high risk of an incident next week.** "Incident" means a drone or missile attack on ships or ports,
+  an attack on a vessel, a drifting sea mine, sabotage of cables or pipelines, or smuggling - events found in news,
+  official navigation warnings and conflict data.
+- **Orange hexagon = high risk of a GNSS jamming spike next week** - see the box below.
+- **The number is the rank**: 1 = highest risk of that colour. Only the top 10 of each colour are drawn.
+- **Place names** are the nearest port, cape or town, to help you find the hexagon. Several orange hexagons are in open
+  sea tens of km away from the named place (distances in the table).
+- **Light-blue shape** = Black Sea and Sea of Azov. **Dashed outer line** = the edge of the area we analyse (the sea
+  plus a ~30 km coastal strip). **Dashed inner lines** = the 8 zones used for the statistics (names explained at the end).
+- The forecast uses everything known up to 26 Nov 2026.
+
+> **What is a "GNSS jamming spike"?**
+> - **GNSS** = satellite navigation: GPS (US), **Galileo** (EU), GLONASS, BeiDou. Ships, aircraft and drones compute
+>   their position from these signals. **EGNOS** is the European system that corrects GPS/Galileo and warns when a
+>   position cannot be trusted.
+> - **Jamming** = a transmitter on the ground drowns the very weak satellite signal in radio noise, so receivers lose
+>   their position or compute a wrong one. **Spoofing** is worse: a fake signal makes the receiver believe it is
+>   somewhere else. Both are used heavily in this war, especially against drones that navigate by GPS.
+> - **How we measure it:** aircraft automatically broadcast (ADS-B) how accurate their own position is. The GPSJam
+>   service counts, every day and for every hexagon, the share of aircraft reporting a bad position.
+> - **A spike** = next week **at least 10 %** of the aircraft in that hexagon are affected **and** that is **at least
+>   5 percentage points above** the hexagon's own average of the last 4 weeks - a sudden rise, not the usual level.
+>   Usually 15 % -> next week 25 %: **spike**. Always 30 %: **not a spike** - that is *chronic* jamming, shown on the
+>   yearly map further down. Usually 2 % -> 6 %: **not a spike** (below 10 %).
+> - **Why it matters:** ships and offshore platforms (Neptun Deep is #2) can get a wrong position; AIS positions come
+>   from GPS, so jammed or spoofed GPS also means false AIS positions; spikes often come with drone defence or military
+>   operations. With the forecast you can warn ships and operators to use backup navigation, and send EGNOS/Galileo
+>   integrity checks where they matter. Galileo's signal authentication (OSNMA) helps against spoofing.
+
 | Rank | Highest risk of an incident (drones, attacks...) | Highest risk of a GNSS jamming spike |
 |---|---|---|
 | 1 | Odesa | Bilhorod-Dnistrovskyi (Dniester estuary) |
@@ -52,10 +84,35 @@ Full list (20 areas per threat, with coordinates): `data/outputs/next_week_watch
 
 ![Ships seen by our radar detector vs AIS](docs/img/dark_vessels_gallery.png)
 
-*Each panel is 10 x 10 km of Sentinel-1 radar. Orange circle = ship seen by the radar but not broadcasting AIS;
-blue = ship broadcasting AIS. The Kerch panel is white because the radar was blinded by interference.*
+**How to read these images**
+- Each panel is a **10 x 10 km piece of sea seen by the Sentinel-1 radar** on the date and time printed at the bottom.
+  Radar works at night and through clouds.
+- **Shades of grey** = how strongly the surface reflects the radar: calm sea is dark, rough sea is lighter, **ships
+  (metal) are small bright spots**. The **flat light-grey areas are land**, masked out with a Sentinel-2 land/water
+  map so that buildings and quays are never counted as ships.
+- **Circles** = ships found by our detector (computer vision):
+  **orange = no AIS signal from that spot within +-1 hour** (a silent, "dark" ship);
+  **blue = the ship is broadcasting AIS**.
+- **Panel title** = totals for the whole week (all satellite passes), e.g. "17 vessels over 7 passes, 17 without AIS".
+- **Constanta and northern Bosphorus anchorages are controls** - places where ships normally broadcast AIS. Constanta
+  (26 of 27 matched) shows the method works.
+- **The Kerch panel is almost white**: the radar was blinded by radio interference (next map). In 3 of 4 passes that
+  week no ship could be detected there at all.
 
 ![Where the satellite radar is blinded](docs/img/rfi_frequency_map.png)
+
+**How to read this map**
+- Sentinel-1 is a radar: it sends microwave pulses and listens for the echo. Military radars and jammers transmitting
+  on similar frequencies flood its receiver, and the image shows **bright stripes or white patches**. There, the image
+  is useless - ships cannot be seen.
+- For **every day of one year** we looked at the whole sea at ~1 km detail. A hexagon counts as "blinded" on a day when
+  at least 5 % of its sea area shows this abnormal brightness (normal open sea is very dark in this radar channel).
+- **Colour = share of days with interference**: pale violet = rarely, dark violet = often (darkest: Kerch Strait,
+  about half of all days). **Empty hexagons** = interference (almost) never seen. Land is excluded with a Sentinel-2
+  land/water map.
+- **Why it matters:** it shows where electronic-warfare equipment is active; it marks **blind spots of satellite
+  monitoring** - exactly where a ship could hide; and it is **predictable**: a hexagon blinded this week is blinded
+  again next week in 58 % of cases (vs 11 % normally).
 
 ---
 
@@ -72,6 +129,42 @@ blue = ship broadcasting AIS. The Kerch panel is white because the radar was bli
   buoys, patrols, high-resolution imagery. The forecast map says where to put them first.
 
 ![Incidents and GNSS jamming over one year](docs/img/hotspots_map.png)
+
+**How to read this map** (one year, two panels on the same hexagons)
+- **Left, blue - incidents.** How many incidents happened in each hexagon over the year, weighted by severity
+  (an attack counts more than a minor event). Darker blue = more incidents.
+- **Right, orange - chronic GNSS jamming** on a 0-100 score that combines *how often* and *how strongly*: for example,
+  jammed on half of the days with 30 % of aircraft affected each time gives 15. Darker orange = worse.
+- **Hatched grey hexagons (right)** = not enough flights to measure (airspace over Crimea and the east is closed). This
+  means **"unknown", not "no jamming"**.
+- **Circled numbers** = the top-10 hotspots when incidents and jamming are combined.
+- Dashed lines and zone names as on the forecast map.
+
+## Words used on the maps
+
+| Word | Meaning |
+|---|---|
+| **GNSS** | Satellite navigation (GPS, Galileo, GLONASS, BeiDou). |
+| **Galileo / EGNOS** | The EU's own navigation satellites / the EU system that corrects GPS and Galileo and warns when they are unreliable. |
+| **Jamming** | Radio noise that blocks satellite-navigation signals. |
+| **Spoofing** | A fake navigation signal that makes a receiver show a wrong position. |
+| **Jamming spike** | A sudden rise in jamming in one hexagon: >= 10 % of aircraft affected and >= 5 points above its last-4-weeks average. |
+| **AIS** | The radio "ID card" of a ship: name, position, speed, course, broadcast automatically. |
+| **Dark / silent ship** | A ship seen by radar while no AIS signal comes from its position. |
+| **Sentinel-1** | EU (Copernicus) radar satellite - sees ships day and night, through clouds. |
+| **Sentinel-2** | EU optical satellite - a camera; clouds block it. Used here for land/water maps. |
+| **Radio interference (RFI)** | Strong transmitters on the ground that blind the Sentinel-1 radar. |
+| **Hexagon** | One cell of the grid covering the sea, about 1,800 km2 (~45 km across). |
+| **Incident** | Drone or missile attack, attack on a vessel, sea mine, sabotage, smuggling. |
+
+**The 8 zones:** *odesa snake island* = waters from Odesa to Snake Island (Ukraine's export corridor);
+*danube delta border* = the Danube Delta and the Romania-Ukraine river border (Izmail, Reni, Sulina);
+*constanta ro eez* = Constanta and Romania's offshore economic zone, incl. the Neptun Deep gas field;
+*bulgaria coast eez* = Bulgarian coast and offshore zone (Kaliakra, Varna, Burgas);
+*crimea kerch* = Crimea's coast, the Kerch Strait and the Sea of Azov;
+*eastern black sea* = Russian and Georgian ports from Novorossiysk to Batumi;
+*bosphorus north* = the sea approaches to the Bosphorus (Istanbul Strait);
+*central offshore* = the open central sea and the Turkish (Anatolian) coast.
 
 ## What "a ship without AIS" means
 
