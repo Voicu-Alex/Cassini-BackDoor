@@ -6,15 +6,15 @@ import math
 
 scene = bpy.context.scene
 vl = bpy.context.view_layer
-FPS, N = 30, 240          # 8 s
-T = 80                    # heave period in frames (2.67 s) -> 3 full cycles, loops cleanly
+FPS, N = 30, 360          # 12 s
+T = 90                    # heave period in frames (3 s) -> 4 full cycles, loops cleanly
 A = 0.03                  # heave amplitude, m
 ROLL = math.radians(3.0)
 X1 = 0.35
 scene.render.fps = FPS
 scene.frame_start, scene.frame_end = 1, N
 
-bpy.data.objects["Env_01_Studio_Floor"].scale = (4.0, 4.0, 1.0)  # 14 m floor: edge stays out of the orbiting camera
+bpy.data.objects["Env_01_Studio_Floor"].scale = (10.0, 10.0, 1.0)  # 35 m floor: its corners stay out of the orbiting camera
 
 col_low = bpy.data.collections["02B_Lower_Sea_Buoy_HydroKeel"]
 col_core = bpy.data.collections["01B_Buoy_Universal_Core_Pod"]
@@ -40,7 +40,7 @@ rotor.parent = heave
 vl.update()
 
 buoy_objs = [o for o in list(col_core.objects) + list(col_low.objects)
-             if o not in (heave, rotor) and o.name != "Buoy_10_Waterline_Plane"]
+             if o not in (heave, rotor)]
 for o in buoy_objs:
     parent_keep(o, rotor if o.name.startswith(("Buoy_04", "Buoy_05", "Buoy_06")) else heave)
 
@@ -55,7 +55,7 @@ emit = bsdf.inputs["Emission Strength"]
 
 # Camera: slow eased 50 deg arc around the pair (Bezier keys = ease in/out)
 cam = scene.camera
-pivot = new_empty("Env_Camera_Orbit_Pivot", (0.0, 0.0, -0.135), col_env)
+pivot = new_empty("Env_Camera_Orbit_Pivot", (0.0, 0.0, -0.20), col_env)
 vl.update()
 parent_keep(cam, pivot)
 pivot.rotation_euler.z = math.radians(-25.0)
@@ -82,6 +82,11 @@ try:
         angle += w_peak * s
         emit.default_value = 4.0 * s
         emit.keyframe_insert("default_value", frame=f)
+    ocean = bpy.data.objects["Env_04_Sea_Water"].modifiers["Ocean"]  # waves run in real time
+    ocean.time = 0.0
+    ocean.keyframe_insert("time", frame=1)
+    ocean.time = (N - 1) / FPS
+    ocean.keyframe_insert("time", frame=N)
 finally:
     prefs.keyframe_new_interpolation_type = old_interp
 

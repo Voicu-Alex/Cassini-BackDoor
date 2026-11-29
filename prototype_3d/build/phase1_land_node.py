@@ -331,11 +331,108 @@ for i in range(3):
     link_to_col(foot, col_mast)
 
 # Studio Floor, 3-Point Lights & Camera
-bpy.ops.mesh.primitive_plane_add(size=3.5, location=(0.0, 0.0, -0.85))
+bpy.ops.mesh.primitive_plane_add(size=3.5, location=(0.0, 0.0, -0.95))
 floor = bpy.context.active_object
 floor.name = "Env_01_Studio_Floor"
 assign_mat(floor, make_mat("Mat_Studio_Floor", (0.025, 0.04, 0.08), metallic=0.2, roughness=0.4))
 link_to_col(floor, col_env)
+
+# Land ground block (X -0.70..-0.02): a cut-out section of soil with a grass top, 8 cm apart from the sea block
+def ground_mat(name, stops, noise_scale, bump_strength, strata=0.0, roughness=0.9):
+    """Procedural ground in object space (metres): noise-driven colour ramp, optional strata bands, matching bump."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    bsdf.inputs["Roughness"].default_value = roughness
+    m.diffuse_color = (*stops[len(stops) // 2][1], 1.0)  # Solid viewport ignores nodes
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = noise_scale
+    noise.inputs["Detail"].default_value = 10.0
+    nt.links.new(tc.outputs["Object"], noise.inputs["Vector"])
+    fac = noise.outputs["Fac"]
+    if strata:
+        wave = nt.nodes.new("ShaderNodeTexWave")
+        wave.wave_type, wave.bands_direction = 'BANDS', 'Z'
+        wave.inputs["Scale"].default_value = 40.0
+        wave.inputs["Distortion"].default_value = 8.0
+        nt.links.new(tc.outputs["Object"], wave.inputs["Vector"])
+        mix = nt.nodes.new("ShaderNodeMath")
+        mix.operation = 'MULTIPLY_ADD'
+        nt.links.new(wave.outputs["Fac"], mix.inputs[0])
+        mix.inputs[1].default_value = strata
+        nt.links.new(noise.outputs["Fac"], mix.inputs[2])
+        fac = mix.outputs[0]
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    els = ramp.color_ramp.elements
+    els[0].position, els[0].color = stops[0][0], (*stops[0][1], 1.0)
+    els[1].position, els[1].color = stops[-1][0], (*stops[-1][1], 1.0)
+    for pos, rgb in stops[1:-1]:
+        els.new(pos).color = (*rgb, 1.0)
+    nt.links.new(fac, ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], bsdf.inputs["Base Color"])
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = bump_strength
+    nt.links.new(fac, bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+mat_soil = ground_mat("Mat_Land_Soil", [(0.3, (0.045, 0.028, 0.015)), (0.55, (0.11, 0.07, 0.035)), (0.8, (0.21, 0.15, 0.09))],
+                      30.0, 0.6, strata=0.35)
+mat_turf = ground_mat("Mat_Land_Turf", [(0.3, (0.03, 0.045, 0.012)), (0.7, (0.07, 0.10, 0.03))], 60.0, 0.4)
+for name, z0, z1, mat in [("Env_02_Land_Soil", -0.95, -0.865, mat_soil), ("Env_03_Land_Turf", -0.865, -0.85, mat_turf)]:
+    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(X0 - 0.01, Y0, (z0 + z1) / 2))
+    blk = bpy.context.active_object
+    blk.name = name
+    blk.scale = (0.68, 0.68, z1 - z0)
+    bpy.ops.object.transform_apply(scale=True)
+    assign_mat(blk, mat)
+    blk.modifiers.new(name="Bevel", type='BEVEL').width = 0.003
+    link_to_col(blk, col_env)
+
+# Grass: hair strands on a hidden emitter just above the turf, darker at the root, varied per blade
+bpy.ops.mesh.primitive_plane_add(size=0.66, location=(X0 - 0.01, Y0, -0.8498))
+grass = bpy.context.active_object
+grass.name = "Env_03b_Land_Grass"
+gm = bpy.data.materials.new("Mat_Grass")
+gm.use_nodes = True
+gm.diffuse_color = (0.07, 0.19, 0.03, 1.0)  # Solid viewport ignores nodes
+gnt = gm.node_tree
+gbsdf = next(n for n in gnt.nodes if n.type == "BSDF_PRINCIPLED")
+gbsdf.inputs["Roughness"].default_value = 0.55
+hair_info = gnt.nodes.new("ShaderNodeHairInfo")
+gramp = gnt.nodes.new("ShaderNodeValToRGB")
+gels = gramp.color_ramp.elements
+gels[0].color, gels[1].color = (0.035, 0.10, 0.015, 1.0), (0.17, 0.27, 0.05, 1.0)
+gels.new(0.5).color = (0.07, 0.19, 0.03, 1.0)
+gnt.links.new(hair_info.outputs["Random"], gramp.inputs["Fac"])
+root_dark = gnt.nodes.new("ShaderNodeMath")
+root_dark.operation = 'MULTIPLY_ADD'
+gnt.links.new(hair_info.outputs["Intercept"], root_dark.inputs[0])
+root_dark.inputs[1].default_value, root_dark.inputs[2].default_value = 0.7, 0.3
+shade = gnt.nodes.new("ShaderNodeVectorMath")
+shade.operation = 'SCALE'
+gnt.links.new(gramp.outputs["Color"], shade.inputs[0])
+gnt.links.new(root_dark.outputs[0], shade.inputs["Scale"])
+gnt.links.new(shade.outputs["Vector"], gbsdf.inputs["Base Color"])
+grass.data.materials.append(gm)
+grass.modifiers.new(name="Grass", type='PARTICLE_SYSTEM')
+gs = grass.particle_systems[0].settings
+gs.type = 'HAIR'
+gs.count = 5000
+gs.hair_length = 0.035
+gs.use_advanced_hair = True
+gs.factor_random = 0.004  # advanced hair: a velocity in metres, keep it near the 3.5 cm length
+gs.child_type = 'INTERPOLATED'
+gs.child_percent, gs.rendered_child_count = 3, 8
+gs.length_random = 0.3
+gs.child_length_threshold = 0.4
+gs.roughness_1, gs.roughness_endpoint, gs.clump_factor = 0.003, 0.01, 0.2
+gs.radius_scale, gs.root_radius, gs.tip_radius = 0.0012, 1.0, 0.0
+gs.material = 1
+grass.show_instancer_for_render = grass.show_instancer_for_viewport = False
+link_to_col(grass, col_env)
 
 for l_name, loc, energy, col_rgb in [
     ("Env_Key_Light", (1.2, -1.8, 1.4), 180.0, (1.0, 0.98, 0.95)),

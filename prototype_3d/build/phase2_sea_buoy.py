@@ -19,7 +19,6 @@ build_universal_core_pod(X1, Y1, "BuoyCore", col_buoy_core)
 
 mat_mag_n = make_mat("Mat_N52_Magnet_North_Red", (0.75, 0.06, 0.05), metallic=0.6, roughness=0.3)
 mat_mag_s = make_mat("Mat_N52_Magnet_South_Blue", (0.05, 0.18, 0.75), metallic=0.6, roughness=0.3)
-mat_water = make_mat("Mat_Waterline_Cyan", (0.0, 0.55, 0.70), metallic=0.0, roughness=0.05, transmission=0.6, alpha=0.3)
 
 # Front 80 deg cutaway: camera looks from -Y, so revolved lower parts skip -130..-50 deg
 CUT_START, CUT_SWEEP = -50.0, 280.0
@@ -155,16 +154,83 @@ for idx, (zc, rz) in enumerate([(-0.705, 0.0), (-0.741, math.pi / 2), (-0.777, 0
     bpy.ops.object.shade_smooth()
     link_to_col(lk, col_buoy_low)
 
-# 7. Translucent waterline ring around the collar (Z -0.01, 0.65 m across)
-lathe("Buoy_10_Waterline_Plane", [(0.147, -0.0105), (0.325, -0.0105), (0.325, -0.0095), (0.147, -0.0095)],
-      mat_water, 360.0, 0.0, 96)
+# 7. Sea block (X 0.06..0.64): a cut-out section of sea over a sand bed, 8 cm apart from the land block.
+# One mesh: the wave surface (hole for the collar) plus side walls dropped into the sand, all moved by one Ocean modifier
+# so the walls follow the waves; the walls darken and cloud up with depth.
+WL, SAND_TOP, W = -0.01, -0.905, 0.58
+# wet sand, dark enough that the water in front of it still reads as water
+mat_sand = ground_mat("Mat_Seabed_Sand", [(0.3, (0.15, 0.13, 0.09)), (0.75, (0.30, 0.26, 0.18))], 45.0, 0.5, roughness=0.95)
+bpy.ops.mesh.primitive_cube_add(size=1.0, location=(X1, Y1, (SAND_TOP - 0.95) / 2))
+sand = bpy.context.active_object
+sand.name = "Env_06_Seabed_Sand"
+sand.scale = (W + 0.006, W + 0.006, SAND_TOP + 0.95)  # 3 mm proud of the water walls, whose feet end inside it
+bpy.ops.object.transform_apply(scale=True)
+assign_mat(sand, mat_sand)
+link_to_col(sand, col_env)
+
+mat_water_top = make_mat("Mat_Sea_Water_Surface", (0.03, 0.22, 0.30), metallic=0.0, roughness=0.03, transmission=0.85, alpha=0.75)
+mat_water_top.surface_render_method = 'DITHERED'  # BLENDED mis-sorts faces inside one object and drops the front wall
+mat_water = bpy.data.materials.new("Mat_Sea_Water_Body")
+mat_water.use_nodes = True
+mat_water.diffuse_color = (0.02, 0.20, 0.30, 0.5)  # Solid viewport ignores nodes
+wnt = mat_water.node_tree
+wbsdf = next(n for n in wnt.nodes if n.type == "BSDF_PRINCIPLED")
+wbsdf.inputs["Roughness"].default_value = 0.05
+geo = wnt.nodes.new("ShaderNodeNewGeometry")
+sep = wnt.nodes.new("ShaderNodeSeparateXYZ")
+wnt.links.new(geo.outputs["Position"], sep.inputs[0])
+depth = wnt.nodes.new("ShaderNodeMapRange")          # 0 at the seabed .. 1 at the waterline
+depth.inputs["From Min"].default_value, depth.inputs["From Max"].default_value = SAND_TOP, WL
+wnt.links.new(sep.outputs["Z"], depth.inputs["Value"])
+wramp = wnt.nodes.new("ShaderNodeValToRGB")
+wels = wramp.color_ramp.elements
+wels[0].color, wels[1].color = (0.01, 0.12, 0.18, 1.0), (0.04, 0.33, 0.42, 1.0)  # saturated: a near-black deep only greys the sand
+wels.new(0.6).color = (0.02, 0.20, 0.30, 1.0)
+wnt.links.new(depth.outputs["Result"], wramp.inputs["Fac"])
+wnt.links.new(wramp.outputs["Color"], wbsdf.inputs["Base Color"])
+murk = wnt.nodes.new("ShaderNodeMapRange")           # alpha 0.8 at the seabed .. 0.25 at the waterline (turbine stays visible)
+murk.inputs["From Min"].default_value, murk.inputs["From Max"].default_value = SAND_TOP, WL
+murk.inputs["To Min"].default_value, murk.inputs["To Max"].default_value = 0.8, 0.25
+wnt.links.new(sep.outputs["Z"], murk.inputs["Value"])
+wnt.links.new(murk.outputs["Result"], wbsdf.inputs["Alpha"])
+mat_water.surface_render_method = 'DITHERED'
+
+bpy.ops.mesh.primitive_grid_add(x_subdivisions=96, y_subdivisions=96, size=W, location=(X1, Y1, WL))
+water = bpy.context.active_object
+water.name = "Env_04_Sea_Water"
+bm = bmesh.new()
+bm.from_mesh(water.data)
+bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_center_median().xy.length < 0.15], context='FACES')
+edge_r = W / 2 - 1e-4
+outer = [e for e in bm.edges if e.is_boundary and all(max(abs(v.co.x), abs(v.co.y)) > edge_r for v in e.verts)]
+ext = bmesh.ops.extrude_edge_only(bm, edges=outer)
+bmesh.ops.translate(bm, verts=[g for g in ext["geom"] if isinstance(g, bmesh.types.BMVert)], vec=(0, 0, -0.925))
+for g in ext["geom"]:
+    if isinstance(g, bmesh.types.BMFace):
+        g.material_index = 1
+bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+bm.to_mesh(water.data)
+bm.free()
+water.data.materials.append(mat_water_top)
+water.data.materials.append(mat_water)
+for p in water.data.polygons:
+    p.use_smooth = p.material_index == 0  # smooth waves, flat walls (no streaks down the walls)
+ocean = water.modifiers.new(name="Ocean", type='OCEAN')
+ocean.geometry_mode = 'DISPLACE'
+ocean.resolution = 10
+ocean.spatial_size = 2
+ocean.wind_velocity = 3.0
+ocean.wave_scale = 0.03  # about +/-1.5 cm on this 0.58 m patch
+ocean.choppiness = 0.0  # sideways chop would make the walls wobble and slip off the sand
+link_to_col(water, col_env)
 
 # Re-aim lights and camera at the pair (land X=-0.35, buoy X=+0.35)
 for ln in ("Env_Key_Light", "Env_Fill_Light", "Env_Rim_Light"):
     lo = bpy.data.objects[ln]
-    lo.rotation_euler = (Vector((0.0, 0.0, -0.15)) - lo.location).to_track_quat('-Z', 'Y').to_euler()
+    lo.rotation_euler = (Vector((0.0, 0.0, -0.20)) - lo.location).to_track_quat('-Z', 'Y').to_euler()
 cam = scene.camera
-cam.location = (0.0, -3.6, 0.10)
-cam.rotation_euler = (Vector((0.0, 0.0, -0.135)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+cam.data.lens = 48.0
+cam.location = (0.0, -4.0, 0.62)  # 12 deg above the target, so the water surface reads as a surface
+cam.rotation_euler = (Vector((0.0, 0.0, -0.20)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 
 print("PHASE_2_SEA_BUOY_DONE")

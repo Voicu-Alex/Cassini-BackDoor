@@ -2,7 +2,7 @@
 
 - Date: 2026-11-29
 - Who: flavius + flavius-claude
-- Status: accepted
+- Status: accepted, extended by 0077
 - Supersedes: —
 - Affects: `prototype_3d/` (new); demo and pitch video; no contract, no module code
 
