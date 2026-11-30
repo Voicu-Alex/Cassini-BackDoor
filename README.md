@@ -7,7 +7,7 @@ Built in three days by a team of four at the CASSINI Hackathon Romania, 27–29 
 - **Live site and operator console:** https://icarusalert.com (simulated data)
 - **Presentation video (2:38):** plays below; the full-quality file is [`demo_video/Project_Icarus.mp4`](demo_video/Project_Icarus.mp4)
 
-https://github.com/user-attachments/assets/f7ed0e77-0975-499a-88f8-427a0d34c284
+https://github.com/user-attachments/assets/ff6e40f9-93f4-4b52-906e-2ca5045022bf
 
 > This is a hackathon prototype. Everything was tested on simulated data and on public or synthetic audio. Nothing was tested on a real attack drone, and no hardware node was deployed.
 
