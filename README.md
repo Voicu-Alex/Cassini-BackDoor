@@ -5,7 +5,7 @@
 Built in three days by a team of four at the CASSINI Hackathon Romania, 27–29 November 2026 (UPB, Centrul PRECIS). Theme: *EU Space for Peace and Resilience*.
 
 - **Live site and operator console:** https://icarusalert.com (simulated data)
-- **Presentation video (2:38):** plays below; the full-quality file is [`demo_video/Project_Icarus.mp4`](demo_video/Project_Icarus.mp4)
+- **Presentation video (2:39):** plays below; the full-quality file is [`demo_video/Project_Icarus.mp4`](demo_video/Project_Icarus.mp4)
 
 https://github.com/user-attachments/assets/ff6e40f9-93f4-4b52-906e-2ca5045022bf
 
